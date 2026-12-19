@@ -1,0 +1,9 @@
+.env*
+wp-config.php
+Local-access.txt
+*.sqlite*
+*.sql
+*.log
+*.zip
+.DS_Store
+Thumbs.db

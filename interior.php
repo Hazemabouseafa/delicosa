@@ -1,0 +1,38 @@
+<?php defined('ABSPATH')||exit;
+add_action('wp_enqueue_scripts',function(){
+ if(is_front_page())return;
+ wp_enqueue_style('deli-interior',dasset('interior.css'),['deli-nav'],filemtime(__DIR__.'/interior.css'));
+ if(dox('reduce')==='less')return;
+ wp_enqueue_script('gsap',dasset('g.js'),[],'3.13',true);
+ wp_enqueue_script('scrolltrigger',dasset('s.js'),['gsap'],'3.13',true);
+ wp_enqueue_script('inner-motion',dasset('interior.js'),['scrolltrigger'],filemtime(__DIR__.'/interior.js'),true);
+},40);
+function deli_scene($key,$id){
+ $map=['products'=>['hero','cookie','bread'],'pastry'=>['hero','b','a'],'bread'=>['bread'],'desserts'=>['cake','cookie'],'recipes'=>['cookie','hero'],'foodservice'=>['bread','hero'],'resources'=>['hero','cookie'],'literature'=>['bread'],'faq'=>['cookie','ball'],'planner'=>['bread'],'seasonal'=>['cake'],'distribution'=>['bread'],'cafes'=>['hero'],'hotels'=>['bread'],'takeaway'=>['cookie','ball'],'contact'=>['hero'],'export'=>['bread'],'ododo'=>['box']];
+ $images=$map[$key]??['hero'];
+ if(has_post_thumbnail($id))$images=['custom'];
+ echo '<div class="foodScene" aria-hidden="true"><div class="sunDisc"></div>';
+ if($key==='ododo'&&!has_post_thumbnail($id)){
+ foreach([1,2,3,4] as $n)echo '<span class="packet pack'.$n.'"></span>';
+ }else foreach($images as $n=>$image)echo '<img class="piece piece'.$n.'" alt="" '.deli_src($image==='custom'?dpic($id):dfile($image)).' >';
+ echo '</div>';
+}
+function deli_dish($id){
+ $k=dm($id,'key');
+ if(in_array($k,['fig','tomato','sandwich'])&&!has_post_thumbnail($id))echo '<div class="dish dish-'.esc_attr($k).'" role="img" aria-label="'.esc_attr(dt($id)).'"></div>';
+ else deli_art($id);
+}
+function deli_recipe_page($id,$body){
+ $steps=array_values(array_filter(array_map('trim',explode("\n",wp_strip_all_tags($body)))));
+ $ingredient=array_shift($steps);$product=['fig'=>'croissant','tomato'=>'loaves','sandwich'=>'cookies'][dm($id,'key')]??'products';
+ ?>
+ <div class="dishLayout"><div class="dishPhoto"><?php deli_dish($id);?></div>
+ <div><div class="crumb"><?php dlink('recipes');?> / <?=esc_html(dt($id))?></div>
+ <h1><?=esc_html(dt($id))?></h1>
+ <h2><?=dtr('Ingredients','المكونات')?></h2><p class="copy"><?=esc_html($ingredient)?></p>
+ <?php if($steps):?><h2><?=dtr('Method','الطريقة')?></h2>
+ <ol><?php foreach($steps as $step):?><li><?=esc_html(preg_replace('/^[0-9٠-٩]+[.،)]\s*/u','',$step))?></li><?php endforeach;?></ol><?php endif;?>
+ <div class="actions"><?php dlink($product,'cta',dt($product).' ↗');?><button class="outline" onclick="print()"><?=dtr('Print recipe','طباعة الوصفة')?></button></div>
+ </div></div>
+ <?php
+}

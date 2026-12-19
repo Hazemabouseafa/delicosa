@@ -1,0 +1,82 @@
+@media screen {
+:root{
+ --forward:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23082f52' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16m-7-7 7 7-7 7'/%3E%3C/svg%3E");
+ --download:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23082f52' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4'/%3E%3C/svg%3E");
+}
+#globalNav .quote,
+#story #top footer .pill,
+.insidePage .cta,
+.insidePage .outline,
+#bakeryFooter .footActions a{
+ display:inline-flex;align-items:center;justify-content:center;gap:16px;max-width:100%;min-height:52px;
+ padding:7px 8px;padding-inline-start:22px;border:1px solid transparent;border-radius:99px;
+ background:var(--blue);color:white;font-size:16px;font-weight:650;line-height:1.35;text-align:center;
+ text-decoration:none;box-shadow:0 4px 10px #07386815,inset 0 1px #ffffff21;
+ transition:background-color .22s,box-shadow .22s,transform .22s;
+}
+#globalNav .quote::after,
+#story #top footer .pill::after,
+.insidePage .cta::after,
+#bakeryFooter .footActions .primaryQuote::after{
+ content:"";flex:none;width:36px;height:36px;border-radius:50%;background:var(--gold) var(--forward) center/19px no-repeat;
+ transition:transform .28s cubic-bezier(.2,.7,.3,1),background-color .22s;
+}
+[dir=rtl] :is(#globalNav .quote,#story #top footer .pill,.insidePage .cta:not([download]),#bakeryFooter .primaryQuote)::after{scale:-1 1}
+#globalNav .quote{font-size:14px;min-height:44px;padding:5px;padding-inline-start:16px;gap:10px}
+#globalNav .quote:after{width:32px;height:32px;background-size:17px}
+#story #top footer .pill b{font-weight:650}
+#globalNav .quote span,#story #top footer .pill span{display:none}
+#story #top footer .pill{min-height:56px;padding:7px;padding-inline-start:24px;gap:20px}
+#story #top footer .pill:after{width:40px;height:40px;background-size:21px}
+.insidePage .cta[download]:after{background-image:var(--download)}
+.insidePage .outline,#bakeryFooter .footActions a[download]{background:transparent;border-color:#0861ad55;color:var(--blue);box-shadow:none;padding-inline:20px;gap:10px}
+.insidePage .outline:before{content:"";width:20px;height:20px;flex:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230861ad' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h2'/%3E%3C/svg%3E")}
+#bakeryFooter .footActions a[download]{color:white;border-color:#ffffff70}
+#bakeryFooter .footActions .primaryQuote{color:#062844;background:var(--gold)}
+#bakeryFooter .footActions .primaryQuote:after{background-color:white}
+#story #top #explore{text-decoration:none;gap:8px}
+#story #top #explore i{margin:0;font-style:normal}
+#story #top #next,#story #top #explore i{display:inline-grid;place-items:center;background:#ffffff1a;transition:background-color .2s,transform .2s}
+#story #top #tabs{gap:6px}
+#story #top #tabs button{padding:8px 16px;border:1px solid #ffffff54;border-radius:40px;transition:background-color .2s,color .2s}
+#story #top #tabs button[aria-pressed=true]{background:#fff9ed;color:#103b61;border-color:transparent}
+.insidePage .filters button{border:1px solid #0861ad2b;min-height:44px}
+.insidePage .filters button.active{box-shadow:0 3px 8px #07386820;background:var(--blue);color:#fff}
+:is(#globalNav .quote,#story #top button,#story #top footer a,.insidePage .cta,.insidePage .outline,.insidePage .filters button,#bakeryFooter .footActions a):focus-visible{outline:3px solid #073866;outline-offset:3px;box-shadow:0 0 0 4px white}
+@media(hover:hover) and (pointer:fine){
+ :is(#globalNav .quote,#story #top footer .pill,.insidePage .cta):hover{background:#06467e;transform:translateY(-2px);box-shadow:0 7px 16px #07386826}
+ :is(#globalNav .quote,#story #top footer .pill,.insidePage .cta:not([download]),#bakeryFooter .primaryQuote):hover:after{transform:rotate(-35deg)}
+ .insidePage .outline:hover{background:#e6f3ff}
+ #bakeryFooter .footActions a[download]:hover{background:white;color:#073866}
+ #story #top #next:hover,#story #top #explore:hover i{transform:translateY(3px);background:#ffffff35}
+ #story #top #tabs button:hover{text-decoration:none;background-color:#ffffff36}
+}
+:is(#globalNav .quote,#story #top footer .pill,.insidePage .cta,.insidePage .outline,#story #top #next,#bakeryFooter .footActions a):active{transform:scale(.97);box-shadow:none}
+@media(max-width:1300px){
+ #globalNav .quote{font-size:13px;padding:5px;padding-inline-start:12px;gap:7px}
+ #globalNav .quote:after{width:28px;height:28px}
+}
+@media(max-width:740px){
+ #globalNav .quote{font-size:12px;gap:6px;padding-inline-start:11px}
+ #globalNav .quote:after{width:26px;height:26px;background-size:15px}
+ .insidePage .cta,.insidePage .outline,#bakeryFooter .footActions a{font-size:15px;gap:10px}
+ .insidePage .actions,#bakeryFooter .footActions{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+ .insidePage .actions>*,#bakeryFooter .footActions a,.insidePage form button.cta{width:100%}
+ :is(.insidePage .actions .cta,.insidePage form button.cta),#bakeryFooter .footActions .primaryQuote{position:relative;padding-inline:47px}
+ :is(.insidePage .actions .cta,.insidePage form button.cta):after,#bakeryFooter .footActions .primaryQuote:after{position:absolute;inset-inline-end:7px;top:calc(50% - 18px)}
+ #story #top #tabs button{padding:7px 12px}
+}
+@media(max-width:370px){
+ #globalNav .quote:after{display:none}
+ #globalNav .quote{padding-inline:9px;font-size:11px}
+ #story #top #tabs button{padding-inline:8px;font-size:13px}
+}
+@media(max-height:650px){
+ #story #top footer .pill{min-height:44px;padding:5px;padding-inline-start:17px;gap:12px;font-size:14px}
+ #story #top footer .pill:after{width:32px;height:32px;background-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ :is(#globalNav .quote,#story #top footer .pill,.insidePage .cta,.insidePage .outline,#bakeryFooter .footActions a,#story #top #next,#story #top #explore i,#story #top #tabs button),
+ :is(#globalNav .quote,#story #top footer .pill,.insidePage .cta,#bakeryFooter .primaryQuote):after{transition:none!important;transform:none!important}
+}
+}
