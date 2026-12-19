@@ -1,0 +1,43 @@
+#directory{width:min(1030px,94vw);padding:24px 3vw 42px}
+#directory .directoryGrid,body .end .directoryGrid,body.home .end .directoryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2vw}
+body .end{gap:4vw;line-height:1.5;align-items:start}
+.end .directoryGrid{flex:1}
+.end .directoryGrid .directoryColumn,#directory .directoryColumn{display:flex;flex-direction:column;align-items:flex-start;justify-content:start;gap:12px;position:static;height:auto;background:transparent;color:var(--blue);overflow:visible;width:100%;text-align:start}
+#directory .directoryColumn a,.end .directoryColumn a,body.home .end .directoryColumn a{padding:0;order:0;border:none;line-height:1.6;font-size:15px;font-weight:500;text-align:start;white-space:normal}
+#directory .directoryColumn a.groupName,body .end .directoryColumn a.groupName,body.home .end .directoryColumn a.groupName{font-size:17px;font-weight:700;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:6px}
+body:lang(ar) .end .directoryColumn a,#directory:lang(ar) .directoryColumn a{font-size:14px}
+.guideTitle{margin-bottom:3vw}
+.guideTitle .copy{margin:0;max-width:72ch}
+.guideCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px 3vw}
+.guideCards .cover{overflow:hidden;border-radius:22px;background:#f4e1c0;aspect-ratio:2.15}
+.guideCards a:nth-child(3n+2) .cover{background:#dcedfa}
+.guideCards a:nth-child(3n) .cover{background:#f3dbd5}
+.guideCards img{width:100%;height:100%;object-fit:contain;padding:5%;transition:transform .4s}
+.guideCards img:is([src$="4.webp"],[src$="5.webp"],[src$="6.webp"]){padding:0;object-fit:cover}
+.guideCards a:hover img{transform:scale(1.05)}
+.guideCards h2{padding-top:12px}
+.guideStory{display:grid;grid-template-columns:44% 1fr;align-items:start;gap:5vw}
+.guideStory img{width:100%;max-height:68vh;object-fit:cover;border-radius:24px;position:sticky;top:calc(var(--bar) + 3vw)}
+.guideStory article{width:100%;padding:22px 0;border-top:1px solid #0861ad33}
+.guideStory a,.guideMore a{text-decoration:underline;text-underline-offset:5px}
+:is(.guideStory,.guideCards,.answers,.calculator) p{color:#25415a;line-height:1.75;margin:.45em 0}
+.guideMore{display:flex;gap:3vw;flex-wrap:wrap;margin-top:5vw;padding-top:24px;border-top:1px solid #0861ad33;font-weight:600}
+.answers details,.library div{padding:20px 0;border-bottom:1px solid #0861ad40}
+.answers summary{cursor:pointer;font-size:clamp(18px,2vw,26px);font-weight:600}
+.library div:not([hidden]){display:grid;grid-template-columns:1fr 3fr auto;gap:16px;align-items:center}
+.library div a:first-of-type{font-weight:700}.library a:last-child{text-decoration:underline;text-underline-offset:4px}
+.library input,.calculator input{display:block;padding:14px;border-radius:10px;border:1px solid #0861ad66;color:#0b436c;font:inherit;width:100%}
+.calculator{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:24px;background:#e3f1fc}
+.calculator>div{padding:clamp(24px,4vw,58px)}
+.calculator>div:last-child{background:var(--blue);color:white;display:grid;justify-items:start;align-content:center}
+.calculator label{display:block;margin-bottom:15px}
+.calculator output{font:bold clamp(56px,7vw,96px) Georgia;overflow-wrap:anywhere;max-width:100%}
+.calculator #units{color:white}
+.calculator #planLink{background:var(--gold);color:#123963}
+.calculator #planLink[hidden]{display:none}
+@media(min-width:1101px) and (max-width:1300px){body #globalNav.dnav{padding-inline:3%;gap:12px;font-size:14px}#globalNav nav{gap:1.25vw}}
+@media(max-width:1100px){#globalNav nav{display:none}#globalNav .lookup{margin-inline-start:auto}}
+@media(max-width:960px){body .end{display:block}.end .directoryGrid{margin-top:24px}}
+@media(max-width:740px){#directory .directoryGrid,body .end .directoryGrid,body.home .end .directoryGrid{grid-template-columns:repeat(2,1fr);gap:26px 12px}
+.guideCards,.guideStory,.calculator{grid-template-columns:1fr}.guideStory img{position:static;max-height:32vh}.guideTitle{margin-bottom:28px}.library div:not([hidden]){grid-template-columns:1fr auto;gap:5px;font-size:14px}.library small{grid-column:span 2}.guideMore{gap:16px}.guideStory a{display:inline-block}.guideCards{gap:24px}#directory .directoryColumn a{font-size:14px}}
+@media print{body .end{display:none!important}}
