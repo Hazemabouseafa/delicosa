@@ -1,0 +1,45 @@
+services:
+  wordpress:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    expose:
+      - "80"
+    environment:
+      WORDPRESS_DB_HOST: database:3306
+      WORDPRESS_DB_NAME: delicosa
+      WORDPRESS_DB_USER: delicosa
+      WORDPRESS_DB_PASSWORD: ${SERVICE_PASSWORD_64_DB}
+      DELICOSA_ADMIN_PASSWORD: ${SERVICE_PASSWORD_64_ADMIN}
+      DELICOSA_ADMIN_EMAIL: ${DELICOSA_ADMIN_EMAIL:-admin@example.invalid}
+      WORDPRESS_CONFIG_EXTRA: "define('DISALLOW_FILE_EDIT', true); define('WP_HOME', 'https://delicosa.com.eg'); define('WP_SITEURL', WP_HOME);"
+    depends_on:
+      database:
+        condition: service_healthy
+    volumes:
+      - wpfiles:/var/www/html
+    healthcheck:
+      test: ["CMD", "php", "/opt/check.php"]
+      start_period: 120s
+      interval: 30s
+      timeout: 10s
+      retries: 4
+  database:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: delicosa
+      MARIADB_USER: delicosa
+      MARIADB_PASSWORD: ${SERVICE_PASSWORD_64_DB}
+      MARIADB_ROOT_PASSWORD: ${SERVICE_PASSWORD_64_ROOT}
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  wpfiles:
+  dbdata:

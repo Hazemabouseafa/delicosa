@@ -1,0 +1,203 @@
+{
+ "range-1": {
+  "weight": "30 / 90 g"
+ },
+ "range-2": {
+  "weight": "30 / 100 g"
+ },
+ "range-3": {
+  "weight": "30 / 90 g"
+ },
+ "range-4": {
+  "weight": "30 / 90 g",
+  "sku": "101000028 · 30 g\n101000040 · 90 g"
+ },
+ "range-5": {
+  "weight": "30 / 100 g",
+  "sku": "101000060 · 30 g\n101000064 · 100 g"
+ },
+ "range-6": {
+  "weight": "30 / 100 g",
+  "sku": "101000072 · 30 g\n101000076 · 100 g"
+ },
+ "range-7": {
+  "weight": "30 / 100 / 480 g",
+  "sku": "101000420 · 30 g\n101000334 · 100 g"
+ },
+ "range-8": {
+  "weight": "30 / 100 g",
+  "sku": "101000084 · 30 g\n101000088 · 100 g"
+ },
+ "range-9": {
+  "weight": "30 / 100 g",
+  "sku": "101000054 · 30 g\n101000058 · 100 g"
+ },
+ "range-10": {
+  "weight": "30 / 90 g"
+ },
+ "range-11": {
+  "weight": "30 / 90 g"
+ },
+ "range-12": {
+  "weight": "30 / 100 g"
+ },
+ "range-13": {
+  "weight": "30 / 90 g"
+ },
+ "croissant": {
+  "sku": "101000500 · 25 g · Butter\n101000501 · 75 g · Butter\n101000018 · 90 g · Butter\n101000010 · 90 g · Margarine\n101000008 · 90 g · Mélange",
+  "weight": "25 / 75 / 90 g"
+ },
+ "range-14": {
+  "sku": "101000090 · 28 × 58 cm\n101000092 · 10 × 10 cm"
+ },
+ "range-15": {
+  "sku": "101000094 · 28 × 58 cm\n101000096 · 10 × 10 cm"
+ },
+ "range-16": {
+  "sku": "101000233",
+  "weight": "27 g"
+ },
+ "range-17": {
+  "sku": "101000235",
+  "weight": "27 g"
+ },
+ "range-18": {
+  "sku": "101000236",
+  "weight": "27 g"
+ },
+ "range-19": {
+  "sku": "101000238",
+  "weight": "27 g"
+ },
+ "range-20": {
+  "sku": "101000246",
+  "weight": "27 g"
+ },
+ "range-21": {
+  "sku": "101000234",
+  "weight": "84 g"
+ },
+ "range-22": {
+  "sku": "101000106",
+  "weight": "84 g"
+ },
+ "range-24": {
+  "sku": "101000134"
+ },
+ "range-25": {
+  "sku": "101000237",
+  "weight": "84 g"
+ },
+ "range-26": {
+  "sku": "101000252",
+  "weight": "84 g"
+ },
+ "range-27": {
+  "sku": "101000124 · 17 cm · 88 g\n101000244 · 27 cm · 101 g\n101000245 · 50 cm · 200 g"
+ },
+ "range-32": {
+  "sku": "101000368",
+  "weight": "450 g"
+ },
+ "range-33": {
+  "sku": "101000367",
+  "weight": "450 g"
+ },
+ "range-34": {
+  "sku": "101000316 · 650 g\n101000555 · 1000 g\n101000381 · 2000 g"
+ },
+ "range-35": {
+  "sku": "101000317 · 650 g\n101000556 · 1000 g\n101000382 · 2000 g"
+ },
+ "range-36": {
+  "sku": "101000258",
+  "weight": "250 g"
+ },
+ "range-37": {
+  "sku": "101000138",
+  "weight": "480 g"
+ },
+ "range-38": {
+  "sku": "101000139",
+  "weight": "565 g"
+ },
+ "range-39": {
+  "sku": "101000140",
+  "weight": "535 g"
+ },
+ "range-40": {
+  "sku": "101000257",
+  "weight": "480 g"
+ },
+ "range-41": {
+  "sku": "101000360",
+  "weight": "535 g"
+ },
+ "range-42": {
+  "weight": "30 g / 100 g / 1.5 kg"
+ },
+ "range-43": {
+  "weight": "85 g"
+ },
+ "range-44": {
+  "weight": "85 g"
+ },
+ "range-45": {
+  "weight": "100 g"
+ },
+ "range-47": {
+  "weight": "75 g"
+ },
+ "range-48": {
+  "weight": "75 g"
+ },
+ "range-49": {
+  "weight": "75 g"
+ },
+ "range-50": {
+  "weight": "75 g"
+ },
+ "range-51": {
+  "weight": "75 g"
+ },
+ "range-52": {
+  "weight": "30 / 100 g"
+ },
+ "range-53": {
+  "weight": "30 / 100 g"
+ },
+ "range-54": {
+  "weight": "100 g"
+ },
+ "range-55": {
+  "weight": "75 g"
+ },
+ "range-56": {
+  "weight": "75 g"
+ },
+ "range-57": {
+  "weight": "75 g"
+ },
+ "range-58": {
+  "weight": "75 g"
+ },
+ "range-croissant-dough": {
+  "ingredients": "Wheat flour, sugar, natural butter (25–30%), eggs for glazing, yeast, salt, water.",
+  "ingredients_ar": "دقيق القمح، سكر، زبدة طبيعية (٢٥–٣٠٪)، بيض للتلميع، خميرة، ملح، ماء.",
+  "nutrition": "Per 90 g piece · 380 kcal\nTotal fat 21 g · Saturated fat 14 g\nTotal carbohydrate 39 g · Fibre less than 2 g",
+  "nutrition_ar": "لكل قطعة ٩٠ جم · ٣٨٠ سعرة حرارية\nالدهون الكلية ٢١ جم · الدهون المشبعة ١٤ جم\nالكربوهيدرات الكلية ٣٩ جم · الألياف أقل من ٢ جم",
+  "protein": "8 g"
+ },
+ "range-frozen-baked-croissant": {
+  "ingredients": "Wheat flour, sugar, natural butter (25–30%), eggs for glazing, yeast, salt, water.",
+  "ingredients_ar": "دقيق القمح، سكر، زبدة طبيعية (٢٥–٣٠٪)، بيض للتلميع، خميرة، ملح، ماء.",
+  "nutrition": "Per 90 g piece · 380 kcal\nTotal fat 21 g · Saturated fat 14 g\nTotal carbohydrate 39 g · Fibre less than 2 g",
+  "nutrition_ar": "لكل قطعة ٩٠ جم · ٣٨٠ سعرة حرارية\nالدهون الكلية ٢١ جم · الدهون المشبعة ١٤ جم\nالكربوهيدرات الكلية ٣٩ جم · الألياف أقل من ٢ جم",
+  "protein": "8 g"
+ },
+ "range-ododo-dates-cookie-dough": {
+  "ingredients": "Bleached flour, sugar, chocolate chip, butter, eggs, “Black HONE”, dates. Confirm the quoted ingredient with Delicosa.",
+  "ingredients_ar": "دقيق مبيّض، سكر، رقائق شوكولاتة، زبدة، بيض، «Black HONE»، تمر. يرجى تأكيد المكوّن بين علامتي التنصيص مع دليكوسا."
+ }
+}

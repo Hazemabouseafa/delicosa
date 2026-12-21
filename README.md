@@ -1,16 +1,24 @@
-# Delicosa
+# Delicosa Food Industries
 
-A bilingual WordPress theme for Delicosa Food Industries. Includes English and Arabic layouts, GSAP scroll animations, a product catalogue, recipes, and quote and contact forms.
+Bilingual WordPress site with a GSAP home page, product catalogue and enquiry forms.
+The deployable theme is in theme/. The root is a Docker Compose project.
 
-## Installation
+## Coolify
 
-1. Download the repository ZIP using **Code → Download ZIP**.
-2. In WordPress, open **Appearance → Themes → Add Theme → Upload Theme** and select the ZIP.
-3. Activate **Delicosa Bakery** on a fresh installation or staging site. Activation creates starter content and can set the front page.
-4. Review the Delicosa dashboard settings, contact details, social links and notification email. Verify form delivery before going live.
+Use Compose with /docker-compose.yaml on main, base directory /.
+Attach https://delicosa.com.eg to wordpress on internal port 80 only.
+Keep database internal. Set DELICOSA_ADMIN_EMAIL in the runtime environment.
+Coolify supplies SERVICE_PASSWORD_64_DB, SERVICE_PASSWORD_64_ROOT and
+SERVICE_PASSWORD_64_ADMIN. Keep their generated values stable and private.
 
-The theme uses the WordPress installation's own database and administrator accounts. Local preview servers, credentials, database snapshots and visitor submissions are excluded.
+On first boot the application installs WordPress before Apache starts.
+Sign in at /wp-admin/ as delicosa_manager with the generated ADMIN value.
+Change the password inside WordPress. Subsequent deployments do not reset it.
+Configure SMTP and verify delivery before relying on email notifications.
+Requests also appear in WordPress. Configure contact details in Delicosa settings.
 
-## Development
-
-Edit the PHP templates, CSS and JavaScript directly. No bundling step is required. The bundled Alexandria font license is in OFL.txt.
+Back up both volumes (dbdata and wpfiles) before infrastructure changes.
+The bundled theme is refreshed from Git on startup. Edit theme code here.
+Manage product content and uploaded images from WordPress.
+The health check requires real Delicosa markup on the home page.
+Never serve theme/index.php directly or expose this repository as a PHP root.
