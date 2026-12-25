@@ -7,7 +7,7 @@ $which=['nutrition'=>dtr('Please send the nutrition facts and serving size.','أ
 <a class="sheet" href="<?=esc_url(dfile('catalog'))?>" download><?=dtr('Bakery catalogue','كتالوج المخبوزات')?> ↓ PDF</a>
 <?php if(dox('email')):?><p><a href="mailto:<?=esc_attr(dox('email'))?>"><?=esc_html(dox('email'))?></a></p><?php endif;?>
 <?php deli_scene($key,$id);?></div>
-<?php if(isset($_GET['sent'])):?><div role="status" class="inquiry"><h2><?=dtr('Enquiry received','استلمنا طلبك')?></h2><p><?=dtr('Thank you. Your quote request has been saved for the Delicosa team.','شكرًا، تم حفظ طلب عرض السعر لفريق دليكوسا.')?></p><?php dlink('products','cta');?></div>
+<?php if(isset($_GET['sent'])):?><div role="status" class="inquiry"><h2><?=dtr('Enquiry received','استلمنا طلبك')?></h2><p><?=dtr('Thank you. Your quote request has been saved for the Delicosa team.','شكرًا، تم حفظ طلب عرض السعر لفريق ديليكوزا.')?></p><?php dlink('products','cta');?></div>
 <?php else:?>
 <form class="inquiry" method="post" action="<?=esc_url(admin_url('admin-post.php'))?>">
 <input type="hidden" name="action" value="deli_contact"><input type="hidden" name="trade_form" value="1">

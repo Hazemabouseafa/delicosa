@@ -5,7 +5,7 @@ function deli_seed(){
  deli_types();
  $rows=[
  ['home','Home','الرئيسية','ice','Frozen Bakery','مخبوزات مجمّدة'],
- ['about','About Delicosa','عن دليكوسا','4','Delicosa Food Industries began in Egypt in 2023. Our first question was simple. How can a café serve a fresh batch at the busiest hour, and still bake only what it needs?\nWe make frozen bakery products for professional kitchens and bring the same idea home through ODODO.','تأسست دليكوسا للصناعات الغذائية في مصر عام ٢٠٢٣. بدأنا بسؤال بسيط. كيف يقدّم المقهى مخبوزات طازجة وقت الزحام، بالكمية التي يحتاجها فقط؟\nنصنع مخبوزات مجمّدة للمطابخ المتخصصة، ونقدّم تجربة الخَبز في البيت من خلال أودودو.'],
+ ['about','About Delicosa','عن ديليكوزا','4',deli_about_text(false),deli_about_text(true)],
  ['products','Our products','منتجاتنا','hero','Find a bake for your breakfast basket, sandwich menu or dessert counter.','اختر ما يناسب سلة الإفطار أو قائمة السندويتشات أو ركن الحلويات.'],
  ['pastry','Pastry','المعجنات','hero','From a plain croissant to a sweet pastry, serve a warm batch alongside the morning coffee.','من الكرواسون السادة إلى المعجنات الحلوة، قدّم مخبوزات دافئة مع قهوة الصباح.'],
  ['bread','Bread','الخبز','bread','Build your bread basket with rolls, loaves and sliced toast.','نوّع سلة الخبز بين الأرغفة الصغيرة والخبز الكبير وشرائح التوست.'],
@@ -13,7 +13,7 @@ function deli_seed(){
  ['foodservice','Foodservice','للمطاعم والفنادق','5','Plan breakfast for hotel guests, stock a café counter or prepare a lunch menu. Tell us which products you need, where you serve and your expected quantities.','سواء كنت تجهّز إفطار فندق أو تعرض المخبوزات في مقهى أو تخطط لقائمة غداء، أخبرنا بالأصناف المطلوبة ومكان التوريد والكميات المتوقعة.'],
  ['ododo','ODODO','أودودو','box','Fresh cookies at home, one tray at a time. Our frozen chocolate chip cookie dough comes in a 250 g pack. Follow the baking instructions on the box.','كوكيز دافئة من فرنك، صينية تلو الأخرى. عجينة أودودو المجمّدة بقطع الشوكولاتة متوفرة في عبوة ٢٥٠ جم. اتبع تعليمات الخَبز على العبوة.'],
  ['quality','Our quality','الجودة','4','The layers of a croissant start with ingredient selection. Our pastry line uses automated production to keep batches consistent.\nDifferent products need different finishes. Pastries are baked, while our thaw-and-serve desserts are portioned for service. Ask us for product-specific information before ordering.','تبدأ طبقات الكرواسون باختيار المكونات. نستخدم خطوط إنتاج آلية للحفاظ على تجانس دفعات المعجنات.\nتختلف طريقة التحضير حسب الصنف. تُخبز المعجنات، بينما تُقدّم الحلويات المخصّصة للإذابة بعد فك التجميد. اطلب تفاصيل الصنف قبل التوريد.'],
- ['recipes','Recipes','وصفات وأفكار','6','Serving ideas for the café and the kitchen at home.','أفكار لتقديم منتجات دليكوسا في المقهى والبيت.'],
+ ['recipes','Recipes','وصفات وأفكار','6','Serving ideas for the café and the kitchen at home.','أفكار لتقديم منتجات ديليكوزا في المقهى والبيت.'],
  ['resources','Resources','الكتالوج','bread','Download our bakery catalogue to review the range with your team.','حمّل كتالوج المخبوزات وشارك التشكيلة مع فريقك.'],
  ['contact','Contact us','تواصل معنا','ice','Ask about supply, product details or ODODO. We use the details you provide to respond to your enquiry.','اسأل عن التوريد أو تفاصيل المنتجات أو أودودو. نستخدم بياناتك للرد على استفسارك.'],
  ['croissant','Croissant','كرواسون','hero','A flaky pastry for breakfast buffets and coffee breaks.','معجنات بطبقات هشّة لبوفيه الإفطار واستراحات القهوة.','pastry'],

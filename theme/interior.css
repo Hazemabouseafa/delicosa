@@ -176,3 +176,13 @@ main.insidePage{width:89%;padding-top:32px}
 .foodViews button[aria-pressed=true]{border-color:var(--blue)}
 .foodViews img{width:clamp(39px,5vw,64px);aspect-ratio:1;object-fit:cover;border-radius:9px;display:block}
 @media print{.foodViews{display:none!important}}
+
+/* Company profile */
+body:not(.home) .insidePage[data-page=about] .intro h1{font-size:clamp(30px,4.05vw,78px);line-height:1.08;text-wrap:balance}
+body:not(.home) .insidePage[data-page=about] .intro h1:lang(ar){line-height:1.38}
+.insidePage[data-page=about] .intro .copy h2{font-size:clamp(20px,1.9vw,36px);line-height:1.45;color:#0861ad;margin:1em 0 .5em;text-wrap:balance}
+.companyStory{max-width:820px;margin:clamp(32px,5vw,72px) auto clamp(50px,7vw,104px);font-size:clamp(17px,1.38vw,22px);line-height:1.75}
+.companyStory:lang(ar){line-height:2;font-size:clamp(16px,1.26vw,21px)}
+.companyStory>p{margin:0 0 1.3em}
+.companySignature{border-inline-start:5px solid #efbb64;padding-inline-start:1em;margin:1.6em 0;color:#0861ad;font-weight:800;font-size:clamp(20px,2vw,32px);text-wrap:balance;line-height:1.55}
+.companySignature p{margin:0}

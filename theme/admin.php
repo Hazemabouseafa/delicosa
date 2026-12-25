@@ -38,7 +38,7 @@ function dfields($tab){
  $pics=['cheesecake'=>'تشيز كيك • مشهد الحلويات','ice'=>'العجين المجمّد','hero'=>'الكرواسون','a'=>'الكرواسون الأيسر','b'=>'الكرواسون الأيمن','bread'=>'الخبز','cake'=>'الكيك','4'=>'المعجنات','5'=>'سلة الخبز','6'=>'الحلويات','box'=>'صورة العبوة','lid'=>'غطاء العبوة','face'=>'واجهة العبوة','ball'=>'كرة العجين','cookie'=>'الكوكيز','left'=>'نصف الكوكيز الأيسر','right'=>'نصف الكوكيز الأيمن'];
  $fields=[];
  if($tab==='pictures')foreach($pics as $k=>$title)$fields['file_'.$k]=[$title,'image',''];
- if($tab==='identity')$fields=['file_logo'=>['شعار دليكوسا','image',''],'file_2'=>['شعار ODODO','image',''],'blue'=>['اللون الأساسي','color','#0861ad'],'gold'=>['لون التفاصيل','color','#efbb64'],'font'=>['الخط العربي','select','Alexandria',['Alexandria'=>'Alexandria','Tahoma'=>'Tahoma','Arial'=>'Arial']]];
+ if($tab==='identity')$fields=['file_logo'=>['شعار ديليكوزا','image',''],'file_2'=>['شعار ODODO','image',''],'blue'=>['اللون الأساسي','color','#0861ad'],'gold'=>['لون التفاصيل','color','#efbb64'],'font'=>['الخط العربي','select','Alexandria',['Alexandria'=>'Alexandria','Tahoma'=>'Tahoma','Arial'=>'Arial']]];
  if($tab==='contact')$fields=['phone'=>['رقم الهاتف','text',''],'email'=>['البريد المعروض للزوار','email',''],'address'=>['العنوان بالعربية','text',''],'address_en'=>['العنوان بالإنجليزية','text',''],'notify'=>['بريد إشعارات الاستفسارات (اختياري، يتطلب إعداد البريد على الاستضافة)','email','']];
  if($tab==='contact'){
  $fields+=['whatsapp'=>['واتساب خدمة العملاء مع كود الدولة مثل +20 • يظهر الزر العائم بعد الحفظ','tel',''],'map_url'=>['رابط الموقع على الخريطة','url',''],'tag_ar'=>['عنوان الفوتر بالعربية','text',''],'tag_en'=>['عنوان الفوتر بالإنجليزية','text','']];

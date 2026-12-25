@@ -1,5 +1,6 @@
 <?php
 defined('ABSPATH')||exit;
+require __DIR__.'/about.php';
 require __DIR__.'/seed.php';
 require __DIR__.'/admin.php';
 require __DIR__.'/trade.php';

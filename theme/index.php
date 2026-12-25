@@ -26,9 +26,17 @@ $list=in_array($key,array_merge(['products','recipes'],$categories));
 $parent=$type==='d_product'?dm($id,'cat'):($type==='d_recipe'?'recipes':(in_array($key,$categories)?'products':'home'));
 ?>
 <?php if($type==='d_recipe'):deli_recipe_page($id,$body);elseif($type==='d_product'):require __DIR__.'/product.php';elseif(in_array($key,['resources','foodservice','b2b','cafes','hotels','takeaway','distribution','seasonal','planner','literature','faq'])):require __DIR__.'/guide-view.php';elseif($key==='export'):require __DIR__.'/quote.php';else:?>
+<?php
+$profile = $key==='about' ? preg_split('/\R\s*\R/u', trim($body), -1, PREG_SPLIT_NO_EMPTY) : [];
+if(count($profile)<4) $profile=[];
+?>
 <section class="intro <?=$list&&$key!=='ododo'?'short':''?>">
 <div><div class="crumb"><?php dlink($parent);?> &nbsp; / &nbsp; <?=esc_html(dt($id))?></div>
 <?php if($key==='ododo'):?><img class="od" <?=deli_src(dfile('2'))?> alt="ODODO"><?php endif;?>
+<?php if($profile):?>
+<h1><?=esc_html(wp_strip_all_tags($profile[0]))?></h1>
+<div class="copy"><h2><?=esc_html(wp_strip_all_tags($profile[1]))?></h2><?=wp_kses_post(wpautop($profile[2]))?></div>
+<?php else:?>
 <h1><?=esc_html($key==='ododo'?dtr('ODODO cookies','كوكيز أودودو'):dt($id))?></h1>
 <div class="copy"><?=wp_kses_post(wpautop($body))?><?php if($key==='ododo'):?><p><?=dtr('Explore four soft and chewy protein cookie flavours below.','اكتشف أربع نكهات من كوكيز البروتين الطرية بالأسفل.')?></p><?php endif;?></div>
 <?php if($key==='resources'):?><a class="cta" download href="<?=esc_url(dfile('catalog'))?>"><?=dtr('Download catalogue','تحميل الكتالوج')?> PDF</a>
@@ -36,6 +44,7 @@ $parent=$type==='d_product'?dm($id,'cat'):($type==='d_recipe'?'recipes':(in_arra
 <div class="contacts"><?php if(dox('phone')):?><a dir="ltr" href="tel:<?=esc_attr(preg_replace('/[^+0-9]/','',dox('phone')))?>"><?=esc_html(dox('phone'))?></a><?php endif;if(dox('email')):?><a href="mailto:<?=esc_attr(dox('email'))?>"><?=esc_html(dox('email'))?></a><?php endif;echo esc_html(dox(da()?'address':'address_en'));?></div>
 
 <?php elseif(!$list||$key==='ododo'):dlink($key==='about'||$type==='d_recipe'?'products':'contact','cta');endif;?>
+<?php endif;?>
 <?php if($key==='contact')deli_scene($key,$id);?></div>
 <?php if($key==='contact'):?>
 <form class="inquiry" action="<?=esc_url(admin_url('admin-post.php'))?>" method="post">
@@ -51,8 +60,15 @@ $parent=$type==='d_product'?dm($id,'cat'):($type==='d_recipe'?'recipes':(in_arra
 <?php elseif($list):deli_scene($key,$id);else:?>
 <img class="feature <?=in_array(dm($id,'pic'),['4','5','6'])?'photo':''?>" <?=deli_src(dpic($id))?> alt="<?=esc_attr(dt($id))?>">
 <?php endif;?></section>
+<?php if($profile):?>
+<div class="companyStory">
+<?php foreach(array_slice($profile,3,-1) as $paragraph) echo wp_kses_post(wpautop($paragraph));?>
+<div class="companySignature"><?=wp_kses_post(wpautop(end($profile)))?></div>
+<?php dlink('products','cta');?>
+</div>
+<?php endif;?>
 <?php if(in_array($key,['about','quality'])):?>
-<div class="brandWalk"><h2><?=dtr('Explore Delicosa','اكتشف دليكوسا')?></h2><div class="cards"><?php foreach([$key==='about'?'quality':'about','foodservice','ododo'] as $destination):?>
+<div class="brandWalk"><h2><?=dtr('Explore Delicosa','اكتشف ديليكوزا')?></h2><div class="cards"><?php foreach([$key==='about'?'quality':'about','foodservice','ododo'] as $destination):?>
 <a class="product" href="<?=esc_url(durl($destination))?>"><div><img <?=deli_src(dpic(did($destination)))?> alt=""></div><h2><?=esc_html(dt($destination))?> ↗</h2></a>
 <?php endforeach;?></div></div><?php endif;?>
 <?php if($list||$key==='foodservice'):
