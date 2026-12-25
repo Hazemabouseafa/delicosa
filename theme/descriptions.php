@@ -346,3 +346,28 @@ function deli_ready_meals_33(){
 }
 add_action('init','deli_ready_meals_33',220);
 add_action('after_switch_theme','deli_ready_meals_33',170);
+
+
+function deli_filled_cookie_dough_44(){
+    if(get_option('deli_filled_dough_44') || !get_option('deli_ready_meals_33'))return;
+    $croissant=get_page_by_path('range-croissant-dough',OBJECT,'d_product');
+    if($croissant && dm($croissant->ID,'cat')==='dough'){
+        if(!wp_update_post(['ID'=>$croissant->ID,'post_title'=>'Croissant','meta_input'=>['_d_arabic'=>'كرواسون']]))return;
+    }
+    $light=get_page_by_path('cookie-dough-light',OBJECT,'d_product');
+    $image=$light?get_post_thumbnail_id($light):0;
+    $pic=($light?dm($light->ID,'pic'):'')?:'white-cookie-light';
+    foreach(['nutella'=>['Nutella','نوتيلا',903],'lotus'=>['Lotus','لوتس',904]] as $key=>[$en,$ar,$order]){
+        $slug='cookie-dough-'.$key;
+        if(get_page_by_path($slug,OBJECT,'d_product'))continue;
+        $meta=['_d_key'=>$slug,'_d_cat'=>'dough','_d_pic'=>$pic,'_d_illustrated'=>1,
+            '_d_weight'=>'50 g','_d_weight_ar'=>'50 جم',
+            '_d_arabic'=>"عجينة كوكيز بقطع الشوكولاتة - 50 جم (حشو $ar)"];
+        if($image)$meta['_thumbnail_id']=$image;
+        if(!wp_insert_post(['post_type'=>'d_product','post_status'=>'publish','post_name'=>$slug,
+            'post_title'=>"Chocolate Chip Cookie Dough - 50 g ($en Filling)",'menu_order'=>$order,'meta_input'=>$meta]))return;
+    }
+    update_option('deli_filled_dough_44',1);
+}
+add_action('init','deli_filled_cookie_dough_44',230);
+add_action('after_switch_theme','deli_filled_cookie_dough_44',180);
