@@ -42,7 +42,7 @@
 body.home .waFloat{inset-inline-end:auto;inset-inline-start:clamp(12px,2vw,32px)}
 body.home .waFloat span{inset-inline-end:auto;inset-inline-start:calc(100% + 10px)}
 body:has(.waFloat) #bakeryFooter .footBase{padding-inline:58px}
-#story #top .item[data-scene=desserts]>img{width:min(40vw,49svh);max-height:44%;object-fit:contain;top:54%}
+#story #top .item[data-scene=desserts]>img{width:min(40vw,49svh);top:54%}
 @media(hover:hover){
  .waFloat:hover{transform:translateY(-3px)}
  .waFloat:hover span{opacity:1}
