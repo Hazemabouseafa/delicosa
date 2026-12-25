@@ -26,9 +26,7 @@ function deli_partners($preview=false){
         $src=deli_partner_src($item['image']);
         if(!$src)continue;
         $name=$item[da()?'ar':'en']?:($item['en']?:$item['ar']);
-        echo '<figure><img alt="" decoding="async" src="'.esc_url($src).'">';
-        if(!$preview)echo '<figcaption>'.esc_html($name).'</figcaption>';
-        echo '</figure>';
+        echo '<figure><img alt="'.esc_attr($preview?'':$name).'" decoding="async" src="'.esc_url($src).'"></figure>';
         if($preview && ++$shown===8)break;
     }
     echo '</div>';

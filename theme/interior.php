@@ -8,7 +8,17 @@ add_action('wp_enqueue_scripts',function(){
  wp_enqueue_script('inner-motion',dasset('interior.js'),['scrolltrigger'],filemtime(__DIR__.'/interior.js'),true);
 },40);
 function deli_scene($key,$id){
- $map=['products'=>['hero','cookie','bread'],'pastry'=>['hero','b','a'],'bread'=>['bread'],'desserts'=>['food-77'],'sandwiches'=>['illustration-0'],'salads'=>['white-illustration-24'],'ready-meals'=>['range-37'],'dough'=>['raw-roll'],'b2b'=>['bread','hero'],'recipes'=>['cookie','hero'],'foodservice'=>['bread','hero'],'resources'=>['hero','cookie'],'literature'=>['bread'],'faq'=>['cookie','ball'],'planner'=>['bread'],'seasonal'=>['cake'],'distribution'=>['bread'],'cafes'=>['hero'],'hotels'=>['bread'],'takeaway'=>['cookie','ball'],'contact'=>['hero'],'export'=>['bread'],'ododo'=>['box']];
+ if($key==='b2b'){
+   $products=['bread','scene-sandwich','cake','scene-salad','cookie','meal-fries'];
+   echo '<div class="horecaOrbit" dir="ltr" aria-hidden="true"><div class="orbitCore"><img '.deli_src(dfile('hero'),'240px').' alt=""></div><div class="orbitWheel">';
+   foreach($products as $i=>$art){
+      $angle=2*M_PI*$i/count($products);
+      printf('<img style="left:%.3F%%;top:%.3F%%" %s alt="">',50+50*cos($angle),50+50*sin($angle),deli_src(dfile($art),'130px'));
+   }
+   echo '</div></div>';
+   return;
+ }
+ $map=['products'=>['hero','cookie','bread'],'pastry'=>['hero','b','a'],'bread'=>['bread'],'desserts'=>['food-77'],'sandwiches'=>['illustration-0'],'salads'=>['white-illustration-24'],'ready-meals'=>['range-37'],'dough'=>['raw-roll'],'recipes'=>['cookie','hero'],'foodservice'=>['bread','hero'],'resources'=>['hero','cookie'],'literature'=>['bread'],'faq'=>['cookie','ball'],'planner'=>['bread'],'seasonal'=>['cake'],'distribution'=>['bread'],'cafes'=>['hero'],'hotels'=>['bread'],'takeaway'=>['cookie','ball'],'contact'=>['hero'],'export'=>['bread'],'ododo'=>['box']];
  $images=$map[$key]??['hero'];
  if(has_post_thumbnail($id))$images=['custom'];
  echo '<div class="foodScene" aria-hidden="true"><div class="sunDisc"></div>';

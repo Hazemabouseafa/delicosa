@@ -38,7 +38,13 @@
   if(!touch)for(const image of find('.guideCards .cover>img')){
    gsap.fromTo(image,{scale:1.08},{scale:1,ease:'none',scrollTrigger:{trigger:image.parentElement,start:'top bottom',end:'center 40%',scrub:.35}})
   }
-  const story=page.querySelector('.storyPhoto img')
+  const wheel=page.querySelector('.orbitWheel')
+  if(wheel){
+   const cycle=gsap.timeline({repeat:-1,paused:true,defaults:{duration:38,ease:'none'}})
+   cycle.to(wheel,{rotation:360},0).to(wheel.children,{rotation:-360},0)
+   ScrollTrigger.create({trigger:wheel.parentElement,start:'top bottom',end:'bottom top',animation:cycle,toggleActions:'play pause resume pause'})
+  }
+  const story=page.querySelector('.storyPhoto img:not(.horecaLogo)')
   if(story&&!touch)gsap.fromTo(story,{scale:1.16,yPercent:-4},{scale:1.09,yPercent:3,ease:'none',scrollTrigger:{trigger:'.guideStory',start:'top bottom',end:'bottom top',scrub:.5}})
   let timer
   function refresh(){clearTimeout(timer);timer=setTimeout(()=>ScrollTrigger.refresh(),130)}
