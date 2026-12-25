@@ -3,7 +3,7 @@ $groups=deli_groups();$hub=isset($groups[$key]);$dept=$hub?'home':(in_array($key
 $lines=array_values(array_filter(array_map('trim',explode("\n",wp_strip_all_tags($body)))));
 $intro=array_shift($lines);
 $targets=[
- 'b2b'=>['products','planner','export'],'cafes'=>['croissant','rolls','cakes'],'hotels'=>['rolls','sweet','cakes'],'takeaway'=>['croissant','rolls','chocolate-chip'],'distribution'=>['products','literature','export'],'seasonal'=>['rolls','sandwich','tomato']];
+ 'b2b'=>['products','planner','export'],'cafes'=>['range-frozen-baked-croissant','rolls','cakes'],'hotels'=>['rolls','pastry','cakes'],'takeaway'=>['range-frozen-baked-croissant','rolls','chocolate-chip'],'distribution'=>['products','literature','export'],'seasonal'=>['rolls','sandwich','tomato']];
 ?>
 <div class="guideTitle"><div>
 <div class="crumb"><?php dlink($dept);?> &nbsp; / &nbsp; <?=esc_html(dt($id))?></div>

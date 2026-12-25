@@ -34,7 +34,7 @@ header{z-index:15}header>a{background:none}header img{display:block}header{mix-b
 .item{text-align:center;color:white;overflow:hidden}
 .item h2{top:36%;margin:0;font-size:min(24vw,37svh);letter-spacing:-.07em;line-height:1.3}
 .item>img{top:56%;width:min(51vw,93svh);filter:drop-shadow(0 28px 15px #2c130535)}
-.item:nth-child(3)>img{width:min(36vw,63svh);top:54%}
+.item[data-scene=desserts]>img{width:min(36vw,63svh);top:54%}
 .item p,#caption{position:absolute;bottom:15%;width:94%;left:3%;text-align:center;font-size:clamp(16px,1.5vw,24px)}
 #tabs{position:absolute;bottom:5%;white-space:nowrap;display:flex;justify-content:center;gap:3vw;width:100%;color:white}
 #tabs button{padding:10px 4px;border-bottom:2px solid transparent}
@@ -69,7 +69,7 @@ dialog{border:none;border-radius:20px}dialog::backdrop{background:#10284480}
 @media(max-aspect-ratio:9/10){
 #bun{width:96vw;top:55%}#stamp{width:19vw;right:6%;top:63%}
 #hot,#break{font-size:10vw}#hot{top:30%}#break{top:71%}
-#bake,.pair{width:94vw}.item h2{top:34%;font-size:25vw}.item>img{width:88vw;top:51%}.item:nth-child(3)>img{width:68vw;top:53%}
+#bake,.pair{width:94vw}.item h2{top:34%;font-size:25vw}.item>img{width:88vw;top:51%}.item[data-scene=desserts]>img{width:68vw;top:53%}
 .item p{bottom:22%;padding:0 5vw;line-height:1.5}#tabs{bottom:11%;gap:5vw}
 #camera{--w:77vw}#brand{width:51vw;top:23%}#shade{width:68vw;top:65%}
 .ball{width:21vw}#whole{width:66vw}#halves{width:81vw}#caption{font-size:7vw;bottom:20%}#next{bottom:2%;width:36px;height:36px}#replay{top:89%}}
@@ -79,11 +79,11 @@ dialog{border:none;border-radius:20px}dialog::backdrop{background:#10284480}
 #hot{top:14%;font-size:min(7vw,10svh)}#break{top:85%;font-size:min(6vw,9svh)}
 #bake{width:min(61vw,100svh)}
 .item h2{top:30%;font-size:min(22vw,33svh)}
-.item:nth-child(3)>img{width:min(34vw,48svh);top:57%}
+.item[data-scene=desserts]>img{width:min(34vw,48svh);top:57%}
 #camera{top:51%;--w:min(46vw,66svh)}
 #caption{bottom:12%;font-size:min(3.6vw,6svh)}
 }
-@media(max-aspect-ratio:9/10){.item:nth-child(3) h2{top:31%}#stamp{top:62%}}
+@media(max-aspect-ratio:9/10){.item[data-scene=desserts] h2{top:31%}#stamp{top:62%}}
 #retail .ball,#whole,#halves{filter:drop-shadow(0 15px 10px #78370d30)}
 #shop,#retail{contain:paint}
 

@@ -1,7 +1,7 @@
 (()=>{
 const refs=new Map()
 const $=s=>{if(!refs.has(s))refs.set(s,document.querySelector(s));return refs.get(s)},all=s=>[...document.querySelectorAll(s)],C=x=>Math.min(1,Math.max(0,x)),S=x=>C(x)**2*(3-2*C(x)),reduce=window.deliMotion[2]||matchMedia('(prefers-reduced-motion:reduce)').matches
-const canvas=$('#dust'),ctx=canvas.getContext('2d'),main=$('main'),steps=[0,1.65,2.65,3.55,4.65,5.75,6.95,7.95,9.05,10]
+const canvas=$('#dust'),ctx=canvas.getContext('2d'),main=$('main')
 let ar=document.documentElement.lang==="ar",t=0,w,h,seed=75
 const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
 const touch=matchMedia('(pointer:coarse)').matches
@@ -24,6 +24,17 @@ ctx.globalAlpha=1
 }
 const previous=new WeakMap()
 const torn=all('#torn img'),items=all('.item'),tabs=all('#tabs button'),lids=all('.lid'),balls=all('.ball'),halves=all('#halves img')
+// Give each category a full scroll interval, keeping the intro and box animation timings.
+const extra=(items.length-3)*1.1,total=10+extra
+const stops=items.map((_,i)=>3.55+i*1.1)
+const steps=[0,1.65,2.65,...stops,...[6.95,7.95,9.05,10].map(v=>v+extra)]
+$('#story').style.height=(535+extra*45)+'svh'
+const strip=$('#tabs')
+function centerTab(i){
+ const button=tabs[i]
+ if(!button)return
+ strip.scrollLeft+=(button.getBoundingClientRect().left+button.offsetWidth/2)-(strip.getBoundingClientRect().left+strip.clientWidth/2)
+}
 let was=-1,active=-1,lastSlide=-1,float
 function inert(el,v){if(el.inert!==v)el.inert=v}
 function fx(el,o,tr=''){
@@ -46,11 +57,12 @@ function prepareScenes(p){
   if(root.id==='retail')document.body.classList.add('retail-ready')
  }
 }
-function render(p){
+function render(frame){
+ const p=frame<=3.55?frame:frame>=5.75+extra?frame-extra:3.55+(frame-3.55)*2.2/Math.max(1.1,2.2+extra)
  prepareScenes(p)
  if(float)float.paused(p>=1.26||document.hidden)
- const last=was;was=t=p;let E=(a,b)=>S((p-a)/(b-a)),cold=E(.72,1.26),rise=E(0,1.4),tear=E(1.94,2.24),gap=E(2,2.77),shop=E(2.77,3.44),ret=E(5.97,6.76),end=E(9.1,9.42),open=E(7,7.8),fly=E(7.38,8.3),baked=E(8.28,8.94),dir=ar?-1:1
- $('#meter').style.transform='scaleX('+p/10+')'
+ const last=was;was=p;t=frame;let E=(a,b)=>S((p-a)/(b-a)),cold=E(.72,1.26),rise=E(0,1.4),tear=E(1.94,2.24),gap=E(2,2.77),shop=E(2.77,3.44),ret=E(5.97,6.76),end=E(9.1,9.42),open=E(7,7.8),fly=E(7.38,8.3),baked=E(8.28,8.94),dir=ar?-1:1
+ $('#meter').style.transform='scaleX('+frame/total+')'
 
  fx('footer',1-E(.04,.46),'translateY('+100*rise+'%)')
  fx('h1',1-E(.06,.65),'translate(-50%,-50%) scale('+(1+rise)+')')
@@ -63,13 +75,23 @@ function render(p){
  fx('#torn',tear*(1-shop))
  if(p<=3.45||last<=3.45)for(let [i,el] of torn.entries()){let k=i?1:-1;el.style.transform='translateX('+k*(-8+gap*19+shop*80)+'%) rotate('+k*gap*13+'deg)'}
  inert($('#shop'),p<3.1||p>6.4);inert($('#retail'),p<6.4);fx('#shop',shop*(1-E(6.72,6.8)),'translateY('+(100-100*shop)+'%)')
- let n=E(3.72,4.54)+E(4.82,5.64)
- if(active!==Math.round(n)){active=Math.round(n);items.forEach((el,i)=>{inert(el,active!==i);tabs[i].setAttribute('aria-pressed',active===i)})}
+ const segment=Math.min(items.length-1,Math.max(0,Math.floor((frame-3.55)/1.1)))
+ const n=segment+((segment<items.length-1)?S((frame-stops[segment]-.17)/.82):0)
+ const selected=ret>.5?items.length:Math.round(n)
+ if(active!==selected){
+  active=selected
+  items.forEach((el,i)=>inert(el,active!==i))
+  tabs.forEach((button,i)=>button.setAttribute('aria-pressed',active===i))
+  centerTab(active)
+ }
  if(lastSlide!==n)items.forEach((el,i)=>{
- let dx=(i-n)*dir;el.style.transform='translateX('+100*dx+'%)'
- el.querySelector('h2').style.transform='translateX('+dx*32+'%)'
- el.querySelector('img').style.transform='translateX('+dx*70+'%) rotate('+dx*39+'deg) scale('+(1-.3*Math.abs(dx))+')'
-
+  const dx=(i-n)*dir,offset=Math.abs(dx)
+  el.style.visibility=offset>=1?'hidden':'inherit'
+  if(offset>=1)return
+  el.style.transform='translateX('+100*dx+'%)'
+  el.querySelector('h2').style.transform='translateX('+dx*32+'%)'
+  const tilt=el.dataset.scene==='ready-meals'?8:el.dataset.scene==='salads'?15:36
+  el.querySelector('img').style.transform='translate('+dx*65+'%,'+offset*12+'%) rotate('+dx*tilt+'deg) scale('+(1-.24*offset)+')'
  })
  lastSlide=n
  $('#tabs').style.pointerEvents=p>3.1&&p<6.4?'auto':'none'
@@ -92,24 +114,27 @@ function render(p){
  particles(p)
 }
 function distance(){return Math.max(1,$('#story').offsetHeight-main.offsetHeight)}
-function go(x){prepareScenes(x);scrollTo({top:distance()*x/10,behavior:reduce?'instant':'smooth'})}
+function go(x){prepareScenes(x);scrollTo({top:distance()*x/total,behavior:reduce?'instant':'smooth'})}
+if(reduce)$('#story').style.height=(535+extra*30)+'svh'
 $('#explore').onclick=e=>{e.preventDefault();go(1.65)}
 all('#tabs button').forEach((b,i)=>b.onclick=()=>go(steps[i+3]))
-$('#next').onclick=()=>go(steps.find(v=>v>t+.13)||10)
+$('#next').onclick=()=>go(steps.find(v=>v>t+.13)||total)
 $('#replay').onclick=()=>go(0)
 
 gsap.registerPlugin(ScrollTrigger)
 if(touch)ScrollTrigger.config({ignoreMobileResize:true})
 let play={frame:0}
-gsap.to(play,{frame:10,ease:'none',scrollTrigger:{start:0,end:distance,scrub:reduce||touch?true:.18,snap:reduce?false:{
+gsap.to(play,{frame:total,ease:'none',scrollTrigger:{start:0,end:distance,scrub:reduce||touch?true:.18,snap:reduce?false:{
  snapTo:v=>{
- const phase=v*10;
- if(phase>3.74&&phase<4.53)return phase<4.13?.368:.46;
- if(phase>4.84&&phase<5.63)return phase<5.23?.477:.57;
+ const phase=v*total
+ for(let i=0;i<stops.length-1;i++){
+  const delta=phase-stops[i]
+  if(delta>.17&&delta<.99)return (delta<.58?stops[i]+.12:stops[i+1]-.05)/total
+ }
  return v
  },inertia:false,delay:touch?.35:.20,duration:{min:.12,max:.32},ease:'power2.out'
 },invalidateOnRefresh:true},onUpdate:()=>render(reduce?steps.reduce((a,b)=>Math.abs(a-play.frame)<Math.abs(b-play.frame)?a:b):play.frame)})
-addEventListener('resize',()=>{if(resize())render(t)})
+addEventListener('resize',()=>{if(resize()){render(t);centerTab(active)}})
 render(play.frame)
 document.addEventListener('visibilitychange',()=>float?.paused(document.hidden||t>=1.26))
 if(!reduce)float=gsap.to('#bun img',{yPercent:-3,rotation:1.5,duration:2.6,yoyo:true,repeat:-1,ease:'sine.inOut'})

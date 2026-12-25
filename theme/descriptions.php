@@ -291,3 +291,30 @@ function deli_catalogue_31(){
 }
 add_action('init','deli_catalogue_31',200);
 add_action('after_switch_theme','deli_catalogue_31',150);
+
+function deli_pastry_32(){
+    if(get_option('deli_pastry_32') || !get_option('deli_catalogue_31'))return;
+    $names=[
+        'range-danish-mesh'=>['Danish','دانش'],
+        'range-raspberry-fold'=>['Berry Pie','فطيرة توت'],
+        'range-chelsea-bun'=>['Chelsea Bun','تشيلسي بان'],
+        'range-frozen-baked-croissant'=>['Plain Croissant','كرواسون سادة']
+    ];
+    $ids=get_option('deli_ids',[]);
+    foreach($names as $slug=>[$en,$ar]){
+        $item=get_page_by_path($slug,OBJECT,'d_product');
+        if(!$item || dm($item->ID,'cat')!=='pastry')continue;
+        if(!wp_update_post(['ID'=>$item->ID,'post_title'=>$en,'meta_input'=>['_d_arabic'=>$ar]]))return;
+        if($slug==='range-frozen-baked-croissant')$ids[$slug]=$item->ID;
+    }
+    update_option('deli_ids',$ids);
+    foreach(['sweet','croissant'] as $key){
+        $id=did($key);
+        if($id && get_post_type($id)==='d_product' && dm($id,'cat')==='pastry' && get_post_status($id)==='publish'){
+            if(!wp_update_post(['ID'=>$id,'post_status'=>'draft']))return;
+        }
+    }
+    update_option('deli_pastry_32',1);
+}
+add_action('init','deli_pastry_32',210);
+add_action('after_switch_theme','deli_pastry_32',160);

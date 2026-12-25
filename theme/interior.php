@@ -24,7 +24,7 @@ function deli_dish($id){
 }
 function deli_recipe_page($id,$body){
  $steps=array_values(array_filter(array_map('trim',explode("\n",wp_strip_all_tags($body)))));
- $ingredient=array_shift($steps);$product=['fig'=>'croissant','tomato'=>'loaves','sandwich'=>'cookies'][dm($id,'key')]??'products';
+ $ingredient=array_shift($steps);$product=['fig'=>'range-frozen-baked-croissant','tomato'=>'loaves','sandwich'=>'cookies'][dm($id,'key')]??'products';
  ?>
  <div class="dishLayout"><div class="dishPhoto"><?php deli_dish($id);?></div>
  <div><div class="crumb"><?php dlink('recipes');?> / <?=esc_html(dt($id))?></div>

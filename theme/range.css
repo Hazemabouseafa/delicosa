@@ -86,3 +86,34 @@ body:not(.home) .insidePage .odoHead h1{font-size:clamp(30px,4vw,60px);line-heig
 @media(max-width:680px){.odoCaption strong{font-size:clamp(16px,5.1vw,23px)}}
 .insidePage .retailLines a{font-size:clamp(12px,1.2vw,16px);padding:12px 16px}
 @media(max-width:560px){.insidePage .retailLines{gap:7px}.insidePage .retailLines a{padding:11px 8px}}
+#story #top #shop #tabs{left:50%;translate:-50% 0;width:max-content;max-width:calc(100% - 200px);justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;gap:6px}
+#story #top #tabs::-webkit-scrollbar{display:none}
+#story #top #shop #tabs button{flex:none;font-size:clamp(13px,1.04vw,17px);padding:8px 12px}
+#story #top #shop .item h2{white-space:nowrap}
+#story #top #shop .item:is([data-scene=sandwiches],[data-scene=ready-meals]) h2{font-size:min(15vw,27svh);top:31%}
+html:lang(ar) #story #top #shop .item[data-scene=ready-meals] h2{font-size:min(10.5vw,19svh)}
+#story #top #shop .item[data-scene=dough]>img{width:min(57vw,83svh);top:55%}
+#story #top #shop .item:is([data-scene=salads],[data-scene=ready-meals],[data-scene=sandwiches])>img{width:min(45vw,60svh);height:40%;object-fit:contain;top:56%}
+#story #top #shop .item[data-scene=sandwiches]>img{width:min(53vw,70svh);height:45%;top:54%}
+@media(max-width:1050px){
+ #story #top #shop #tabs{max-width:calc(100% - 144px)}
+ #story #top #shop #tabs button{padding-inline:10px}
+}
+@media(max-aspect-ratio:9/10){
+ #story #top #shop .item:is([data-scene=sandwiches],[data-scene=ready-meals]) h2{font-size:min(14.5vw,10svh);top:27%}
+ #story #top #shop .item:is([data-scene=dough],[data-scene=salads],[data-scene=ready-meals],[data-scene=sandwiches])>img{top:51%;width:83vw;height:32%;object-fit:contain}
+ #story #top #shop #tabs{max-width:calc(100% - 36px);bottom:17%}
+ #story #top #shop .item p{bottom:24%;margin:0}
+ #story #top #shop .item p a{font-size:clamp(12px,3.55vw,17px);line-height:1.45}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #story #top #shop .item:is([data-scene=sandwiches],[data-scene=ready-meals]) h2{font-size:15svh;top:23%}
+ #story #top #shop .item:is([data-scene=dough],[data-scene=salads],[data-scene=ready-meals],[data-scene=sandwiches])>img{top:49%;width:52svh;height:34%;object-fit:contain}
+ #story #top #shop #tabs button{padding:4px 10px;min-height:34px}
+}
+@media(max-aspect-ratio:9/10) and (max-height:775px){
+ #story #top #shop #tabs{bottom:9%;max-width:calc(100% - 144px)}
+ #story #top #shop .item p{bottom:20%;padding-inline:9vw}
+ #story #top #shop .item p a{padding-block:5px}
+ #story #top #caption{bottom:21%;max-width:90%;left:5%;text-wrap:balance}
+}

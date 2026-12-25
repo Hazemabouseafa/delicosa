@@ -10,12 +10,29 @@
 <img class="mid" id="bake" <?=deli_src(dfile('hero'))?>  alt="Baked croissant">
 <div class="pair mid" id="torn"><img fetchpriority="low" <?=deli_src(dfile('a'))?>  alt=""><img fetchpriority="low" <?=deli_src(dfile('b'))?>  alt=""></div>
 <h2 class="mid" id="break"><?=esc_html(dcopy(5))?></h2>
+<?php
+$scenes=[
+ 'dough'=>['#356380','ice',19,19],
+ 'pastry'=>['#0861ad','hero',6,13],
+ 'bread'=>['#ab5520','bread',8,14],
+ 'desserts'=>['#721f39','cheesecake',10,15],
+ 'salads'=>['#246247','scene-salad',21,21],
+ 'sandwiches'=>['#993921','scene-sandwich',23,23],
+ 'ready-meals'=>['#164865','scene-meal',25,25]
+];
+$journey=array_values(array_filter($categories,fn($c)=>get_post_status(did($c))==='publish' && (isset($scenes[$c])||$c==='ododo')));
+?>
 <div id="shop">
-<div class="item" style="background:#0861ad"><h2 class="mid"><?=esc_html(dcopy(6))?></h2><img class="mid" <?=deli_src(dfile('hero'))?>  alt="Croissant"><p><a href="<?=esc_url(durl('pastry'))?>"><?=esc_html(dcopy(7))?> ↗</a></p></div>
-<div class="item" style="background:#ab5520"><h2 class="mid"><?=esc_html(dcopy(8))?></h2><img class="mid" <?=deli_later('bread')?>  alt="Bread"><p><a href="<?=esc_url(durl('bread'))?>"><?=esc_html(dcopy(9))?> ↗</a></p></div>
-<div class="item" style="background:#721f39"><h2 class="mid"><?=esc_html(dcopy(10))?></h2><img class="mid" <?=deli_later('cheesecake')?>  alt="<?=dtr('Classic cheesecake slice','شريحة تشيز كيك سادة')?>" ><p><a href="<?=esc_url(durl('desserts'))?>"><?=esc_html(dcopy(11))?> ↗</a></p></div>
+<?php foreach($journey as $c):if($c==='ododo')continue;[$color,$art,$title]=$scenes[$c];?>
+<div class="item" data-scene="<?=$c?>" style="background:<?=$color?>">
+<h2 class="mid"><?=esc_html(dcopy($title))?></h2>
+<img class="mid" <?=deli_later($art)?> alt="">
+<p><a href="<?=esc_url(durl($c))?>"><?=esc_html(dcopy($title+1))?> ↗</a></p></div>
+<?php endforeach;?>
 <small class="mid"><?=esc_html(dcopy(12))?></small>
-<div id="tabs"><button><?=esc_html(dcopy(13))?></button><button><?=esc_html(dcopy(14))?></button><button><?=esc_html(dcopy(15))?></button></div>
+<div id="tabs" role="group" aria-label="<?=esc_attr(dt('products'))?>">
+<?php foreach($journey as $c):?><button data-step="<?=$c?>"><?=esc_html($c==='ododo'?'ODODO':dcopy($scenes[$c][3]))?></button><?php endforeach;?>
+</div>
 </div>
 <div id="retail">
 <img class="mid" id="brand" <?=deli_later('2')?>  alt="ODODO">

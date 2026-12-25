@@ -35,7 +35,7 @@ html:lang(ar) body #globalNav.dnav,html:lang(ar) .spot,html:lang(ar) #directory{
 #story #hot{top:11%}
 #story #bake{width:min(60vw,90svh)}
 #story .item>img{width:min(51vw,78svh)}
-#story .item:nth-child(3)>img{width:min(34vw,42svh)}
+#story .item[data-scene=desserts]>img{width:min(34vw,42svh)}
 #story #brand{width:min(20vw,31svh)}
 #story #halves{width:min(44vw,55svh)}
 #story #whole{width:min(34vw,43svh)}
@@ -103,7 +103,7 @@ html:lang(ar) body .info h1,html:lang(ar) body .rfq h1{font-size:clamp(30px,3.35
 @media(max-width:782px){body.admin-bar{--wp:46px}html{--bar:68px}body #globalNav.dnav{gap:10px;padding:0 4%;font-size:13px}#globalNav .logoLink img{width:82px}#globalNav .quote{padding:10px 13px;font-size:12px}#globalNav .quote span{display:none}#globalNav #lang{font-size:12px;padding:3px}.details,.rfq,.specGroup{grid-template-columns:1fr}.details{gap:26px}.showcase{aspect-ratio:1.25}.showcase img{max-height:60vw}.showcase .packet{width:51%}.metrics div{padding-inline:3vw;font-size:12px}.actions{gap:12px;font-size:15px}.specGroup{font-size:15px}.specs,.other{margin-top:44px}.rfq .two{display:block}.rfq .inquiry{padding:18px}.spot .lead{align-items:start;flex-direction:column}.spot h2{font-size:10vw}.spot .cards{gap:15px}.spot h3{font-size:20px}.spot{padding-block:48px}.trail{margin-block:16px}html:lang(ar) .spot h2{font-size:8vw}.variations{gap:7px}.variations .packet{width:32px}.specGroup dl>div{flex-wrap:wrap;gap:6px}}
 @media(max-width:420px){body #globalNav.dnav{gap:6px;padding:0 3%}#globalNav .logoLink img{width:74px}#globalNav .lookup svg{width:18px}#globalNav .quote{padding:10px 9px}}
 @media(max-width:350px){#globalNav .lookup{display:none}#globalNav #lang{margin-inline-start:auto}}
-@media(max-aspect-ratio:9/10){#story h1,html:lang(ar) #story h1{top:25%}#story #bun{width:92vw;top:53%}#story #stamp{top:61%}#story #hot{top:25%}#story #bake,#story .item>img{width:87vw}#story .item:nth-child(3)>img{width:65vw}#story #brand{width:48vw}#story #camera{--w:76vw}#story #caption{font-size:6.5vw}#story #whole{width:63vw}#story #halves{width:78vw}}
+@media(max-aspect-ratio:9/10){#story h1,html:lang(ar) #story h1{top:25%}#story #bun{width:92vw;top:53%}#story #stamp{top:61%}#story #hot{top:25%}#story #bake,#story .item>img{width:87vw}#story .item[data-scene=desserts]>img{width:65vw}#story #brand{width:48vw}#story #camera{--w:76vw}#story #caption{font-size:6.5vw}#story #whole{width:63vw}#story #halves{width:78vw}}
 @media(max-height:520px){html{--bar:50px}#globalNav .logoLink img{width:68px}#story #tabs{bottom:0}#story #hot{font-size:6svh}}
 .printHead,.printFoot{display:none}
 @media print{
