@@ -264,16 +264,14 @@ if(!reduce)float=gsap.to('#bun img',{yPercent:-3,rotation:1.5,duration:2.6,yoyo:
  const section=document.querySelector('#partnerStrip')
  if(!section||window.deliMotion.reduce||!window.gsap)return
  const view=section.querySelector('.stripWindow'),track=view.firstElementChild,set=track.firstElementChild
- const button=section.querySelector('button'),pauseLabel=button.getAttribute('aria-label')
  const rtl=getComputedStyle(view).direction==='rtl'
  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
   if(set.children.length<2)return
   view.classList.add('running')
-  button.hidden=false
-  let loop,width=0,visible=false,paused=false,hover=false,timer,active
+  let loop,width=0,visible=false,hover=false,timer,active
   const sync=()=>{
    if(!loop)return
-   const stop=paused||hover||!!active
+   const stop=hover
    loop.paused(!visible||document.hidden)
    gsap.to(loop,{timeScale:stop?0:1,duration:stop?.25:.65,ease:'power2.out',overwrite:true})
   }
@@ -302,31 +300,27 @@ if(!reduce)float=gsap.to('#bun img',{yPercent:-3,rotation:1.5,duration:2.6,yoyo:
   watch.observe(view)
   const events=new AbortController(),opts={signal:events.signal}
   document.addEventListener('visibilitychange',sync,opts)
-  track.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;sync()}},opts)
-  track.addEventListener('pointerleave',()=>{hover=false;sync()},opts)
+  track.addEventListener('pointerover',e=>{
+   if(e.pointerType==='mouse'&&e.target.matches('img')){hover=true;sync()}
+  },opts)
+  track.addEventListener('pointerout',e=>{
+   if(e.pointerType==='mouse'&&e.target.matches('img')){hover=false;sync()}
+  },opts)
   track.addEventListener('pointerdown',e=>{
-   if(e.pointerType==='mouse')return
+   if(e.pointerType==='mouse'||!e.target.matches('img'))return
    clearTimeout(timer)
    active?.classList.remove('active')
-   active=e.target.closest('span')
-   active?.classList.add('active')
-   sync()
-   timer=setTimeout(()=>{active?.classList.remove('active');active=null;sync()},1800)
+   active=e.target.parentElement
+   active.classList.add('active')
+   timer=setTimeout(()=>{active.classList.remove('active');active=null},1800)
   },opts)
-  button.onclick=()=>{
-   paused=!paused
-   button.setAttribute('aria-pressed',String(paused))
-   button.setAttribute('aria-label',paused?button.dataset.play:pauseLabel)
-   sync()
-  }
   layout()
   return ()=>{
    events.abort();watch.disconnect();resize.disconnect();clearTimeout(timer)
    active?.classList.remove('active')
    if(loop){gsap.killTweensOf(loop);loop.kill()}
    track.replaceChildren(set);track.style.removeProperty('transform')
-   view.classList.remove('running');button.hidden=true;button.onclick=null
-   button.setAttribute('aria-pressed','false');button.setAttribute('aria-label',pauseLabel)
+   view.classList.remove('running')
   }
  })
 })()

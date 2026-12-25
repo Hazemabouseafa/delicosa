@@ -54,7 +54,6 @@ function deli_partner_strip(){
     <div role="region" id="partnerStrip" aria-labelledby="partnerTitle">
       <div class="stripHeading">
         <h2 id="partnerTitle"><a href="<?=esc_url(durl('distribution'))?>"><?=esc_html(dt('distribution'))?> <span aria-hidden="true">↗</span></a></h2>
-        <button hidden type="button" aria-label="<?=dtr('Pause logos','إيقاف حركة الشعارات')?>" data-play="<?=dtr('Play logos','تشغيل حركة الشعارات')?>" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 3h3v12H4zm7 0h3v12h-3z"/><path d="M5 2l11 7L5 16z"/></svg></button>
       </div>
       <div class="stripWindow"><div class="stripTrack"><div class="stripSet">
         <?php foreach($logos as [$src,$name]):?><span><img loading="lazy" decoding="async" src="<?=esc_url($src)?>" alt="<?=esc_attr($name)?>"></span><?php endforeach;?>
