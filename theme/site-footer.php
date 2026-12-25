@@ -13,7 +13,7 @@ $address=dox(da()?'address':'address_en')?:dox(da()?'address_en':'address');
 <div class="footInner">
 <div class="footLead">
 <div><span class="footEyebrow">DELICOSA FOOD INDUSTRIES</span>
-<strong><?=esc_html(dox(da()?'tag_ar':'tag_en')?:dtr('Let’s talk bakery.','خلّينا نتكلم عن المخبوزات'))?></strong></div>
+<?php $tag=trim(dox(da()?'tag_ar':'tag_en'));if($tag!==''):?><strong><?=esc_html($tag)?></strong><?php endif;?></div>
 <div class="footActions"><?php dlink('export','primaryQuote');?><a href="<?=esc_url(dfile('catalog'))?>" download><?=dtr('Download catalogue','تحميل الكتالوج')?> <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
 </div>
 <div class="footMain">
