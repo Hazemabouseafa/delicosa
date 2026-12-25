@@ -10,7 +10,7 @@ function deli_guides_install(){
  if(get_option('deli_guides_version'))return;
  $ids=get_option('deli_ids',[]);if(empty($ids['export']))return;
  $rows=[
- 'cafes'=>['Cafés & restaurants','المقاهي والمطاعم','4','Build a menu around the busiest moments of your day.','اختر ما تقدمه في كل فترة حسب حركة الطلب في مطعمك أو مقهاك.',
+ 'cafes'=>['Cafés & restaurants','الكافيهات والمطاعم','4','Build a menu around the busiest moments of your day.','اختر ما تقدمه في كل فترة حسب حركة الطلب في مطعمك أو مقهاك.',
  'Morning coffee|Pair a plain croissant with the house coffee. Offer a sweet pastry as a second choice and track which pairing sells first.
  Lunch service|Use rolls for filled sandwiches and sliced toast for grilled options. Plan the number of portions by sandwich, then work back to the number of packs.
  Afternoon counter|Offer cake by the slice. Use the product sheet to confirm portion count and preparation before planning each batch.',
@@ -106,3 +106,9 @@ add_action('wp_enqueue_scripts',function(){wp_enqueue_style('guide',dasset('guid
 
 
 add_action('wp_enqueue_scripts',function(){wp_enqueue_style('deli-nav',dasset('nav.css'),['guide'],filemtime(__DIR__.'/nav.css'));},35);
+
+function deli_cafe_title(){
+ $id=did('cafes');
+ if($id && dm($id,'arabic')==='المقاهي والمطاعم')update_post_meta($id,'_d_arabic','الكافيهات والمطاعم');
+}
+add_action('init','deli_cafe_title',250);

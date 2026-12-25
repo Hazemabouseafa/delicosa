@@ -37,7 +37,7 @@ elseif($key==='quality' && da())array_splice($profile,1,0,['']);
 <div class="copy"><?php if($profile[1]!==''):?><h2><?=esc_html(wp_strip_all_tags($profile[1]))?></h2><?php endif;?><?=wp_kses_post(wpautop($profile[2]))?></div>
 <?php else:?>
 <h1><?=esc_html(dt($id))?></h1>
-<?php if($key!=='products'):?><div class="copy"><?php if($key!=='ready-meals' && in_array($key,$categories,true))deli_story($body);else echo wp_kses_post(wpautop($body));?></div><?php endif;?>
+<?php if($key!=='products'):?><div class="copy"><?php if(in_array($key,$categories,true))deli_story($body);else echo wp_kses_post(wpautop($body));?></div><?php endif;?>
 <?php if($key==='resources'):?><a class="cta" download href="<?=esc_url(dfile('catalog'))?>"><?=dtr('Download catalogue','تحميل الكتالوج')?> PDF</a>
 <?php elseif($key==='contact'):?>
 <div class="contacts">
@@ -60,7 +60,7 @@ elseif($key==='quality' && da())array_splice($profile,1,0,['']);
 <label><?=dtr('How can we help?','كيف نساعدك؟')?> *<textarea name="note" maxlength="2500" rows="4" required><?php $prod=absint($_GET['product']??0);if($prod&&get_post_type($prod)==='d_product'&&get_post_status($prod)==='publish')echo esc_textarea(dtr('I would like to know more about ','أرغب في معرفة المزيد عن ').dt($prod).'. ');?></textarea></label>
 <button class="cta"><?=dtr('Send enquiry','إرسال الاستفسار')?></button>
 </form>
-<?php elseif($list):if($key!=='ready-meals'):deli_scene($key,$id);endif;else:?>
+<?php elseif($list):deli_scene($key,$id);else:?>
 <img class="feature <?=in_array(dm($id,'pic'),['4','5','6'])?'photo':''?>" <?=deli_src(dpic($id))?> alt="<?=esc_attr(dt($id))?>">
 <?php endif;?></section>
 <?php if($profile):?>
@@ -114,7 +114,7 @@ $thumb=array_fill_keys(array_merge(['all'],$categories),true);?>
     if(!$pageId||get_post_status($pageId)!=='publish')continue;
     $description=da()&&dm($pageId,'body')?dm($pageId,'body'):get_post_field('post_content',$pageId);
     if(!trim($description))continue;?>
-<div class="rangeStory" data-story="<?=esc_attr($group)?>" <?=$group==='all'?'':'hidden'?>><?php if($group==='ready-meals')echo wp_kses_post(wpautop($description));else deli_story($description);?></div>
+<div class="rangeStory" data-story="<?=esc_attr($group)?>" <?=$group==='all'?'':'hidden'?>><?php deli_story($description);?></div>
 <?php endforeach;endif;?>
 <?php if($items||$key==='products'):?><div class="cards"><?php foreach($items as $item):$i=$item->ID;?>
 <a class="product" data-search="<?=esc_attr(get_the_title($i).' '.dm($i,'arabic').' '.dm($i,'sku').' '.dm($i,'gtin').' '.dm($i,'cat').' '.dt(dm($i,'cat')?:'products'))?>" data-cat="<?=esc_attr(dm($i,'cat'))?>" href="<?=esc_url(durl($i))?>"><div class="tone<?=(int)dm($i,'pack')?>"><?php if($recipe)deli_dish($i);else deli_art($i);?></div><small><?=esc_html(dt($recipe?'recipes':(dm($i,'cat')?:'products')))?></small><h2><?=esc_html(dt($i))?> <span>↗</span></h2></a>
@@ -138,7 +138,7 @@ $thumb=array_fill_keys(array_merge(['all'],$categories),true);?>
    card.hidden=(category!=='all'&&category!==card.dataset.cat)||!words.every(w=>terms[i].includes(w))
    if(!card.hidden)count++
   })
-  document.getElementById('empty').hidden=count>0||(category==='ready-meals'&&!q.value.trim())
+  document.getElementById('empty').hidden=count>0
   document.getElementById('resultsCount').textContent=count
  }
  buttons.forEach(b=>b.onclick=()=>{

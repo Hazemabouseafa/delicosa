@@ -57,8 +57,8 @@ html:lang(ar) body .insidePage .product h2{font-size:clamp(19px,1.62vw,32px);lin
 .insidePage .product img{mix-blend-mode:normal}
 .insidePage .product img[src$="box.webp"]{mix-blend-mode:multiply}
 .insidePage .details{grid-template-columns:1fr 1.06fr;gap:5vw}
-.showcase{position:relative;isolation:isolate;border-radius:45% 45% 32px 32px;aspect-ratio:1.08;background:radial-gradient(ellipse,#fffaf0,#ffe4b5)}
-.showcase:before{content:'';position:absolute;inset:9%;border:1px solid #ffffffcf;border-radius:50%;z-index:-1}
+.showcase{position:relative;isolation:isolate;border-radius:32px;aspect-ratio:1.08;background:white}
+.insidePage .art-products .rangeHalo{display:none}
 .showcase img{width:93%;mix-blend-mode:normal;filter:drop-shadow(0 24px 12px #6032111e)}
 .showcase img[src$="box.webp"]{mix-blend-mode:multiply}
 .showcase img:is([src$="4.webp"],[src$="5.webp"],[src$="6.webp"]){width:100%;object-fit:cover;max-height:none;position:absolute;inset:0}
@@ -236,3 +236,39 @@ body .insidePage .partnerStory h2{color:var(--blue);font-size:clamp(25px,2.6vw,4
 @media(max-width:740px){
  .insidePage[data-page=b2b] .storyPhoto{width:calc(100% - 46px);margin-inline-end:46px}
 }
+
+/* Foodservice hero illustrations */
+.insidePage[data-page=cafes] .guideTitle>div:first-child{container-type:inline-size}
+html:lang(ar) body:not(.home) .insidePage[data-page=cafes] .guideTitle h1{font-size:min(9cqw,70px)!important}
+.serviceArt{position:relative;isolation:isolate;width:min(100%,530px);aspect-ratio:1;margin:auto}
+.serviceArt:before{content:'';position:absolute;inset:8%;border-radius:50%;background:#efbb64;z-index:-1}
+.serviceArt .servicePhoto{position:absolute;object-fit:contain;filter:drop-shadow(0 12px 9px #52290b38)}
+.saucer,.latte{position:absolute;border-radius:50%}
+.saucer{width:62%;aspect-ratio:1;top:6%;right:4%;background:linear-gradient(135deg,white,#ebe7e1);box-shadow:0 14px 20px #5b351d36,inset 0 -4px 5px #ccc5bb}
+.latte{inset:15%;background:radial-gradient(circle,#b76422 40%,#db9246 60%,#703311 69%,white 70%);box-shadow:0 0 0 6px white,-6px 12px 15px #58311d4f}
+.latte:before{content:'';position:absolute;width:26%;height:12%;border:6px solid white;border-radius:40%;right:-28%;top:40%;box-shadow:0 7px 6px #53301225;z-index:-1}
+.latte svg{width:100%;display:block}
+.saucer~img:first-of-type{width:72%;height:52%;bottom:1%;left:1%;rotate:14deg}
+.saucer~img:last-of-type{width:28%;height:28%;left:4%;top:17%}
+[data-page=hotels] .serviceArt:before{background:#f9fcff}
+.tierStem{position:absolute;left:49%;width:2%;height:70%;top:13%;background:linear-gradient(90deg,#a9610c,#ffdb81,#9c5b10)}
+.tierStem:before{content:'';position:absolute;width:450%;aspect-ratio:1;border:5px solid #d99a34;border-radius:50%;bottom:98%;left:50%;translate:-50%}
+.tier{position:absolute;height:14%;background:linear-gradient(white,#e1edfa);border-radius:50%;box-shadow:0 4px #d9a44a,0 9px #fff,0 20px 20px #53240926}
+.highTier{width:56%;left:22%;top:36%}
+.lowTier{width:88%;left:6%;top:72%}
+.tier img{width:70%;height:210%;bottom:40%;left:15%}
+.lowTier img{width:55%;left:-1%}
+.lowTier img+img{left:48%;width:50%}
+[data-page=takeaway] .serviceArt:before{background:#0861ad}
+.carry{position:absolute;inset:0;rotate:-7deg;filter:drop-shadow(0 16px 12px #14213d33)}
+.carry i{position:absolute;inset:9% 34% 43%;border:10px solid #e7ad56;border-radius:50%}
+.carry>img{width:56%;height:48%;top:15%;left:6%;rotate:-24deg}
+.carry>img+img{width:40%;left:55%;top:13%;rotate:18deg}
+.bagFace{position:absolute;inset:41% 17% 9%;background:linear-gradient(100deg,#ffdc93,#efb050 85%,#c78631 85%);clip-path:polygon(0 0,100% 0,94% 100%,6% 100%)}
+.bagFace img{width:66%;height:78%;left:12%;top:10%}
+[data-page=distribution] .serviceArt:before{inset:12%;background:none;border:1px dashed #bd802f80}
+.spoke{position:absolute;top:50%;left:50%;width:38%;height:2px;transform-origin:left;background:#0861ad36}
+.spoke b{position:absolute;width:8px;height:8px;top:-3px;border-radius:50%;background:#0861ad}
+.brandNode,.brandHub{position:absolute;translate:-50% -50%;width:21%;aspect-ratio:1;background:white;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 25px #65310516;z-index:1}
+.brandHub{left:50%;top:50%;width:36%;outline:1px solid #dda552;outline-offset:6px}
+.serviceArt :is(.brandHub,.brandNode) img{width:79%;height:72%;object-fit:contain;filter:none}

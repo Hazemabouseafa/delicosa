@@ -38,6 +38,36 @@
   if(!touch)for(const image of find('.guideCards .cover>img')){
    gsap.fromTo(image,{scale:1.08},{scale:1,ease:'none',scrollTrigger:{trigger:image.parentElement,start:'top bottom',end:'center 40%',scrub:.35}})
   }
+  const art=page.querySelector('.serviceArt')
+  if(art){
+   const loop=gsap.timeline({repeat:-1,paused:true,defaults:{ease:'sine.inOut'}})
+   switch(page.dataset.page){
+    case 'cafes':
+     enter('.saucer',{x:40,rotation:25,opacity:0})
+     enter('.servicePhoto',{y:40,rotation:-20,opacity:0,stagger:.12})
+     loop.to('.latte',{rotation:26,duration:3,yoyo:true,repeat:1},0)
+         .to('.servicePhoto',{yPercent:-6,duration:1.5,repeat:3,yoyo:true,rotation:i=>i?-8:4},0)
+     break
+    case 'hotels':
+     enter('.tierStem',{scaleY:0,transformOrigin:'bottom'})
+     enter('.tier',{x:i=>i?80:-80,opacity:0,stagger:.15},.12)
+     loop.to('.tier img',{yPercent:-9,stagger:.32,duration:1.65,yoyo:true,repeat:1})
+     break
+    case 'takeaway':
+     enter('.carry',{y:50,rotation:15,opacity:0})
+     loop.to('.carry',{rotation:10,transformOrigin:'50% 10%',duration:2,repeat:1,yoyo:true},0)
+         .to('.carry>img',{yPercent:-18,duration:.7,stagger:.16,repeat:1,yoyo:true,ease:'power2.out'},.9)
+     break
+    case 'distribution':
+     enter('.brandNode',{scale:.55,opacity:0,stagger:.06})
+     if(find('.spoke').length){
+      loop.to('.spoke b',{left:'95%',duration:1.55,stagger:.34,ease:'none'},0)
+          .to('.brandNode img',{scale:1.12,duration:.48,repeat:1,yoyo:true,stagger:.34},1.05)
+     }
+     break
+   }
+   ScrollTrigger.create({trigger:art,start:'top bottom',end:'bottom top',animation:loop,toggleActions:'play pause resume pause'})
+  }
   const wheel=page.querySelector('.orbitWheel')
   if(wheel){
    const cycle=gsap.timeline({repeat:-1,paused:true,defaults:{duration:38,ease:'none'}})
