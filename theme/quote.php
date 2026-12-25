@@ -23,7 +23,7 @@ $which=['nutrition'=>dtr('Please send the nutrition facts and serving size.','أ
  search.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()}
  search.oninput=()=>{const term=search.value.trim().toLowerCase();for(const b of boxes)b.parentElement.hidden=!b.parentElement.dataset.names.toLowerCase().includes(term);document.getElementById('noMatch').hidden=boxes.some(b=>!b.parentElement.hidden)}})()</script>
 <div class="two">
-<?php foreach([['country','Destination country','بلد الوصول'],['port','Delivery point / port','مكان التسليم أو الميناء'],['volume','Estimated volume & unit','الكمية المتوقعة والوحدة'],['company','Company','الشركة'],['person','Full name','الاسم الكامل'],['email','Business email','بريد العمل'],['phone','Phone / WhatsApp','الهاتف أو واتساب']] as [$field,$en,$ar]):
+<?php foreach([['country','Destination country','مكان الوصول'],['port','Delivery point / port','مكان التسليم أو الميناء'],['volume','Estimated volume & unit','الكمية المتوقعة والوحدة'],['company','Company','الشركة'],['person','Full name','الاسم الكامل'],['email','Business email','بريد العمل'],['phone','Phone / WhatsApp','الهاتف أو واتساب']] as [$field,$en,$ar]):
 $req=!in_array($field,['port','volume','phone']);?>
 <label><?=dtr($en,$ar)?> <?=$req?'*':''?><input name="<?=$field?>" type="<?=$field==='email'?'email':($field==='phone'?'tel':'text')?>" maxlength="150" value="<?=esc_attr($field==='volume'?sanitize_text_field($_GET['volume']??''):'')?>" <?=$req?'required':''?>></label>
 <?php endforeach;?></div>

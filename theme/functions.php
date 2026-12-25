@@ -81,7 +81,7 @@ function deli_contact(){
  $email=sanitize_email($get('email'));$name=$get('person');$note=sanitize_textarea_field(wp_unslash($_POST['note']??''));
  $trade=$get('trade_form')==='1';
  if($trade){
- if(!$get('company')||!$get('country'))wp_die('Company and destination required. يرجى إدخال الشركة وبلد الوصول.',400);
+ if(!$get('company')||!$get('country'))wp_die('Company and destination required. يرجى إدخال الشركة ومكان الوصول.',400);
  $items=deli_selection();
  $note="Request a quote\nCompany — ".$get('company')."\nDestination — ".$get('country')."\nPort — ".$get('port')."\nQuantity — ".$get('volume')."\nProducts — ".implode(' / ',$items)."\n".$note;
  }
