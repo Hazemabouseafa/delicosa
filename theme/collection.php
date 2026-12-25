@@ -10,15 +10,15 @@ function deli_horeca_supply_text(){
 add_action('init','deli_horeca_supply_text',243);
 add_action('after_switch_theme','deli_horeca_supply_text',193);
 function deli_horeca_intro(){
- if(get_option('deli_horeca_intro_63'))return;
+ if(get_option('deli_horeca_intro_65'))return;
  foreach(['b2b','foodservice'] as $key){
     $id=did($key);
     if(!$id)return;
     $body=dm($id,'body');
-    $updated=str_replace('توريد للمقاهي والفنادق وتجار التجزئة والموزعين','توريدات للكافيهات والمطاعم والفنادق',$body);
+    $updated=str_replace(['توريد للمقاهي والفنادق وتجار التجزئة والموزعين.','توريدات للكافيهات والمطاعم والفنادق.'],'توريدات للكافيهات والمطاعم والفنادق وتجار التجزئة والموزعين.',$body);
     if($updated!==$body && !update_post_meta($id,'_d_body',wp_slash($updated),$body))return;
  }
- update_option('deli_horeca_intro_63',1);
+ update_option('deli_horeca_intro_65',1);
 }
 add_action('init','deli_horeca_intro',244);
 add_action('after_switch_theme','deli_horeca_intro',194);
@@ -37,7 +37,7 @@ function deli_collection_install(){
  'dough'=>['Dough','العجائن','raw-roll','From rolled croissants to pastry sheets and pizza bases, choose the dough that fits your kitchen.','من لفائف الكرواسون إلى رقائق العجين وقواعد البيتزا، اختر العجينة المناسبة لمطبخك.'],
  'sandwiches'=>['Sandwich','الساندويتش','illustration-0','Explore our sandwiches, from roast beef and cheddar to grilled halloumi and chicken baguettes.','اكتشف تشكيلتنا من الروست بيف بالشيدر والحلومي المشوي إلى باجيت الدجاج.'],
  'ready-meals'=>['Ready Meals','الوجبات الجاهزة','illustration-24','Choose from our pizzas and salads for your lunch menu.','اختر من البيتزا والسلطات لقائمة الغداء.'],
- 'b2b'=>['HORECA B2B','قطاع الأعمال B2B','food-107',"Supply for cafés, hotels, retail buyers and distributors. Build a shortlist and request a quote for your market.\nSelect your range|Explore the products and review available pack sizes and specification sheets.\nPlan your order|Estimate cases based on the number of servings you need.\nTalk to our team|Share your destination, selected products and expected volume for a tailored quote.","توريدات للكافيهات والمطاعم والفنادق. اختر المنتجات واطلب عرض سعر يناسب سوقك.\nاختر المنتجات|تصفح الأصناف وأحجام العبوات وملفات المواصفات المتاحة.\nخطط للطلب|قدّر عدد الكراتين حسب عدد الحصص المطلوبة.\nتواصل معنا|حدّد وجهة التوريدات والمنتجات والكميات المتوقعة للحصول على عرض سعر."]
+ 'b2b'=>['HORECA B2B','قطاع الأعمال B2B','food-107',"Supply for cafés, hotels, retail buyers and distributors. Build a shortlist and request a quote for your market.\nSelect your range|Explore the products and review available pack sizes and specification sheets.\nPlan your order|Estimate cases based on the number of servings you need.\nTalk to our team|Share your destination, selected products and expected volume for a tailored quote.","توريدات للكافيهات والمطاعم والفنادق وتجار التجزئة والموزعين. اختر المنتجات واطلب عرض سعر يناسب سوقك.\nاختر المنتجات|تصفح الأصناف وأحجام العبوات وملفات المواصفات المتاحة.\nخطط للطلب|قدّر عدد الكراتين حسب عدد الحصص المطلوبة.\nتواصل معنا|حدّد وجهة التوريدات والمنتجات والكميات المتوقعة للحصول على عرض سعر."]
  ];
  foreach($pages as $key=>[$title,$arabic,$pic,$en,$body]){
  if(isset($ids[$key]))continue;

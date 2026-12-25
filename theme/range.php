@@ -63,7 +63,7 @@ function deli_active_line(){
     return is_page(did('ododo-dough'))?'dough':'dry';
 }
 function deli_retail_links(){
-    foreach(['dough'=>'عجائن الكوكيز','dry'=>'كوكيز بروتين'] as $line=>$arabic){
+    foreach(['dough'=>'عجائن الكوكيز','dry'=>'بروتين كوكيز'] as $line=>$arabic){
         echo '<a class="subLink" href="'.esc_url(durl('ododo-'.$line)).'">'.esc_html(dtr(deli_line_label($line),$arabic)).'</a>';
     }
 }
