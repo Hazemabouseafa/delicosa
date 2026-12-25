@@ -84,6 +84,7 @@ function renderRetail(p,E){
  const unit=narrow?w:Math.min(w,h*1.85)
  const spread=split*(1-isolate)
  const half=purple?1-.5*finish:.5*spread
+ $('#retail').classList.toggle('blueSplit',!purple)
  fx('#oPurple',half?1:0,'translateX('+(1-half)*100+'%)')
  fx('.oOrbit',.8,'scale('+(.65+reveal*.32+Math.sin(p*1.45)*.09)+')')
  const logoLift=narrow?.31:.35*isolate

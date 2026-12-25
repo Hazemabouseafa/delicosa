@@ -14,10 +14,6 @@ html:lang(ar) #top :is(h1,h2,p,a,button,b,small){font-family:var(--arab),Arial,s
 <?php require __DIR__.'/nav.php';if(is_front_page()):?>
 <script>window.deliMotion=<?=wp_json_encode(['reduce'=>dox('reduce')==='less'],JSON_HEX_TAG)?>;</script>
 <div id="story"><?php require __DIR__.'/hero.php';?></div>
- <div class="spot"><div class="lead"><div><small>ODODO</small><h2><?=dtr('Protein cookies','كوكيز البروتين')?></h2></div><?php dlink('ododo','quote',deli_discover('ododo'));?></div>
- <div class="cards"><?php foreach(deli_all_products() as $p)if(dm($p->ID,'pack')):?>
- <a class="product" href="<?=esc_url(durl($p->ID))?>"><div class="tone<?=(int)dm($p->ID,'pack')?>"><?php deli_art($p->ID);?></div><h3><?=esc_html(preg_replace('/^.*?· /u','',dt($p->ID)))?> ↗</h3></a>
- <?php endif;?></div></div>
  <?php else:?>
 <main class="insidePage" data-page="<?=esc_attr($key)?>" data-kind="<?=esc_attr($type)?>">
 <?php if(!is_singular()):?><h1>404</h1><?php dlink('home','cta');else:
