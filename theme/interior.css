@@ -275,3 +275,76 @@ html:lang(ar) body:not(.home) .insidePage[data-page=cafes] .guideTitle h1{font-s
 
 .quoteArt{width:min(100%,430px);display:block;margin:1rem auto 0;filter:drop-shadow(0 12px 10px #123d651c)}
 @media(max-width:900px){.quoteArt{width:min(76%,310px)}}
+
+.qualityLens{width:100%;display:block;border-radius:clamp(20px,3vw,48px);box-shadow:0 18px 42px -22px #502e1590}
+.brandWalk .product .walkArt:before{display:none}
+.brandWalk .product .walkArt img{position:absolute;max-height:none;max-width:none;padding:0;transform:none}
+.brandWalk .product .walkCover{inset:0;height:100%;width:100%;object-fit:cover}
+.brandWalk .product .walk-about .walkCover{filter:brightness(.6)}
+.brandWalk .product .walkMark{width:66%;height:60%;object-fit:contain;filter:drop-shadow(0 6px 12px #28150477)}
+.brandWalk .product .walk-ododo{background:linear-gradient(145deg,#ffedcd,#ffbf75)}
+.walkPacks{display:flex;align-items:center;justify-content:center;width:84%;filter:drop-shadow(0 10px 7px #73230435)}
+.walkPacks .packet{width:32%;flex:none;margin:0 -5%;transform-origin:bottom center}
+.walkPacks .pack1{rotate:-14deg;translate:0 10%}
+.walkPacks .pack2{rotate:-5deg;z-index:2}
+.walkPacks .pack3{rotate:5deg;z-index:1}
+.walkPacks .pack4{rotate:14deg;translate:0 10%}
+@media(prefers-reduced-motion:no-preference){
+ .brandWalk .walkCover,.walkPacks .packet{transition:scale .65s,translate .6s}
+ .brandWalk .product:is(:hover,:focus-visible) .walkCover{scale:1.07}
+ .brandWalk .product:is(:hover,:focus-visible) .walkPacks .packet{translate:0 -8%}
+ .walkPacks .packet:nth-child(2){transition-delay:.06s}
+ .walkPacks .packet:nth-child(3){transition-delay:.12s}
+ .walkPacks .packet:nth-child(4){transition-delay:.18s}
+}
+
+.brandWalk .product .walk-ododo{background:linear-gradient(#fff 20%,#fff5e6 54%,#ffca87)}
+.walkBoxes{display:flex;position:absolute;inset:0 0 49%;align-items:center;justify-content:center}
+.brandWalk .product .walkBoxes img{position:static;width:63%;height:auto;flex:none;mix-blend-mode:multiply;scale:1;mask-image:radial-gradient(ellipse 65% 63% at 50% 52%,#000 73%,transparent 98%)}
+.walkBoxes img+img{margin-left:-20%}
+.walk-ododo .walkPacks{position:absolute;bottom:9%;width:80%}
+.aboutGallery{position:relative;display:flex;align-items:center;gap:2%;aspect-ratio:1.16;width:100%}
+.aboutGallery>div{height:81%;width:32%;border-radius:100vw;overflow:hidden}
+.aboutGallery>div:nth-child(2){height:100%}
+.aboutGallery>div img{display:block;width:100%;height:100%;object-fit:cover}
+.aboutGallery>img{position:absolute;width:58%;left:21%;top:50%;translate:0 -50%;filter:drop-shadow(0 8px 14px #34160090)}
+
+.resourceArt{width:min(100%,540px);aspect-ratio:1.4;position:relative;margin:auto;container-type:inline-size;isolation:isolate}
+.guideCards .cover:has(.resourceArt){display:grid;place-items:center}
+.guideCards .resourceArt{width:65%}
+.insidePage .resourceArt img{display:block;width:100%;height:100%;object-fit:cover;padding:0;transform:none}
+.resourceArt>div{position:absolute;box-shadow:0 3cqw 5cqw -2cqw #41200355}
+.catalogBook,.recipePrint{top:12%;left:30%;width:40%;height:76%;border-radius:1cqw 3cqw 3cqw 1cqw;background:white;overflow:hidden;rotate:4deg}
+.resourceArt .catalogBook img+img{position:absolute;top:7%;left:15%;width:70%;height:38%;object-fit:contain;filter:drop-shadow(0 3px 6px #35180080)}
+.catalogBook:after{content:'';position:absolute;inset:0;border-left:2cqw solid #0861ad;box-shadow:inset 1cqw 0 1.2cqw #0005}
+:is(.catalogBook,.recipePrint):first-child{left:10%;rotate:-15deg;top:15%}
+:is(.catalogBook,.recipePrint):nth-child(2){left:50%;rotate:16deg;top:15%}
+.recipePrint{padding:2cqw 2cqw 6cqw;border-radius:1.5cqw;rotate:-2deg}
+.recipePrint .dish{border-radius:1cqw}
+.seasonBook{inset:9% 21%;background:white;border-radius:4cqw;rotate:-6deg;padding:3cqw}
+.insidePage .seasonBook img{height:77%;border-radius:2cqw}
+.seasonBook svg{width:100%;height:23%}
+.seasonTabs{display:flex;justify-content:space-around;position:absolute;inset:-3cqw 10% auto}
+.seasonTabs i{width:2.5cqw;height:9cqw;background:#0861ad;border-radius:5cqw}
+.caseCalc{inset:6% 22% 8% 34%;background:linear-gradient(130deg,#167ccb,#043e76);border-radius:5cqw;padding:4cqw;rotate:10deg;color:#123552;font:700 4cqw/1 Arial}
+.planDisplay{background:#e2f3ff;border-radius:1.8cqw;text-align:right;padding:2cqw;font:700 5cqw/1 monospace;box-shadow:inset 0 2px 5px #00285344}
+.calcKeys{margin-top:3cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5cqw;height:76%}
+.calcKeys span{display:grid;place-items:center;background:#fff;border-radius:1.5cqw}
+.calcKeys span:nth-child(4n),.calcKeys span:nth-child(15){background:#efbb64}
+.insidePage .res-planner>img,.insidePage .res-faq>img{position:absolute;object-fit:contain;width:47%;height:50%;bottom:0;left:4%;filter:drop-shadow(0 8px 6px #52290033)}
+.questionCloud,.answerCloud{display:flex;justify-content:center;align-items:center;border-radius:10cqw}
+.questionCloud{inset:7% 35% 30% 10%;background:#0861ad;color:white;font:700 32cqw/1 Georgia;rotate:-9deg}
+.answerCloud{inset:46% 9% 9% 43%;background:#efbb64;gap:3cqw;rotate:7deg}
+.questionCloud:after,.answerCloud:after{content:'';position:absolute;bottom:-6cqw;left:6cqw;border:5cqw solid transparent;border-left-color:#0861ad}
+.answerCloud:after{left:auto;right:6cqw;border-color:transparent #efbb64 transparent transparent}
+.answerCloud i{width:6cqw;aspect-ratio:1;border-radius:50%;background:#fff}
+.insidePage .res-faq>img{width:29%;left:20%;bottom:2%}
+.seasonSpread{container-type:size;display:grid;grid-template-columns:repeat(3,1fr);height:100%;gap:4px}
+.seasonSpread .dish{background-size:max(303%, 150cqh) auto;background-color:#fff}
+.insidePage .dishPhoto:has(.dish){aspect-ratio:.68;height:auto;width:min(100%,46vh);justify-self:center}
+.dishPhoto .dish{background-size:303% auto}
+@media(max-width:900px){.insidePage .dishPhoto:has(.dish){width:min(100%,420px);aspect-ratio:1.15}}
+@media(prefers-reduced-motion:no-preference){
+ .guideCards .resourceArt{transition:scale .55s}
+ .guideCards a:is(:hover,:focus-visible) .resourceArt{scale:1.065}
+}

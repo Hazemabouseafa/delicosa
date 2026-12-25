@@ -26,7 +26,7 @@ $parent=$type==='d_product'?dm($id,'cat'):($type==='d_recipe'?'recipes':(in_arra
 <?php
 $profile = in_array($key,['about','quality'],true) ? preg_split('/\R\s*\R/u', trim($body), -1, PREG_SPLIT_NO_EMPTY) : [];
 if(count($profile)<4) $profile=[];
-elseif($key==='quality' && da())array_splice($profile,1,0,['']);
+elseif($key==='quality' && da() && count($profile)===7)array_splice($profile,1,0,['']);
 ?>
 <?php if($key==='ododo'||$line):deli_ododo_heading($line,$body);else:?>
 <section class="intro <?=$list?'short':''?>">
@@ -60,7 +60,39 @@ elseif($key==='quality' && da())array_splice($profile,1,0,['']);
 <label><?=dtr('How can we help?','كيف نساعدك؟')?> *<textarea name="note" maxlength="2500" rows="4" required><?php $prod=absint($_GET['product']??0);if($prod&&get_post_type($prod)==='d_product'&&get_post_status($prod)==='publish')echo esc_textarea(dtr('I would like to know more about ','أرغب في معرفة المزيد عن ').dt($prod).'. ');?></textarea></label>
 <button class="cta"><?=dtr('Send enquiry','إرسال الاستفسار')?></button>
 </form>
-<?php elseif($list):deli_scene($key,$id);else:?>
+<?php elseif($list):deli_scene($key,$id);elseif($key==='about'):?>
+<div class="aboutGallery" dir="ltr" aria-hidden="true">
+ <?php foreach(['5','4','6'] as $pic):?><div><img <?=deli_src($pic==='4' && has_post_thumbnail($id)?dpic($id):dfile($pic),'250px')?> alt=""></div><?php endforeach;?>
+ <img src="<?=esc_url(dfile('logo'))?>" alt="">
+</div>
+<?php elseif($key==='quality'):
+$qualityPhoto=get_the_post_thumbnail_url($id,'large')?:dasset('partner-bakery.webp');?>
+<svg class="qualityLens" viewBox="0 0 600 460" aria-hidden="true" focusable="false">
+ <defs>
+  <clipPath id="detailCrop"><circle r="96"/></clipPath>
+  <linearGradient id="lensRim" x2="1" y2="1"><stop stop-color="#fff4cf"/><stop offset=".55" stop-color="#efbb64"/><stop offset="1" stop-color="#b5761e"/></linearGradient>
+  <image id="batchPhoto" width="600" height="460" href="<?=esc_url($qualityPhoto)?>" preserveAspectRatio="xMidYMid slice"/>
+ </defs>
+ <use href="#batchPhoto"/>
+ <g transform="translate(300 215)">
+  <g class="lensMove">
+   <path d="M69 69L138 138" stroke="url(#lensRim)" stroke-width="20" stroke-linecap="round"/>
+   <path d="M92 92L142 142" stroke="#0861ad" stroke-width="33" stroke-linecap="round"/>
+   <g clip-path="url(#detailCrop)">
+    <g transform="scale(1.65) translate(-300 -215)"><use class="lensOffset" href="#batchPhoto"/></g>
+   </g>
+   <circle r="96" fill="none" stroke="url(#lensRim)" stroke-width="10"/>
+   <path d="M-78 -18A80 80 0 0 1-22 -77" fill="none" stroke="white" stroke-opacity=".7" stroke-linecap="round" stroke-width="5"/>
+   <g transform="translate(75 -66)">
+    <g class="lensCheck">
+     <circle r="33" fill="#0861ad" stroke="#fff" stroke-width="4"/>
+     <path d="M-14 0l10 10 19-20" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+   </g>
+  </g>
+ </g>
+</svg>
+<?php else:?>
 <img class="feature <?=in_array(dm($id,'pic'),['4','5','6'])?'photo':''?>" <?=deli_src(dpic($id))?> alt="<?=esc_attr(dt($id))?>">
 <?php endif;?></section>
 <?php if($profile):?>
@@ -72,7 +104,15 @@ elseif($key==='quality' && da())array_splice($profile,1,0,['']);
 <?php endif;?>
 <?php if(in_array($key,['about','quality'])):?>
 <div class="brandWalk"><h2><?=dtr('Explore Delicosa','اكتشف ديليكوزا')?></h2><div class="cards"><?php foreach([$key==='about'?'quality':'about','foodservice','ododo'] as $destination):?>
-<a class="product" href="<?=esc_url(durl($destination))?>"><div><img <?=deli_src(dpic(did($destination)))?> alt=""></div><h2><?=esc_html(dt($destination))?> ↗</h2></a>
+<a class="product" href="<?=esc_url(durl($destination))?>"><div class="walkArt walk-<?=esc_attr($destination)?>" aria-hidden="true" dir="ltr">
+<?php if($destination==='ododo'):?>
+ <div class="walkBoxes"><?php foreach(['chip','double'] as $flavour):?><img loading="lazy" src="<?=esc_url(dfile('ododo-dough-'.$flavour.'-500'))?>" alt=""><?php endforeach;?></div>
+ <div class="walkPacks"><?php foreach([1,2,3,4] as $pack):?><span class="packet pack<?=$pack?>"></span><?php endforeach;?></div>
+<?php else:
+ $cover=['about'=>'5.webp','quality'=>'partner-bakery.webp','foodservice'=>'nav-foodservice.webp'][$destination];?>
+ <img class="walkCover" <?=deli_src(dasset($cover),'(max-width:600px) 90vw, 33vw')?> alt="" loading="lazy">
+ <?php if($destination==='about'):?><img class="walkMark" src="<?=esc_url(dfile('logo'))?>" alt="" loading="lazy"><?php endif;?>
+<?php endif;?></div><h2><?=esc_html(dt($destination))?> ↗</h2></a>
 <?php endforeach;?></div></div><?php endif;?>
 <?php endif; if(($list&&$key!=='ododo')||$key==='foodservice'):
 $recipe=$key==='recipes';

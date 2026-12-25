@@ -42,7 +42,7 @@ $summary=da()&&dm($sid,'body')?dm($sid,'body'):get_post_field('post_content',$si
 if($sub==='distribution')$summary=preg_split('/\R\s*\R/u',trim($summary))[1]??$summary;
 ?>
 <a href="<?=esc_url(durl($sid))?>"><div class="cover" data-guide="<?=esc_attr($sub)?>">
-<?php if($sub==='distribution'):deli_partners(true);else:
+<?php if($sub==='distribution'):deli_partners(true);elseif($key==='resources'&&!has_post_thumbnail($sid)):deli_resource_art($sub,true);else:
 $photo=($sub==='b2b'&&!has_post_thumbnail($sid))?dasset('partner-bakery.webp'):dpic($sid);?>
 <img loading="lazy" decoding="async" <?=deli_src($photo)?> alt="">
 <?php endif;?></div><h2><?=esc_html(dt($sid))?> ↗</h2><p><?=esc_html(trim(strtok(wp_strip_all_tags($summary),"\n")))?></p></a>
@@ -56,6 +56,8 @@ $photo=($sub==='b2b'&&!has_post_thumbnail($sid))?dasset('partner-bakery.webp'):d
 <script>
 (()=>{const form=document.getElementById('plan'),link=document.getElementById('planLink'),base=link.href
 function recalc(){const [g,s,c]=[...form.querySelectorAll('input')].map(i=>i.valueAsNumber),qty=Math.ceil(g*s/c),valid=form.checkValidity()
+const display=document.querySelector('.planDisplay')
+if(display)display.textContent=valid?qty:'—'
 document.getElementById('caseCount').textContent=valid?qty:'—'
 document.getElementById('units').textContent=valid?g*s+' <?=dtr('portions','حصة')?>':''
 let u=new URL(base);if(valid)u.searchParams.set('volume',qty+' <?=dtr('cases','كرتونة')?>');link.href=u;link.hidden=!valid}
@@ -74,6 +76,8 @@ form.oninput=recalc;form.onsubmit=e=>e.preventDefault();recalc()})()
 <?php else:?>
 <div class="guideStory"><div class="storyPhoto"><?php if($key==='b2b'):?>
 <img class="horecaLogo" src="<?=esc_url(dasset('horeca-clear.webp'))?>" alt="HORECA">
+<?php elseif($key==='seasonal'&&!has_post_thumbnail($id)):?>
+<div class="seasonSpread" aria-hidden="true"><?php foreach(['fig','sandwich','tomato'] as $plate):?><div class="dish dish-<?=$plate?>"></div><?php endforeach;?></div>
 <?php else:?><img <?=deli_src(dpic($id))?> alt=""><?php endif;?></div><div>
 <?php foreach($lines as $i=>$line):[$heading,$desc]=array_pad(explode('|',$line,2),2,'');?>
 <article><span class="chapter"><?=sprintf("%02d",$i+1)?></span><h2><?=esc_html($heading)?></h2><p><?=esc_html($desc)?></p><?php if(isset($targets[$key][$i])){$dest=$targets[$key][$i];dlink($dest,'',dt($dest).' ↗');}?></article>

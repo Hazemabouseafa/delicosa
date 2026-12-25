@@ -68,6 +68,37 @@
    }
    ScrollTrigger.create({trigger:art,start:'top bottom',end:'bottom top',animation:loop,toggleActions:'play pause resume pause'})
   }
+  const resource=page.querySelector('.guideTitle .resourceArt,.intro .resourceArt')
+  if(resource){
+   enter('.resourceArt>div,.resourceArt>img',{opacity:0,y:30,stagger:.12})
+   const floaters=resource.querySelectorAll('.recipePrint,.catalogBook,.answerCloud i,.seasonBook,.calcKeys span:nth-child(15)')
+   if(floaters.length){
+    const motion=gsap.to(floaters,{yPercent:page.dataset.page==='faq'?-40:-4,stagger:.22,duration:page.dataset.page==='faq'?.65:2.1,yoyo:true,repeat:-1,ease:'sine.inOut',paused:true,delay:1.25})
+    ScrollTrigger.create({trigger:resource,start:'top bottom',end:'bottom top',animation:motion,toggleActions:'play pause resume pause'})
+   }
+  }
+  const gallery=page.querySelector('.aboutGallery')
+  if(gallery){
+   enter('.aboutGallery>div',{clipPath:'inset(50% 0 round 250px)',stagger:.14,duration:1.2})
+   enter('.aboutGallery>img',{scale:.7,opacity:0},.55)
+   const drift=gsap.fromTo('.aboutGallery>div img',{scale:1.22,yPercent:i=>i===1?-8:8},{yPercent:i=>i===1?8:-8,duration:6,ease:'sine.inOut',repeat:-1,yoyo:true,paused:true})
+   ScrollTrigger.create({trigger:gallery,start:'top bottom',end:'bottom top',animation:drift,toggleActions:'play pause resume pause'})
+  }
+  const quality=page.querySelector('.qualityLens')
+  if(quality){
+   const scan=gsap.timeline({paused:true,repeat:-1,repeatDelay:1.8})
+   // Counter-translate the enlarged photograph so the lens tracks the same detail.
+   function inspect(x,y,duration){
+    scan.to('.lensMove',{x,y,duration,ease:'sine.inOut'})
+        .to('.lensOffset',{x:-x,y:-y,duration,ease:'sine.inOut'},'<')
+   }
+   scan.fromTo('.lensCheck',{scale:1},{scale:0,transformOrigin:'center',duration:.3})
+   inspect(-147,51,1.8)
+   inspect(112,-39,2.8)
+   inspect(0,0,1.45)
+   scan.to('.lensCheck',{scale:1,duration:.55,ease:'back.out(1.7)'})
+   ScrollTrigger.create({trigger:quality,start:'top bottom',end:'bottom top',animation:scan,toggleActions:'play pause resume pause'})
+  }
   const quote=page.querySelector('.quoteArt')
   if(quote){
    const route=quote.querySelector('path')

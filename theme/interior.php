@@ -13,6 +13,10 @@ function deli_scene($key,$id){
     deli_feature_scene($key);
     return;
  }
+ if(in_array($key,deli_groups()['resources'],true) && !has_post_thumbnail($id)){
+    deli_resource_art($key);
+    return;
+ }
  $cutouts=['desserts'=>'cake','salads'=>'scene-salad','sandwiches'=>'scene-sandwich'];
  if(isset($cutouts[$key])){
     echo '<div class="foodScene" aria-hidden="true"><img class="piece piece0" '.deli_src(dasset($cutouts[$key].'.webp'),'(max-width:740px) 85vw, 42vw').' alt=""></div>';
@@ -97,6 +101,39 @@ function deli_service_art($key){
       <span class="brandNode" style="left:<?=50+38*cos($angle)?>%;top:<?=50+38*sin($angle)?>%"><img src="<?=esc_url($url)?>" alt=""></span>
     <?php endforeach;?>
     <div class="brandHub"><?php $photo('logo');?></div>
+ <?php endif;?>
+ </div>
+ <?php
+}
+
+function deli_resource_art($key,$preview=false){
+ $img=static function($file)use($preview){
+   printf('<img src="%s" alt="" decoding="async"%s>',esc_url(dasset($file)),$preview?' loading="lazy"':'');
+ };
+ ?>
+ <div class="resourceArt res-<?=esc_attr($key)?>" aria-hidden="true" dir="ltr">
+ <?php if($key==='literature'):?>
+   <?php foreach(['5','6','4'] as $cover):?><div class="catalogBook"><?php $img('m-'.$cover.'.webp');$img('logo-clear.png');?></div><?php endforeach;?>
+ <?php elseif($key==='recipes'):?>
+   <?php foreach(['fig','sandwich','tomato'] as $dish):?><div class="recipePrint"><div class="dish dish-<?=$dish?>"></div></div><?php endforeach;?>
+ <?php elseif($key==='seasonal'):?>
+   <div class="seasonBook">
+    <div class="seasonTabs"><i></i><i></i><i></i><i></i><i></i></div>
+    <?php $img('m-6.webp');?>
+    <svg viewBox="0 0 300 70" fill="none" stroke="#0861ad" stroke-width="4" stroke-linecap="round">
+     <path fill="#0861ad" d="M57 14a21 21 0 1 0 14 34A24 24 0 0 1 57 14Z"/>
+     <circle cx="150" cy="35" r="14" fill="#efbb64" stroke="#df9620"/>
+     <g stroke="#df9620"><?php for($i=0;$i<8;$i++):?><path transform="rotate(<?=$i*45?> 150 35)" d="M150 10v4"/><?php endfor;?></g>
+     <?php for($i=0;$i<6;$i++):?><path transform="rotate(<?=$i*60?> 245 35)" d="M245 35V10m-6 5 6 6 6-6"/><?php endfor;?>
+    </svg>
+   </div>
+ <?php elseif($key==='planner'):?>
+   <div class="caseCalc"><div class="planDisplay">9</div><div class="calcKeys"><?php foreach(['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','=','+'] as $val):?><span><?=$val?></span><?php endforeach;?></div></div>
+   <?php $img('m-hero.webp');?>
+ <?php elseif($key==='faq'):?>
+   <div class="questionCloud"><?=dtr('?','؟')?></div>
+   <div class="answerCloud"><i></i><i></i><i></i></div>
+   <?php $img('m-cookie.webp');?>
  <?php endif;?>
  </div>
  <?php
