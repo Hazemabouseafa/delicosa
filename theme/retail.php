@@ -63,7 +63,11 @@ function deli_ododo_heading($line,$body){
             <?php elseif($slug==='dry'):?>
               <?php foreach([1,2,3,4] as $n):?><span class="packet pack<?=$n?>"></span><?php endforeach;?>
             <?php else:?>
-              <img <?=deli_src(dfile('ododo-dough-chip-500'))?> alt="">
+              <div class="odoDuo" dir="ltr">
+                <?php foreach(['chip','double'] as $flavour):?>
+                  <img <?=deli_src(dfile('ododo-dough-'.$flavour.'-500'))?> alt="">
+                <?php endforeach;?>
+              </div>
             <?php endif;?></div>
             <div class="odoCaption"><div><strong dir="ltr"><?=deli_line_label($slug)?></strong><?php if(da()):?><span><?=esc_html($label)?></span><?php endif;?></div>
             <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M12 22h20m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>

@@ -8,7 +8,7 @@ function deli_range_upgrade(){
     if(empty($ids['salads'])){
         $id=wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_name'=>'salads','post_title'=>'Salads',
             'post_content'=>'Explore our selection of salads, from chicken Caesar to Greek salad.',
-            'meta_input'=>['_d_key'=>'salads','_d_pic'=>'white-illustration-24','_d_arabic'=>'السلاطة','_d_body'=>'اكتشف تشكيلتنا من السلطات، من سيزر الدجاج إلى السلطة اليونانية.']]);
+            'meta_input'=>['_d_key'=>'salads','_d_pic'=>'white-illustration-24','_d_arabic'=>'السلاط','_d_body'=>'اكتشف تشكيلتنا من السلطات، من سيزر الدجاج إلى السلطة اليونانية.']]);
         if(!$id)return;
         $ids['salads']=$id;
         update_option('deli_ids',$ids);
@@ -81,3 +81,16 @@ function deli_retire_generic_toast(){
 }
 add_action('init','deli_retire_generic_toast',180);
 add_action('after_switch_theme','deli_retire_generic_toast',130);
+
+function deli_salad_label_35(){
+    if(get_option('deli_salad_label_35') || !did('salads'))return;
+    update_post_meta(did('salads'),'_d_arabic','السلاط');
+    $options=get_option('deli_options',[]);
+    if(($options['copy_21_1']??'')==='السلاطة'){
+        $options['copy_21_1']='السلاط';
+        update_option('deli_options',$options);
+    }
+    update_option('deli_salad_label_35',1);
+}
+add_action('init','deli_salad_label_35',230);
+add_action('after_switch_theme','deli_salad_label_35',180);

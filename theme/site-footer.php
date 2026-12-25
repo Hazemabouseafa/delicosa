@@ -35,7 +35,7 @@ if($title==='about'){dlink('home');dlink('contact');dlink('export');$privacy=get
 ?></div>
 <?php endforeach;?>
 </div>
-<div class="footBase"><span>© <?=esc_html(wp_date('Y'))?> Delicosa Food Industries</span>
+<div class="footBase"><span>© 2023 Delicosa Food Industries</span>
 <a href="<?=esc_url($swap)?>"><?=dtr('العربية','English')?></a>
 <button type="button" id="toTop"><?=dtr('Back to top','أعلى الصفحة')?> <svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div>
 </div></footer>

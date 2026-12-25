@@ -64,7 +64,9 @@ body:not(.home) .insidePage .odoHead h1{font-size:clamp(30px,4vw,60px);line-heig
 .odoArt{display:flex;align-items:center;justify-content:center;height:clamp(190px,19vw,275px);overflow:hidden}
 .odoArt .packet{width:22%;height:auto;flex:none}
 .odoArt img{width:100%;height:100%;object-fit:contain}
-.odoArt img[src*="ododo-dough-chip-500"]{scale:1.45}
+.odoDuo{display:flex;align-items:center;justify-content:center;width:100%;height:100%;isolation:isolate}
+.odoArt .odoDuo img{flex:none;width:72%;height:auto;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 65% 63% at 50% 52%,#000 73%,transparent 98%)}
+.odoArt .odoDuo img+img{margin-left:-25%;width:70%}
 .odoCaption{display:flex;align-items:center;justify-content:space-between;background:#0861ad;color:white;padding:18px 6%;text-align:start;gap:6px}
 .odoCaption strong{display:block;font:800 clamp(24px,2.5vw,36px)/1.1 Arial;text-align:inherit;letter-spacing:.02em}
 .odoCaption span{display:block;font-size:clamp(14px,1.1vw,18px);margin-top:4px}
