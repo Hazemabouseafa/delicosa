@@ -1,5 +1,13 @@
 <?php
 defined('ABSPATH')||exit;
+function deli_horeca_title(){
+ if(get_option('deli_horeca_title_58') || !($id=did('b2b')))return;
+ if(get_post_field('post_title',$id,'raw')!=='HORECA B2B' && !wp_update_post(['ID'=>$id,'post_title'=>'HORECA B2B']))return;
+ update_option('deli_horeca_title_58',1);
+}
+add_action('init','deli_horeca_title',242);
+add_action('after_switch_theme','deli_horeca_title',192);
+
 function deli_collection_install(){
  if(get_option('deli_collection_version')||!did('home'))return;
  $ids=get_option('deli_ids',[]);
@@ -7,7 +15,7 @@ function deli_collection_install(){
  'dough'=>['Dough','العجائن','raw-roll','From rolled croissants to pastry sheets and pizza bases, choose the dough that fits your kitchen.','من لفائف الكرواسون إلى رقائق العجين وقواعد البيتزا، اختر العجينة المناسبة لمطبخك.'],
  'sandwiches'=>['Sandwich','الساندويتش','illustration-0','Explore our sandwiches, from roast beef and cheddar to grilled halloumi and chicken baguettes.','اكتشف تشكيلتنا من الروست بيف بالشيدر والحلومي المشوي إلى باجيت الدجاج.'],
  'ready-meals'=>['Ready Meals','الوجبات الجاهزة','illustration-24','Choose from our pizzas and salads for your lunch menu.','اختر من البيتزا والسلطات لقائمة الغداء.'],
- 'b2b'=>['B2B','قطاع الأعمال B2B','food-107',"Supply for cafés, hotels, retail buyers and distributors. Build a shortlist and request a quote for your market.\nSelect your range|Explore the products and review available pack sizes and specification sheets.\nPlan your order|Estimate cases based on the number of servings you need.\nTalk to our team|Share your destination, selected products and expected volume for a tailored quote.","توريد للمقاهي والفنادق وتجار التجزئة والموزعين. اختر المنتجات واطلب عرض سعر يناسب سوقك.\nاختر المنتجات|تصفح الأصناف وأحجام العبوات وملفات المواصفات المتاحة.\nخطط للطلب|قدّر عدد الكراتين حسب عدد الحصص المطلوبة.\nتواصل معنا|حدّد وجهة التوريد والمنتجات والكميات المتوقعة للحصول على عرض سعر."]
+ 'b2b'=>['HORECA B2B','قطاع الأعمال B2B','food-107',"Supply for cafés, hotels, retail buyers and distributors. Build a shortlist and request a quote for your market.\nSelect your range|Explore the products and review available pack sizes and specification sheets.\nPlan your order|Estimate cases based on the number of servings you need.\nTalk to our team|Share your destination, selected products and expected volume for a tailored quote.","توريد للمقاهي والفنادق وتجار التجزئة والموزعين. اختر المنتجات واطلب عرض سعر يناسب سوقك.\nاختر المنتجات|تصفح الأصناف وأحجام العبوات وملفات المواصفات المتاحة.\nخطط للطلب|قدّر عدد الكراتين حسب عدد الحصص المطلوبة.\nتواصل معنا|حدّد وجهة التوريد والمنتجات والكميات المتوقعة للحصول على عرض سعر."]
  ];
  foreach($pages as $key=>[$title,$arabic,$pic,$en,$body]){
  if(isset($ids[$key]))continue;
