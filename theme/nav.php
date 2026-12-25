@@ -9,7 +9,7 @@ if(isset($_GET['product']))$swap=add_query_arg('product',$selected_product,$swap
 <header class="dnav" id="globalNav">
 <a class="logoLink" href="<?=esc_url(durl('home'))?>"><img src="<?=esc_url(dfile('logo'))?>" alt="Delicosa"></a>
 <nav><?php
- $groups=deli_groups();
+ $groups=deli_navigation_groups();
  $groups['ododo']=[];
  $covers=['products'=>'4','foodservice'=>'5','resources'=>'6','about'=>'4'];
  $navSet=[];

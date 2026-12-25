@@ -40,7 +40,11 @@ elseif($key==='quality' && da())array_splice($profile,1,0,['']);
 <?php if($key!=='products'):?><div class="copy"><?php if($key!=='ready-meals' && in_array($key,$categories,true))deli_story($body);else echo wp_kses_post(wpautop($body));?></div><?php endif;?>
 <?php if($key==='resources'):?><a class="cta" download href="<?=esc_url(dfile('catalog'))?>"><?=dtr('Download catalogue','تحميل الكتالوج')?> PDF</a>
 <?php elseif($key==='contact'):?>
-<div class="contacts"><?php if(dox('phone')):?><a dir="ltr" href="tel:<?=esc_attr(preg_replace('/[^+0-9]/','',dox('phone')))?>"><?=esc_html(dox('phone'))?></a><?php endif;if(dox('email')):?><a href="mailto:<?=esc_attr(dox('email'))?>"><?=esc_html(dox('email'))?></a><?php endif;echo esc_html(dox(da()?'address':'address_en'));?></div>
+<div class="contacts">
+<?php if($wa=deli_whatsapp_number()):?><a href="https://wa.me/<?=esc_attr($wa)?>" target="_blank" rel="noopener noreferrer"><?=dtr('WhatsApp','واتساب')?> <bdi dir="ltr"><?=esc_html(dox('whatsapp'))?></bdi></a><?php endif;?>
+<?php if(dox('email')):?><a href="mailto:<?=esc_attr(dox('email'))?>"><?=esc_html(dox('email'))?></a><?php endif;?>
+<?php if(dox('phone')):?><a dir="ltr" href="tel:<?=esc_attr(preg_replace('/[^+0-9]/','',dox('phone')))?>"><?=esc_html(dox('phone'))?></a><?php endif;?>
+<?=esc_html(dox(da()?'address':'address_en'))?></div>
 
 <?php elseif(!$list):dlink($key==='about'||$type==='d_recipe'?'products':'contact','cta');endif;?>
 <?php endif;?>
