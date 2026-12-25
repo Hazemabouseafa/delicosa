@@ -50,3 +50,7 @@ body:not(.home) .insidePage[data-page=about] .intro h1:lang(ar){font-size:min(3.
 .storyMore[open] summary span:first-child,.storyMore:not([open]) summary span:last-child{display:none}
 .storyMore p{text-align:start;margin:.7em 0}
 @media(max-width:640px){.rangeStory{padding-inline:12px;text-align:start;margin-block:.5rem 1.25rem}}
+/* The supplied box photos include extra studio space around the package. */
+.insidePage .product img[src*="/ododo-dough-"]{scale:1.32}
+.insidePage .product img[src*="/ododo-dough-chip-250.webp"]{scale:1.56}
+.insidePage .product img[src*="/ododo-dough-double-250.webp"]{scale:1.21}

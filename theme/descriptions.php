@@ -66,15 +66,7 @@ Leave the dough preparation to us and focus on creating a memorable experience f
 
 لا تشغل بالك بتجهيز العجين، بل ركّز على ابتكار تجربة مميزة يستمتع بها عملاؤك."]
     ];
-    foreach($texts as $key=>[$en,$ar]){
-        $id=did($key);
-        if(!$id || get_post_type($id)!=='page')return;
-        if(get_post_meta($id,'_d_text_imported_24',true))continue;
-        add_post_meta($id,'_d_previous_text_24',[get_post_field('post_content',$id,'raw'),dm($id,'body')],true);
-        if(!wp_update_post(['ID'=>$id,'post_content'=>wp_slash($en)]))return;
-        update_post_meta($id,'_d_body',$ar);
-        update_post_meta($id,'_d_text_imported_24',1);
-    }
+    if(!deli_write_descriptions($texts,'24'))return;
     update_option('deli_text_24',1);
 }
 add_action('init','deli_catalogue_text_import',120);
@@ -113,3 +105,98 @@ function deli_story($text){
         echo '<details class="storyMore"><summary><span>'.dtr('Read more','اقرأ المزيد').'</span><span>'.dtr('Show less','عرض أقل').'</span></summary>'.wp_kses_post(wpautop($parts[1])).'</details>';
     }
 }
+
+function deli_write_descriptions($texts,$version){
+    foreach($texts as $key=>[$en,$ar]){
+        $id=did($key);
+        if(!$id || get_post_type($id)!=='page')return false;
+        if(get_post_meta($id,'_d_text_imported_'. $version,true))continue;
+        add_post_meta($id,'_d_previous_text_'. $version,[get_post_field('post_content',$id,'raw'),dm($id,'body')],true);
+        $page=['ID'=>$id,'post_content'=>wp_slash($en)];
+        if($key==='sandwiches' && get_post_field('post_title',$id,'raw')==='Sandwich')$page['post_title']='Sandwiches';
+        if(!wp_update_post($page))return false;
+        update_post_meta($id,'_d_body',$ar);
+        update_post_meta($id,'_d_text_imported_'. $version,1);
+    }
+    return true;
+}
+
+function deli_food_range_25(){
+    if(get_option('deli_food_range_25') || !get_option('deli_text_24'))return;
+    $texts=[
+'sandwiches'=>[
+"CONVENIENCE MEETS CULINARY CREATIVITY.
+
+More than a sandwich. A complete food experience.
+
+At DELICOSA FOOD INDUSTRIES, we combine quality ingredients, creative fillings, and expert food manufacturing to develop a diverse range of sandwiches designed for today’s fast-paced lifestyle.
+
+From classic combinations to distinctive flavor creations, our sandwich range brings together carefully selected breads, delicious fillings, and consistent product quality.
+
+With flexible product development and customized manufacturing solutions, we create sandwich concepts that meet different market needs, customer preferences, and business requirements.
+
+CRAFTED FOR CONVENIENCE. CREATED FOR GREAT TASTE.",
+"سهولة التناول تلتقي بإبداع الطهي.
+
+أكثر من مجرد ساندويتش. تجربة طعام متكاملة.
+
+في ديليكوزا للصناعات الغذائية، نجمع بين المكونات عالية الجودة والحشوات المبتكرة وخبرتنا في التصنيع الغذائي لنطوّر تشكيلة متنوعة من الساندويتشات تناسب إيقاع الحياة السريع.
+
+من التوليفات الكلاسيكية إلى النكهات المبتكرة، تجمع ساندويتشاتنا بين أنواع الخبز المختارة بعناية والحشوات الشهية والجودة الثابتة في كل مرة.
+
+بفضل مرونتنا في تطوير المنتجات وقدرتنا على تخصيص حلول التصنيع، نبتكر ساندويتشات تلبي احتياجات الأسواق المختلفة وتفضيلات العملاء ومتطلبات كل نشاط تجاري.
+
+صنعناها لسهولة التناول، وأبدعناها لمذاق رائع."],
+'ready-meals'=>[
+"ENGINEERED FOR QUALITY. CREATED FOR CONVENIENCE.
+
+Transforming Food Innovation into Complete Meal Solutions.
+
+At DELICOSA FOOD INDUSTRIES, we redefine modern food manufacturing through the development of innovative ready-meal solutions that combine culinary excellence, manufacturing precision, and exceptional product quality.
+
+From concept development and recipe formulation to production and packaging, we bring together the expertise and capabilities required to transform food concepts into commercially successful products.
+
+Our approach is driven by a deep understanding of consumer expectations, evolving food trends, and the growing demand for convenient, reliable, and high-quality meal solutions.
+
+Through innovation, manufacturing flexibility, and uncompromising attention to detail, we create products that deliver more than convenience — they deliver consistency, value, and an exceptional food experience.
+
+FROM FOOD CONCEPTS TO MARKET-READY SOLUTIONS.",
+"هندسة للجودة.. وابتكار لسهولة الحياة.
+
+نحوّل الابتكار الغذائي إلى حلول متكاملة للوجبات.
+
+في ديليكوزا للصناعات الغذائية، نعيد تعريف مفهوم التصنيع الغذائي الحديث من خلال تطوير حلول مبتكرة للوجبات الجاهزة، تجمع بين التميز في إعداد الطعام ودقة التصنيع والارتقاء بجودة المنتجات.
+
+بدءًا من تطوير الأفكار وتصميم التركيبات والوصفات، وصولًا إلى التصنيع والتعبئة والتغليف، نوظف خبراتنا وقدراتنا لتحويل المفاهيم الغذائية إلى منتجات ذات قيمة تجارية وتنافسية.
+
+ينطلق نهجنا من فهم عميق لتطلعات المستهلكين، واتجاهات صناعة الأغذية المتطورة، والطلب المتزايد على حلول غذائية عملية وموثوقة وعالية الجودة.
+
+ومن خلال الابتكار ومرونة التصنيع والاهتمام بأدق التفاصيل، نقدم منتجات تتجاوز مفهوم سهولة التناول، لتصنع قيمة حقيقية وتجربة غذائية متميزة.
+
+من الفكرة الغذائية إلى المنتج الجاهز للمنافسة في السوق."]
+    ];
+    if(!deli_write_descriptions($texts,'25'))return;
+    $order=5;
+    foreach(['chip'=>['Chocolate Chip','بقطع الشوكولاتة'],'double'=>['Double Chocolate','بالشوكولاتة المزدوجة']] as $flavour=>[$en,$ar]){
+        foreach([250=>'٢٥٠',500=>'٥٠٠'] as $grams=>$arabic){
+            $slug="ododo-dough-$flavour-$grams";
+            $position=$order++;
+            if(get_page_by_path($slug,OBJECT,'d_product'))continue;
+            $id=wp_insert_post([
+                'post_type'=>'d_product','post_status'=>'publish','post_name'=>$slug,'menu_order'=>$position,
+                'post_title'=>"$en Cookie Dough · $grams g",
+                'post_content'=>"ODODO frozen $en cookie dough in a $grams g pack.",
+                'meta_input'=>[
+                    '_d_key'=>$slug,'_d_cat'=>'ododo','_d_line'=>'dough','_d_pic'=>$slug,
+                    '_d_arabic'=>"عجينة كوكيز $ar · $arabic جم",
+                    '_d_body'=>"عجينة كوكيز أودودو المجمدة $ar في عبوة وزنها $arabic جم.",
+                    '_d_weight'=>"$grams g",'_d_weight_ar'=>"$arabic جم"
+                ]
+            ]);
+            if(!$id)return;
+        }
+    }
+    update_option('deli_food_range_25',1);
+}
+add_action('init','deli_food_range_25',130);
+add_action('after_switch_theme','deli_food_range_25',80);
