@@ -16,7 +16,7 @@
   enter('.crumb,.kicker',{x:document.dir==='rtl'?24:-24,opacity:0},0)
   enter('.odoChoice',{y:26,opacity:0,stagger:.09},.12)
   enter('h1',{y:34,opacity:0,duration:.8},.045)
-  enter('.intro .copy,.guideTitle .copy,.info .copy,.rfq .copy,.dishLayout .copy',{y:20,opacity:0},.12)
+  enter('.partnerHead .copy,.intro .copy,.guideTitle .copy,.info .copy,.rfq .copy,.dishLayout .copy',{y:20,opacity:0},.12)
   enter('.showcase,.dishPhoto,.intro .feature',{clipPath:'inset(0% 0% 100% 0% round 40px)',duration:1.05,ease:'power4.out'},0)
   enter('.showcase img,.showcase .packet,.dishPhoto .dish',{scale:1.14,rotation:-3,duration:1.2},0)
   enter('.metrics>div,.variations a',{y:17,opacity:0,stagger:.045},.18)
@@ -28,14 +28,14 @@
    if(!touch&&innerWidth>760&&scene.closest('.guideTitle,.intro.short,.intro:not(:has(.inquiry))'))gsap.to(scene,{yPercent:10,rotation:3,ease:'none',scrollTrigger:{trigger:scene,start:'center 45%',end:'bottom top',scrub:.45}})
   }
   const reveal=(el,i=0)=>gsap.fromTo(el,{y:touch?14:30,opacity:touch?.55:.15},{y:0,opacity:1,duration:touch?.4:.68,delay:i*(touch?.03:.065),ease:'power3.out',overwrite:'auto',clearProps:'opacity,transform'})
-  const targets=find('.cards>.product,.guideCards>a,.guideStory article,.dishLayout li,.specGroup,.answers details,.library [data-match],.guideMore')
+  const targets=find('.cards>.product,.guideCards>a,.partnerGrid figure,.guideStory article,.dishLayout li,.specGroup,.answers details,.library [data-match],.guideMore')
   if(targets.length)ScrollTrigger.batch(targets,{start:'top 96%',once:true,interval:.055,batchMax:4,onEnter:els=>els.forEach((el,i)=>{if(!el.hidden)reveal(el,i)})})
   for(const block of find('.specGroup,.guideStory article')){
    const line=document.createElement('div')
    line.className='drawLine';line.setAttribute('aria-hidden','true');block.append(line)
    gsap.fromTo(line,{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:block,start:'top 94%',end:'top 47%',scrub:.3}})
   }
-  if(!touch)for(const image of find('.guideCards .cover img')){
+  if(!touch)for(const image of find('.guideCards .cover>img')){
    gsap.fromTo(image,{scale:1.08},{scale:1,ease:'none',scrollTrigger:{trigger:image.parentElement,start:'top bottom',end:'center 40%',scrub:.35}})
   }
   const story=page.querySelector('.storyPhoto img')

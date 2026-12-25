@@ -3,8 +3,15 @@ $groups=deli_groups();$hub=isset($groups[$key]);$dept=$hub?'home':(in_array($key
 $lines=array_values(array_filter(array_map('trim',explode("\n",wp_strip_all_tags($body)))));
 $intro=array_shift($lines);
 $targets=[
- 'b2b'=>['products','planner','export'],'cafes'=>['range-frozen-baked-croissant','rolls','cakes'],'hotels'=>['rolls','pastry','cakes'],'takeaway'=>['range-frozen-baked-croissant','rolls','chocolate-chip'],'distribution'=>['products','literature','export'],'seasonal'=>['rolls','sandwich','tomato']];
+ 'b2b'=>['products','planner','export'],'cafes'=>['range-frozen-baked-croissant','rolls','cakes'],'hotels'=>['rolls','pastry','cakes'],'takeaway'=>['range-frozen-baked-croissant','rolls','chocolate-chip'],'seasonal'=>['rolls','sandwich','tomato']];
 ?>
+<?php if($key==='distribution'):?>
+<div class="partnerHead">
+<div class="crumb"><?php dlink('foodservice');?> / <?=esc_html(dt($id))?></div>
+<h1><?=esc_html(dt($id))?></h1>
+<p class="copy"><?=esc_html($intro)?></p>
+</div>
+<?php deli_partners();return;endif;?>
 <div class="guideTitle"><div>
 <div class="crumb"><?php dlink($dept);?> &nbsp; / &nbsp; <?=esc_html(dt($id))?></div>
 <h1><?=esc_html(dt($id))?></h1>
@@ -16,7 +23,11 @@ $targets=[
 $sid=did($sub);if(!$sid||get_post_status($sid)!=='publish')continue;
 $summary=da()&&dm($sid,'body')?dm($sid,'body'):get_post_field('post_content',$sid);
 ?>
-<a href="<?=esc_url(durl($sid))?>"><div class="cover"><img loading="lazy" decoding="async" <?=deli_src(dpic($sid))?> alt=""></div><h2><?=esc_html(dt($sid))?> ↗</h2><p><?=esc_html(trim(strtok(wp_strip_all_tags($summary),"\n")))?></p></a>
+<a href="<?=esc_url(durl($sid))?>"><div class="cover" data-guide="<?=esc_attr($sub)?>">
+<?php if($sub==='distribution'):deli_partners(true);else:
+$photo=($sub==='b2b'&&!has_post_thumbnail($sid))?dasset('partner-bakery.webp'):dpic($sid);?>
+<img loading="lazy" decoding="async" <?=deli_src($photo)?> alt="">
+<?php endif;?></div><h2><?=esc_html(dt($sid))?> ↗</h2><p><?=esc_html(trim(strtok(wp_strip_all_tags($summary),"\n")))?></p></a>
 <?php endforeach;?></div>
 <?php elseif($key==='planner'):?>
 <form class="calculator" id="plan"><div>

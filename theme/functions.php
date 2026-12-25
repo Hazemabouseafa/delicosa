@@ -5,6 +5,7 @@ require __DIR__.'/seed.php';
 require __DIR__.'/admin.php';
 if (is_admin()) require __DIR__.'/product-editor.php';
 require __DIR__.'/trade.php';
+require __DIR__.'/partners.php';
 require __DIR__.'/guides.php';
 require __DIR__.'/interior.php';
 require __DIR__.'/collection.php';

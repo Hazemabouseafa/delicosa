@@ -26,6 +26,7 @@ function deli_sections(){
 function dboard(){
  if(!current_user_can('manage_options'))return;
  $a=admin_url();$links=[
+ [$a.'admin.php?page=deli-partners','groups','شركاء النجاح','إضافة الشعارات والأسماء وترتيبها'],
  [deli_copy_url(),'edit-page','تعديل الأوصاف','الصفحات والأقسام والمنتجات بالعربي والإنجليزي'],
  [$a.'edit.php?post_type=d_product','food','المنتجات','تعديل الأصناف والصور والفئات'],
  [$a.'post-new.php?post_type=d_product','plus-alt','إضافة منتج','إضافة صنف بالعربية والإنجليزية'],

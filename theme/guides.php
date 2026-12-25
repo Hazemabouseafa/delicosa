@@ -4,7 +4,7 @@ function deli_groups(){return [
  'products'=>['dough','pastry','bread','desserts','salads','sandwiches','ready-meals','ododo'],
  'foodservice'=>['b2b','cafes','hotels','takeaway','distribution'],
  'resources'=>['literature','recipes','seasonal','planner','faq'],
- 'about'=>['quality','contact','export']
+ 'about'=>['home','quality','export','contact']
 ];}
 function deli_guides_install(){
  if(get_option('deli_guides_version'))return;
@@ -31,13 +31,7 @@ function deli_guides_install(){
  'اختر شكل الوجبة|جرّب حقيبة إفطار مع كرواسون أو علبة سندويتش بخبز صغير أو كوكيز أودودو بعبوة فردية.
  اختبر رحلة الطلب|جهّز طلبًا تجريبيًا وافحصه بعد رحلة توصيل معتادة. راقب تحرّك القطع داخل العبوة أو تأثر الأطراف والقوام.
  جهّز القائمة|صوّر الحصة الفعلية ووضّح حجمها وراجع بيانات المكونات والحساسية المحدّثة لكل صنف.'],
- 'distribution'=>['Distribution partners','شركاء النجاح','bread','Choosing a range for your market? Send your shortlist and delivery needs in one request.','تختار تشكيلة لسوقك؟ أرسل الأصناف واحتياجات التوريد في طلب واحد.',
- 'Choose your range|Identify the products for retail shelves or professional kitchens. Include pack sizes and preferred flavours when relevant.
- Plan the shipment|Share the destination, estimated volume, order frequency and preferred delivery point. Ask for minimum quantities and pallet configuration.
- Confirm documentation|List any product sheets, labelling languages or market-specific documents you need. Confirm availability and terms with the team before ordering.',
- 'اختر التشكيلة|حدّد أصناف التجزئة أو المطابخ المتخصصة، وأضف أحجام العبوات والنكهات المفضّلة عند الحاجة.
- خطّط للتوريد|أرسل وجهة التسليم والكمية المتوقعة وتكرار الطلب ومكان الاستلام. اطلب الحد الأدنى للكمية وتفاصيل رص الكراتين على الطبالي.
- راجع المستندات|حدّد أوراق المواصفات ولغات الملصقات والمستندات التي يتطلبها سوقك. تأكد من التوافر والشروط مع الفريق قبل الطلب.'],
+ 'distribution'=>['Our Partners','شركاء النجاح','bread',DELI_PARTNER_EN,DELI_PARTNER_AR,'',''],
  'seasonal'=>['Seasonal menus','قوائم موسمية','6','Three ways to change the menu throughout the year using your bakery selection.','ثلاث أفكار لتجديد قائمتك مع تغيّر المواسم.',
  'Ramadan gatherings|Serve a selection of bread rolls alongside the main dishes. Finish with individual dessert portions and coffee.
  Summer afternoons|Turn two baked cookies into an ice cream sandwich. Try the cookie sandwich recipe and adjust the filling to your menu.

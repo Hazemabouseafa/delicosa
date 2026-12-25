@@ -32,7 +32,7 @@ $address=dox(da()?'address':'address_en')?:dox(da()?'address_en':'address');
 <?php foreach(deli_groups() as $title=>$children):?>
 <div class="footCol"><?php
 dlink($title,'footHeading');
-if($title==='about')$children=['home','quality','export','contact'];
+
 foreach($children as $child)dlink($child);
 ?></div>
 <?php endforeach;?>
