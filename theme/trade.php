@@ -47,8 +47,8 @@ add_action('add_meta_boxes',function(){
  echo '<div class="dpanel" dir="rtl"><p>أدخل القيم المعتمدة مع وحدات القياس. اترك الحقول غير المتاحة فارغة. يُستخدم النص الإنجليزي عند غياب الترجمة.</p>';
  $specs=deli_specs();
  foreach(deli_spec_groups() as $tab=>[$title,$arabic,$keys]){
- echo '<details open><summary style="padding:12px;background:#edf6ff;color:#075599;font-weight:bold;cursor:pointer">'.esc_html($arabic.' · '.$title).'</summary><div class="dgrid fields">';
- foreach($keys as $key){[$en,$ar]=$specs[$key];
+ echo '<details><summary style="padding:12px;background:#edf6ff;color:#075599;font-weight:bold;cursor:pointer">'.esc_html($arabic.' · '.$title).'</summary><div class="dgrid fields">';
+ foreach(array_diff($keys,['sku','weight']) as $key){[$en,$ar]=$specs[$key];
  echo '<div><strong>'.esc_html($ar).' · '.esc_html($en).'</strong>';
  foreach(['','_ar'] as $suffix){$k=$key.$suffix;echo '<label>'.($suffix?'العربية':'EN').'</label><textarea dir="auto" rows="2" aria-label="'.esc_attr($suffix?$ar:$en).'" name="trade['.$k.']">'.esc_textarea(dm($post->ID,$k)).'</textarea>';}
  echo '</div>';}

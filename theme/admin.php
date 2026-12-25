@@ -103,14 +103,14 @@ add_action('add_meta_boxes',function(){
  add_meta_box('dlang','Delicosa • المحتوى العربي والتصنيف',function($post){
  wp_nonce_field('dedit','dnonce');$id=$post->ID;
  echo '<div class="dpanel" dir="rtl"><p>اكتب الاسم والنص الإنجليزي في المحرّر بالأعلى، والعربي هنا. اختر الصورة من «الصورة البارزة».</p>';
- if($post->post_type==='d_product'){
- echo '<label>القسم</label><select name="dcat">';
- foreach(deli_groups()['products'] as $c)echo '<option value="'.$c.'" '.selected(dm($id,'cat'),$c,false).'>'.esc_html(dm(did($c),'arabic')).'</option>';
- echo '</select>';}
  echo '<label>العنوان بالعربية</label><input class="widefat" name="darabic" value="'.esc_attr(dm($id,'arabic')).'"><label>النص بالعربية</label><textarea class="widefat" name="dbody" rows="7">'.esc_textarea(dm($id,'body')).'</textarea></div>';
- },['page','d_recipe','d_product'],'normal','high');
+ },['page','d_recipe'],'normal','high');
 });
 add_action('save_post',function($id){
  if(!isset($_POST['dnonce'])||!wp_verify_nonce($_POST['dnonce'],'dedit')||!current_user_can('edit_post',$id)||wp_is_post_revision($id)||wp_is_post_autosave($id))return;
- foreach(['arabic','body','cat'] as $k)if(isset($_POST['d'.$k]))update_post_meta($id,'_d_'.$k,sanitize_textarea_field(wp_unslash($_POST['d'.$k])));
+ foreach(['arabic','body','cat'] as $k)if(isset($_POST['d'.$k])){
+  $value=sanitize_textarea_field(wp_unslash($_POST['d'.$k]));
+  if($k==='cat'&&!in_array($value,deli_groups()['products'],true))continue;
+  update_post_meta($id,'_d_'.$k,wp_slash($value));
+ }
 });
