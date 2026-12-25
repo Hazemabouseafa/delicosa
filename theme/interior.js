@@ -14,6 +14,7 @@
    if(nodes.length)tl.from(nodes,{...vars,clearProps:'transform,opacity,clipPath'},pos)
   }
   enter('.crumb,.kicker',{x:document.dir==='rtl'?24:-24,opacity:0},0)
+  enter('.odoChoice',{y:26,opacity:0,stagger:.09},.12)
   enter('h1',{y:34,opacity:0,duration:.8},.045)
   enter('.intro .copy,.guideTitle .copy,.info .copy,.rfq .copy,.dishLayout .copy',{y:20,opacity:0},.12)
   enter('.showcase,.dishPhoto,.intro .feature',{clipPath:'inset(0% 0% 100% 0% round 40px)',duration:1.05,ease:'power4.out'},0)

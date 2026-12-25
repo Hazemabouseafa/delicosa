@@ -10,6 +10,7 @@ require __DIR__.'/interior.php';
 require __DIR__.'/collection.php';
 require __DIR__.'/range.php';
 require __DIR__.'/descriptions.php';
+require __DIR__.'/retail.php';
 require __DIR__.'/catalogue.php';
 function deli_sheet($i){return dm($i,'sheet')?:(in_array(dm($i,'pdf'),['dates','baked','unbaked'],true)?dasset(dm($i,'pdf').'.pdf'):'');}
 add_action('after_setup_theme',function(){add_theme_support('title-tag');add_theme_support('post-thumbnails');});

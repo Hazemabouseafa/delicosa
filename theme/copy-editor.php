@@ -98,7 +98,6 @@ function deli_copy_parts($post,$lang){
         if(count($parts)>=4)return ['headline'=>array_shift($parts),'subtitle'=>array_shift($parts),'signature'=>array_pop($parts),'body'=>implode("\n\n",$parts)];
     }
     $fields=[$key==='home'?'headline':'body'=>$raw];
-    if($key==='ododo')$fields['dry']=deli_cookie_description($lang==='ar');
     return $fields;
 }
 function deli_copy_version($post){
@@ -106,7 +105,7 @@ function deli_copy_version($post){
 }
 function deli_copy_form($item){
     $id=$item->ID;
-    $labels=['headline'=>'العنوان الرئيسي','subtitle'=>'العنوان الفرعي','intro'=>'مقدمة الصفحة','body'=>'الوصف','signature'=>'الخاتمة','dry'=>'وصف كوكيز البروتين · DRY'];
+    $labels=['headline'=>'العنوان الرئيسي','subtitle'=>'العنوان الفرعي','intro'=>'مقدمة الصفحة','body'=>'الوصف','signature'=>'الخاتمة'];
     ?>
     <a href="<?=esc_url(deli_copy_url())?>">← كل الأوصاف</a>
     <h1><?=esc_html(dm($id,'arabic'))?> <bdi><?=esc_html($item->post_title)?></bdi></h1>
@@ -117,7 +116,7 @@ function deli_copy_form($item){
     <a target="_blank" rel="noopener" href="<?=esc_url(durl($id,false))?>">عرض الإنجليزي ↗</a>
     <?php else:?>الحالة الحالية · <?=esc_html(get_post_status_object($item->post_status)->label)?><?php endif;?>
     <a href="<?=esc_url(get_edit_post_link($id,'raw'))?>">التعديل الكامل والصور</a></div>
-    <?php if(in_array(dm($id,'key'),deli_groups()['products'],true)||dm($id,'key')==='products'):?>
+    <?php if(in_array(dm($id,'key'),deli_groups()['products'],true)||in_array(dm($id,'key'),['products','ododo-dry','ododo-dough'],true)):?>
     <p>اترك سطرًا فارغًا بين الفقرات. تظهر الفقرة الأولى مباشرة، والباقي تحت «اقرأ المزيد».</p>
     <?php endif;?>
     <form method="post" id="copyForm" action="<?=esc_url(admin_url('admin-post.php'))?>">
@@ -133,7 +132,7 @@ function deli_copy_form($item){
         $short=in_array($field,['headline','subtitle','intro']);
         $rows=$short?2:($field==='signature'?3:($item->post_type==='d_product'?7:12));?>
         <label><?=esc_html($labels[$field])?>
-        <textarea name="<?=$lang?>[<?=$field?>]" lang="<?=$lang?>" dir="<?=$lang==='ar'?'rtl':'ltr'?>" rows="<?=$rows?>" <?=($field==='body'&&!isset($parts['signature']))||$field==='dry'?'':'required'?>><?=esc_textarea($parts[$field])?></textarea></label>
+        <textarea name="<?=$lang?>[<?=$field?>]" lang="<?=$lang?>" dir="<?=$lang==='ar'?'rtl':'ltr'?>" rows="<?=$rows?>" <?=($field==='body'&&!isset($parts['signature']))?'':'required'?>><?=esc_textarea($parts[$field])?></textarea></label>
     <?php endforeach;?></section><?php endforeach;?></div>
     <div class="copySave"><button class="button button-primary">حفظ التعديلات باللغتين</button><span role="status"></span></div>
     </form>
@@ -154,7 +153,7 @@ add_action('admin_post_deli_save_copy',function(){
     if(!current_user_can('edit_pages')||!deli_copy_allowed($post))wp_die('غير مسموح بالتعديل.');
     check_admin_referer('deli_copy_'.$id);
     if(deli_copy_version($post)!==($_POST['version']??''))wp_die('تم تعديل المحتوى أثناء فتح الصفحة. انسخ تعديلاتك ثم أعد تحميل الصفحة.','',['back_link'=>true]);
-    $texts=$dry=[];
+    $texts=[];
     foreach(['ar','en'] as $lang){
         $fields=deli_copy_parts($post,$lang);
         foreach($fields as $key=>$value){
@@ -167,7 +166,6 @@ add_action('admin_post_deli_save_copy',function(){
             if($value===''&&($key!=='body'||isset($fields['signature'])))wp_die('أكمل الحقول المطلوبة.','',['back_link'=>true]);
             $fields[$key]=$value;
         }
-        if(isset($fields['dry']))$dry[$lang]=$fields['dry'];
         if(isset($fields['intro']))$text=$fields['intro'].$fields['tail'];
         elseif(isset($fields['signature']))$text=implode("\n\n",array_filter([$fields['headline'],$fields['subtitle']??null,$fields['body'],$fields['signature']], 'is_string'));
         else $text=$fields['headline']??$fields['body'];
@@ -176,7 +174,6 @@ add_action('admin_post_deli_save_copy',function(){
     $result=wp_update_post(['ID'=>$id,'post_content'=>wp_slash($texts['en'])],true);
     if(is_wp_error($result))wp_die(esc_html($result->get_error_message()));
     update_post_meta($id,'_d_body',wp_slash($texts['ar']));
-    foreach($dry as $lang=>$text)update_post_meta($id,'_d_dry_'.$lang,wp_slash($text));
     wp_safe_redirect(add_query_arg('saved',1,deli_copy_url($id)));
     exit;
 });

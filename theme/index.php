@@ -22,7 +22,8 @@ html:lang(ar) #top :is(h1,h2,p,a,button,b,small){font-family:var(--arab),Arial,s
 <main class="insidePage" data-page="<?=esc_attr($key)?>" data-kind="<?=esc_attr($type)?>">
 <?php if(!is_singular()):?><h1>404</h1><?php dlink('home','cta');else:
 $body=da()&&dm($id,'body')?dm($id,'body'):get_post_field('post_content',$id);
-$list=in_array($key,array_merge(['products','recipes'],$categories));
+$line=['ododo-dry'=>'dry','ododo-dough'=>'dough'][$key]??'';
+$list=$line!==''||in_array($key,array_merge(['products','recipes'],$categories));
 $parent=$type==='d_product'?dm($id,'cat'):($type==='d_recipe'?'recipes':(in_array($key,$categories)?'products':'home'));
 ?>
 <?php if($type==='d_recipe'):deli_recipe_page($id,$body);elseif($type==='d_product'):require __DIR__.'/product.php';elseif(in_array($key,['resources','foodservice','b2b','cafes','hotels','takeaway','distribution','seasonal','planner','literature','faq'])):require __DIR__.'/guide-view.php';elseif($key==='export'):require __DIR__.'/quote.php';else:?>
@@ -31,20 +32,21 @@ $profile = in_array($key,['about','quality'],true) ? preg_split('/\R\s*\R/u', tr
 if(count($profile)<4) $profile=[];
 elseif($key==='quality' && da())array_splice($profile,1,0,['']);
 ?>
-<section class="intro <?=$list&&$key!=='ododo'?'short':''?>">
+<?php if($key==='ododo'||$line):deli_ododo_heading($line,$body);else:?>
+<section class="intro <?=$list?'short':''?>">
 <div><div class="crumb"><?php dlink($parent);?> &nbsp; / &nbsp; <?=esc_html(dt($id))?></div>
-<?php if($key==='ododo'):?><img class="od" <?=deli_src(dfile('2'))?> alt="ODODO"><?php endif;?>
+
 <?php if($profile):?>
 <h1><?=esc_html(wp_strip_all_tags($profile[0]))?></h1>
 <div class="copy"><?php if($profile[1]!==''):?><h2><?=esc_html(wp_strip_all_tags($profile[1]))?></h2><?php endif;?><?=wp_kses_post(wpautop($profile[2]))?></div>
 <?php else:?>
-<h1><?=esc_html($key==='ododo'?dtr('ODODO','أودودو'):dt($id))?></h1>
+<h1><?=esc_html(dt($id))?></h1>
 <?php if($key!=='products'):?><div class="copy"><?php if(in_array($key,$categories,true))deli_story($body);else echo wp_kses_post(wpautop($body));?></div><?php endif;?>
 <?php if($key==='resources'):?><a class="cta" download href="<?=esc_url(dfile('catalog'))?>"><?=dtr('Download catalogue','تحميل الكتالوج')?> PDF</a>
 <?php elseif($key==='contact'):?>
 <div class="contacts"><?php if(dox('phone')):?><a dir="ltr" href="tel:<?=esc_attr(preg_replace('/[^+0-9]/','',dox('phone')))?>"><?=esc_html(dox('phone'))?></a><?php endif;if(dox('email')):?><a href="mailto:<?=esc_attr(dox('email'))?>"><?=esc_html(dox('email'))?></a><?php endif;echo esc_html(dox(da()?'address':'address_en'));?></div>
 
-<?php elseif(!$list||$key==='ododo'):dlink($key==='about'||$type==='d_recipe'?'products':'contact','cta');endif;?>
+<?php elseif(!$list):dlink($key==='about'||$type==='d_recipe'?'products':'contact','cta');endif;?>
 <?php endif;?>
 <?php if($key==='contact')deli_scene($key,$id);?></div>
 <?php if($key==='contact'):?>
@@ -72,21 +74,15 @@ elseif($key==='quality' && da())array_splice($profile,1,0,['']);
 <div class="brandWalk"><h2><?=dtr('Explore Delicosa','اكتشف ديليكوزا')?></h2><div class="cards"><?php foreach([$key==='about'?'quality':'about','foodservice','ododo'] as $destination):?>
 <a class="product" href="<?=esc_url(durl($destination))?>"><div><img <?=deli_src(dpic(did($destination)))?> alt=""></div><h2><?=esc_html(dt($destination))?> ↗</h2></a>
 <?php endforeach;?></div></div><?php endif;?>
-<?php if($list||$key==='foodservice'):
+<?php endif; if(($list&&$key!=='ododo')||$key==='foodservice'):
 $recipe=$key==='recipes';
 $args=['post_type'=>$recipe?'d_recipe':'d_product','posts_per_page'=>-1,'orderby'=>'menu_order title','order'=>'ASC','post_status'=>'publish'];
 if(in_array($key,$categories)){$args['meta_key']='_d_cat';$args['meta_value']=$key;}
+if($line){$args['meta_key']='_d_cat';$args['meta_value']='ododo';}
 $items=get_posts($args);
-if($key==='ododo'){
-    echo '<div id="ododo-range">';
+if($line){
     deli_line_nav($items);
-    if(deli_active_line()==='dry'){
-        echo '<div class="rangeStory"><h2>'.dtr('Protein Cookies','كوكيز البروتين').'</h2>';
-        deli_story(deli_cookie_description());
-        echo '</div>';
-    }
-    echo '</div>';
-    $items=array_filter($items,fn($item)=>deli_retail_line($item->ID)===deli_active_line());
+    $items=array_filter($items,fn($item)=>deli_retail_line($item->ID)===$line);
     if(!$items)echo '<p class="lineSoon">'.dtr('New products coming soon.','منتجات جديدة قريبًا.').'</p>';
 }
 if($key==='products'):

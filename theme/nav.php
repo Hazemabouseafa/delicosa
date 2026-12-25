@@ -1,7 +1,7 @@
 <?php defined('ABSPATH')||exit;
 $selected_product=is_singular('d_product')?get_queried_object_id():absint($_GET['product']??0);
 $swap=durl(get_queried_object_id(),!da());
-if($key==='ododo'&&isset($_GET['line']))$swap=add_query_arg('line',deli_active_line(),$swap);
+
 if(isset($_GET['volume']))$swap=add_query_arg('volume',sanitize_text_field($_GET['volume']),$swap);
 if(isset($_GET['details']))$swap=add_query_arg('details',sanitize_key($_GET['details']),$swap);
 if(isset($_GET['product']))$swap=add_query_arg('product',$selected_product,$swap);
@@ -24,7 +24,7 @@ if(isset($_GET['product']))$swap=add_query_arg('product',$selected_product,$swap
  $navKey=dm(did($navID),'key');
  if(!$navID||get_post_status(did($navID))!=='publish')continue;
  if(isset($groups[$navKey])){
- $active=get_queried_object_id()==$navID||(!in_array(get_queried_object_id(),$navSet)&&in_array(get_queried_object_id(),array_map('did',$groups[$navKey])));
+ $active=($navKey==='ododo'&&in_array($key,['ododo-dry','ododo-dough'],true))||get_queried_object_id()==$navID||(!in_array(get_queried_object_id(),$navSet)&&in_array(get_queried_object_id(),array_map('did',$groups[$navKey])));
  $photo=$navKey==='ododo'?dasset('fast-protein.webp'):dfile($covers[$navKey]);
  
  $fly='fly-'.$navKey;?>

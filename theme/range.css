@@ -54,3 +54,25 @@ body:not(.home) .insidePage[data-page=about] .intro h1:lang(ar){font-size:min(3.
 .insidePage .product img[src*="/ododo-dough-"]{scale:1.32}
 .insidePage .product img[src*="/ododo-dough-chip-250.webp"]{scale:1.56}
 .insidePage .product img[src*="/ododo-dough-double-250.webp"]{scale:1.21}
+.odoHead{max-width:1060px;margin:0 auto;text-align:center;padding-top:1rem}
+.odoHead .crumb{margin:0 auto 1.25rem;justify-content:center}
+body:not(.home) .insidePage .odoHead h1{font-size:clamp(30px,4vw,60px);line-height:1.3;margin:0 auto;text-wrap:balance}
+.odoHead h1 img{width:clamp(140px,16vw,214px);height:auto;display:block;margin:auto}
+.odoHead>p{font-size:clamp(16px,1.5vw,22px);margin:.55rem 0 1.25rem;font-weight:600}
+.odoChoices{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,30px);margin-bottom:2rem}
+.odoChoice{border-radius:28px;overflow:hidden;background:white;display:grid;grid-template-rows:1fr auto;border:1px solid #d8e6f1;box-shadow:0 10px 28px #1447770b;color:#073866;text-decoration:none}
+.odoArt{display:flex;align-items:center;justify-content:center;height:clamp(190px,19vw,275px);overflow:hidden}
+.odoArt .packet{width:22%;height:auto;flex:none}
+.odoArt img{width:100%;height:100%;object-fit:contain}
+.odoArt img[src*="ododo-dough-chip-500"]{scale:1.45}
+.odoCaption{display:flex;align-items:center;justify-content:space-between;background:#0861ad;color:white;padding:18px 6%;text-align:start;gap:6px}
+.odoCaption strong{display:block;font:800 clamp(24px,2.5vw,36px)/1.1 Arial;text-align:inherit;letter-spacing:.02em}
+.odoCaption span{display:block;font-size:clamp(14px,1.1vw,18px);margin-top:4px}
+.odoChoice:last-child .odoCaption{background:#efbb64;color:#073866}
+.odoCaption svg{border-radius:50%;background:white;color:#0861ad;flex:none}
+[dir=rtl] .odoCaption svg{transform:scaleX(-1)}
+[dir=rtl] .odoCaption strong{text-align:right}
+.odoChoice:focus-visible{outline:3px solid #0861ad;outline-offset:4px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.odoArt>*{transition:transform .35s ease}.odoChoice:hover .odoArt>*{transform:scale(1.055)}}
+@media(max-width:680px){.odoChoices{grid-template-columns:1fr}.odoChoice{border-radius:20px}.odoArt{height:clamp(118px,32vw,172px)}.odoArt .packet{width:min(21%,115px)}.odoCaption{padding:10px 6%}.odoCaption svg{width:36px;height:36px}.odoHead .crumb{margin-bottom:.55rem}.odoHead{padding-top:0}}
+@media(max-width:680px){body:has(.waFloat) .odoHead .rangeStory{padding-inline-end:50px}}
