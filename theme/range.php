@@ -63,7 +63,9 @@ function deli_active_line(){
     return is_page(did('ododo-dough'))?'dough':'dry';
 }
 function deli_retail_links(){
-    foreach(['dough','dry'] as $line)echo '<a class="subLink" href="'.esc_url(durl('ododo-'.$line)).'">'.deli_line_label($line).'</a>';
+    foreach(['dough'=>'عجائن الكوكيز','dry'=>'كوكيز بروتين'] as $line=>$arabic){
+        echo '<a class="subLink" href="'.esc_url(durl('ododo-'.$line)).'">'.esc_html(dtr(deli_line_label($line),$arabic)).'</a>';
+    }
 }
 add_action('wp_enqueue_scripts',function(){
     wp_enqueue_style('deli-packets',dasset('packets.css'),[],filemtime(__DIR__.'/packets.css'));
