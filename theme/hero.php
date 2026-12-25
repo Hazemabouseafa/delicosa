@@ -13,7 +13,7 @@
 <div id="shop">
 <div class="item" style="background:#0861ad"><h2 class="mid"><?=esc_html(dcopy(6))?></h2><img class="mid" <?=deli_src(dfile('hero'))?>  alt="Croissant"><p><a href="<?=esc_url(durl('pastry'))?>"><?=esc_html(dcopy(7))?> ↗</a></p></div>
 <div class="item" style="background:#ab5520"><h2 class="mid"><?=esc_html(dcopy(8))?></h2><img class="mid" <?=deli_later('bread')?>  alt="Bread"><p><a href="<?=esc_url(durl('bread'))?>"><?=esc_html(dcopy(9))?> ↗</a></p></div>
-<div class="item" style="background:#721f39"><h2 class="mid"><?=esc_html(dcopy(10))?></h2><img class="mid" <?=deli_later('cheesecake')?>  alt="<?=dtr('Blueberry cheesecake','تشيز كيك بالتوت الأزرق')?>" ><p><a href="<?=esc_url(durl('desserts'))?>"><?=esc_html(dcopy(11))?> ↗</a></p></div>
+<div class="item" style="background:#721f39"><h2 class="mid"><?=esc_html(dcopy(10))?></h2><img class="mid" <?=deli_later('cheesecake')?>  alt="<?=dtr('Classic cheesecake slice','شريحة تشيز كيك سادة')?>" ><p><a href="<?=esc_url(durl('desserts'))?>"><?=esc_html(dcopy(11))?> ↗</a></p></div>
 <small class="mid"><?=esc_html(dcopy(12))?></small>
 <div id="tabs"><button><?=esc_html(dcopy(13))?></button><button><?=esc_html(dcopy(14))?></button><button><?=esc_html(dcopy(15))?></button></div>
 </div>

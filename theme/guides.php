@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH')||exit;
 function deli_groups(){return [
- 'products'=>['pastry','dough','bread','sandwiches','ready-meals','desserts','ododo'],
+ 'products'=>['dough','pastry','bread','desserts','salads','sandwiches','ready-meals','ododo'],
  'foodservice'=>['cafes','hotels','takeaway','distribution','dough','b2b'],
  'resources'=>['literature','recipes','seasonal','planner','faq'],
  'about'=>['quality','contact','export']
@@ -31,7 +31,7 @@ function deli_guides_install(){
  'اختر شكل الوجبة|جرّب حقيبة إفطار مع كرواسون أو علبة سندويتش بخبز صغير أو كوكيز أودودو بعبوة فردية.
  اختبر رحلة الطلب|جهّز طلبًا تجريبيًا وافحصه بعد رحلة توصيل معتادة. راقب تحرّك القطع داخل العبوة أو تأثر الأطراف والقوام.
  جهّز القائمة|صوّر الحصة الفعلية ووضّح حجمها وراجع بيانات المكونات والحساسية المحدّثة لكل صنف.'],
- 'distribution'=>['Distribution partners','شركاء التوزيع','bread','Choosing a range for your market? Send your shortlist and delivery needs in one request.','تختار تشكيلة لسوقك؟ أرسل الأصناف واحتياجات التوريد في طلب واحد.',
+ 'distribution'=>['Distribution partners','شركاء النجاح','bread','Choosing a range for your market? Send your shortlist and delivery needs in one request.','تختار تشكيلة لسوقك؟ أرسل الأصناف واحتياجات التوريد في طلب واحد.',
  'Choose your range|Identify the products for retail shelves or professional kitchens. Include pack sizes and preferred flavours when relevant.
  Plan the shipment|Share the destination, estimated volume, order frequency and preferred delivery point. Ask for minimum quantities and pallet configuration.
  Confirm documentation|List any product sheets, labelling languages or market-specific documents you need. Confirm availability and terms with the team before ordering.',
@@ -79,7 +79,10 @@ function deli_directory($pages){
  $used=[];echo '<div class="directoryGrid">';
  foreach(deli_groups() as $k=>$group){
  echo '<section class="directoryColumn">';dlink($k,'groupName');$used[]=did($k);
- foreach($group as $sub){dlink($sub);$used[]=did($sub);}
+ foreach($group as $sub){
+  dlink($sub);$used[]=did($sub);
+  if($sub==='ododo')deli_retail_links();
+ }
  if($k==='about')foreach($pages as $p)if(!in_array($p->ID,$used))dlink($p->ID);
  echo '</section>';}
  echo '</div>';

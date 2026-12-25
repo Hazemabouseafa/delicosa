@@ -1,6 +1,7 @@
 <?php defined('ABSPATH')||exit;
 $selected_product=is_singular('d_product')?get_queried_object_id():absint($_GET['product']??0);
 $swap=durl(get_queried_object_id(),!da());
+if($key==='ododo'&&isset($_GET['line']))$swap=add_query_arg('line',deli_active_line(),$swap);
 if(isset($_GET['volume']))$swap=add_query_arg('volume',sanitize_text_field($_GET['volume']),$swap);
 if(isset($_GET['details']))$swap=add_query_arg('details',sanitize_key($_GET['details']),$swap);
 if(isset($_GET['product']))$swap=add_query_arg('product',$selected_product,$swap);
@@ -9,7 +10,7 @@ if(isset($_GET['product']))$swap=add_query_arg('product',$selected_product,$swap
 <a class="logoLink" href="<?=esc_url(durl('home'))?>"><img src="<?=esc_url(dfile('logo'))?>" alt="Delicosa"></a>
 <nav><?php
  $groups=deli_groups();
- $groups['ododo']=array_map(fn($item)=>$item->ID,array_filter(deli_all_products(),fn($item)=>dm($item->ID,'cat')==='ododo'));
+ $groups['ododo']=[];
  $covers=['products'=>'4','foodservice'=>'5','resources'=>'6','about'=>'4'];
  $navSet=[];
  foreach(['products','foodservice','ododo','about'] as $i=>$navKey)$navSet[]=dox('nav'.$i,did($navKey));
@@ -28,6 +29,7 @@ if(isset($_GET['product']))$swap=add_query_arg('product',$selected_product,$swap
  <div class="navFly" id="<?=$fly?>" hidden>
  <div class="flyList">
  <?php dlink($navID,'flyTitle',($navKey==='ododo'?'ODODO':dt($navID)).' ↗');
+ if($navKey==='ododo')deli_retail_links();
  foreach($groups[$navKey] as $cat){
  $title=dt($cat);
  if($navKey==='ododo')$title=preg_replace('/^.*?· /u','',$title);

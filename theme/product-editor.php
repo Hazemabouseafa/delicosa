@@ -16,6 +16,7 @@ function deli_editor_name($cat) {
 add_action('admin_enqueue_scripts', function(){
     $screen = get_current_screen();
     if (!$screen || $screen->post_type !== 'd_product') return;
+    wp_enqueue_style('deli-packets',dasset('packets.css'),[],filemtime(__DIR__.'/packets.css'));
     wp_enqueue_style('deli-editor', dasset('product-editor.css'), [], filemtime(__DIR__.'/product-editor.css'));
     if ($screen->base !== 'post') return;
     wp_enqueue_media();
@@ -69,8 +70,8 @@ add_action('manage_d_product_posts_custom_column', function($col,$id){
 
 function deli_editor_preview($id, $fallback=false) {
     if(!$fallback && has_post_thumbnail($id)) return get_the_post_thumbnail($id,'medium');
-    if($pack=(int)dm($id,'pack')) return '<span class="dcPack" style="background-image:url('.esc_url(dasset('protein.jpg')).');background-position:'.(max(0,min(3,$pack-1))*33.333).'% center"></span>';
-    if($pic=dm($id,'pic')) return '<img src="'.esc_url(dfile($pic)).'" alt="" loading="lazy">';
+    if($pack=(int)dm($id,'pack')) return '<span class="packet pack'.$pack.'"></span>';
+    if(dm($id,'pic')) return '<img src="'.esc_url(deli_product_art($id,true)).'" alt="" loading="lazy">';
     return '<span class="dashicons dashicons-format-image"></span>';
 }
 add_action('add_meta_boxes_d_product',function(){
@@ -96,6 +97,12 @@ add_action('edit_form_after_title',function($post){
       <?php foreach(deli_groups()['products'] as $key): ?>
         <label><input type="radio" name="dcat" value="<?=esc_attr($key)?>" <?php checked($key,$cat);?>><span><?=esc_html(deli_editor_name($key))?></span></label>
       <?php endforeach; ?></div></fieldset>
+      <label id="dcRetail" <?=$cat==='ododo'?'':'hidden'?>>مجموعة أودودو
+        <select name="deli_line">
+          <option value="dry" <?php selected(deli_retail_line($id),'dry');?>>DRY · المنتجات الجافة</option>
+          <option value="dough" <?php selected(deli_retail_line($id),'dough');?>>DOUGH · العجائن</option>
+        </select>
+      </label>
       <div class="dcMain">
         <div class="dcPhoto">
           <strong>صورة المنتج</strong>

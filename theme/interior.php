@@ -8,7 +8,7 @@ add_action('wp_enqueue_scripts',function(){
  wp_enqueue_script('inner-motion',dasset('interior.js'),['scrolltrigger'],filemtime(__DIR__.'/interior.js'),true);
 },40);
 function deli_scene($key,$id){
- $map=['products'=>['hero','cookie','bread'],'pastry'=>['hero','b','a'],'bread'=>['bread'],'desserts'=>['food-77'],'sandwiches'=>['illustration-0'],'ready-meals'=>['illustration-24'],'dough'=>['raw-roll'],'b2b'=>['bread','hero'],'recipes'=>['cookie','hero'],'foodservice'=>['bread','hero'],'resources'=>['hero','cookie'],'literature'=>['bread'],'faq'=>['cookie','ball'],'planner'=>['bread'],'seasonal'=>['cake'],'distribution'=>['bread'],'cafes'=>['hero'],'hotels'=>['bread'],'takeaway'=>['cookie','ball'],'contact'=>['hero'],'export'=>['bread'],'ododo'=>['box']];
+ $map=['products'=>['hero','cookie','bread'],'pastry'=>['hero','b','a'],'bread'=>['bread'],'desserts'=>['food-77'],'sandwiches'=>['illustration-0'],'salads'=>['white-illustration-24'],'ready-meals'=>['range-37'],'dough'=>['raw-roll'],'b2b'=>['bread','hero'],'recipes'=>['cookie','hero'],'foodservice'=>['bread','hero'],'resources'=>['hero','cookie'],'literature'=>['bread'],'faq'=>['cookie','ball'],'planner'=>['bread'],'seasonal'=>['cake'],'distribution'=>['bread'],'cafes'=>['hero'],'hotels'=>['bread'],'takeaway'=>['cookie','ball'],'contact'=>['hero'],'export'=>['bread'],'ododo'=>['box']];
  $images=$map[$key]??['hero'];
  if(has_post_thumbnail($id))$images=['custom'];
  echo '<div class="foodScene" aria-hidden="true"><div class="sunDisc"></div>';

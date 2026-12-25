@@ -5,6 +5,9 @@
  const preview=get('#dcPreview'), id=get('#_thumbnail_id'), reset=get('#dcReset')
  const status=get('#dcStatus'), publish=document.getElementById('publish')
  const button=get('#dcSave')
+ root.querySelectorAll('[name=dcat]').forEach(radio=>radio.addEventListener('change',()=>{
+   get('#dcRetail').hidden=radio.value!=='ododo'
+ }))
  let frame
  function changed(){
    id.dispatchEvent(new Event('change',{bubbles:true}))

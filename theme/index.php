@@ -37,8 +37,8 @@ if(count($profile)<4) $profile=[];
 <h1><?=esc_html(wp_strip_all_tags($profile[0]))?></h1>
 <div class="copy"><h2><?=esc_html(wp_strip_all_tags($profile[1]))?></h2><?=wp_kses_post(wpautop($profile[2]))?></div>
 <?php else:?>
-<h1><?=esc_html($key==='ododo'?dtr('ODODO cookies','كوكيز أودودو'):dt($id))?></h1>
-<div class="copy"><?=wp_kses_post(wpautop($body))?><?php if($key==='ododo'):?><p><?=dtr('Explore four soft and chewy protein cookie flavours below.','اكتشف أربع نكهات من كوكيز البروتين الطرية بالأسفل.')?></p><?php endif;?></div>
+<h1><?=esc_html($key==='ododo'?dtr('ODODO','أودودو'):dt($id))?></h1>
+<div class="copy"><?=wp_kses_post(wpautop($body))?></div>
 <?php if($key==='resources'):?><a class="cta" download href="<?=esc_url(dfile('catalog'))?>"><?=dtr('Download catalogue','تحميل الكتالوج')?> PDF</a>
 <?php elseif($key==='contact'):?>
 <div class="contacts"><?php if(dox('phone')):?><a dir="ltr" href="tel:<?=esc_attr(preg_replace('/[^+0-9]/','',dox('phone')))?>"><?=esc_html(dox('phone'))?></a><?php endif;if(dox('email')):?><a href="mailto:<?=esc_attr(dox('email'))?>"><?=esc_html(dox('email'))?></a><?php endif;echo esc_html(dox(da()?'address':'address_en'));?></div>
@@ -76,17 +76,27 @@ $recipe=$key==='recipes';
 $args=['post_type'=>$recipe?'d_recipe':'d_product','posts_per_page'=>-1,'orderby'=>'menu_order title','order'=>'ASC','post_status'=>'publish'];
 if(in_array($key,$categories)){$args['meta_key']='_d_cat';$args['meta_value']=$key;}
 $items=get_posts($args);
+if($key==='ododo'){
+    echo '<div id="ododo-range">';
+    deli_line_nav($items);
+    echo '</div>';
+    $items=array_filter($items,fn($item)=>deli_retail_line($item->ID)===deli_active_line());
+    if(!$items)echo '<p class="lineSoon">'.dtr('New products coming soon.','منتجات جديدة قريبًا.').'</p>';
+}
 if($key==='products'):
+$rank=array_flip($categories);
+usort($items,fn($a,$b)=>($rank[dm($a->ID,'cat')]??99)<=>($rank[dm($b->ID,'cat')]??99));
 $counts=array_count_values(array_map(fn($item)=>dm($item->ID,'cat'),$items));
-$thumb=['all'=>'hero','pastry'=>'food-7','dough'=>'food-66','bread'=>'food-26','sandwiches'=>'illustration-0','ready-meals'=>'illustration-24','desserts'=>'food-77','ododo'=>'box'];?>
+$thumb=array_fill_keys(array_merge(['all'],$categories),true);?>
 <div class="filters categoryBar">
 <div class="rangeTiles" role="group" aria-label="<?=dtr('Categories','التصنيفات')?>">
 <?php foreach($thumb as $c=>$art):if($c!=='all'&&get_post_status(did($c))!=='publish')continue;$all=$c==='all';?>
 <button type="button" class="<?=$all?'active':''?>" data-filter="<?=$c?>" aria-pressed="<?=$all?'true':'false'?>">
 <?php if($all):?><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><?php foreach([3,13] as $x)foreach([3,13] as $y)echo '<rect x="'.$x.'" y="'.$y.'" width="8" height="8" rx="2"/>';?></svg>
-<?php else:?><img src="<?=esc_url(dasset('tile-'.$c.'.webp'))?>" alt="" width="62" height="62"><?php endif;?>
+<?php else:?><img src="<?=esc_url(dasset($c==='ododo'?'tile-ododo.webp':'cat-'.$c.'.webp'))?>" alt="" width="62" height="62"><?php endif;?>
 <span><?=$all?dtr('All','الكل'):esc_html(dt($c))?></span><small><?=$all?count($items):($counts[$c]??0)?></small>
 </button><?php endforeach;?></div>
+<?php deli_line_nav($items,true); ?>
 <div class="rangeSearch"><strong role="status"><span id="resultsCount"><?=count($items)?></span> <?=dtr('products','منتج')?></strong>
 <label><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="find" type="search" aria-label="<?=dtr('Search products','ابحث عن منتج')?>" placeholder="<?=dtr('Name, SKU or barcode','الاسم أو الكود أو الباركود')?>"></label></div></div>
 <?php endif;?>
@@ -101,6 +111,7 @@ $thumb=['all'=>'hero','pastry'=>'food-7','dough'=>'food-66','bread'=>'food-26','
  const terms=cards.map(c=>normalize(c.dataset.search+' '+c.textContent))
  let category='all'
  function filter(){
+  document.querySelector('.categoryBar .retailLines').hidden=category!=='ododo'
   const words=normalize(q.value).trim().split(/\s+/)
   let count=0
   cards.forEach((card,i)=>{

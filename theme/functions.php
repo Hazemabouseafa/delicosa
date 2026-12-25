@@ -8,6 +8,7 @@ require __DIR__.'/trade.php';
 require __DIR__.'/guides.php';
 require __DIR__.'/interior.php';
 require __DIR__.'/collection.php';
+require __DIR__.'/range.php';
 require __DIR__.'/catalogue.php';
 function deli_sheet($i){return dm($i,'sheet')?:(in_array(dm($i,'pdf'),['dates','baked','unbaked'],true)?dasset(dm($i,'pdf').'.pdf'):'');}
 add_action('after_setup_theme',function(){add_theme_support('title-tag');add_theme_support('post-thumbnails');});
@@ -32,6 +33,7 @@ function deli_hd_key($key){
  return $key;
 }
 function dfile($key){
+ if($key==='cheesecake'&&!dox('file_cheesecake'))return dasset('classic-slice.webp');
  if(!dox('file_'.$key)&&($art=deli_hd_key($key))!==$key)return dasset($art.'.webp');
 if($key==='ice'&&!dox('file_ice'))return dasset('raw-roll.webp');if($key==='2'&&!dox('file_2'))return dasset('ododo-mark.webp');return dox('file_'.$key)?:dasset($key==='logo'?'logo-clear.png':$key.($key==='catalog'?'.pdf':'.webp'));}
 // Responsive artwork only for theme assets. Keep uploaded artwork untouched.
@@ -52,7 +54,7 @@ function deli_src($url,$sizes='100vw'){
 function deli_later($key){
  return str_replace(['src="','srcset="'],['data-src="','data-srcset="'],deli_src(dfile($key)));
 }
-function dpic($id){return get_the_post_thumbnail_url($id,'full')?:dfile(dm($id,'pic')?:'hero');}
+function dpic($id){return get_post_type($id)==='d_product'?deli_product_art($id):(get_the_post_thumbnail_url($id,'full')?:dfile(dm($id,'pic')?:'hero'));}
 function dlink($name,$class='',$title=''){
  $id=did($name);if(!$id||get_post_status($id)!=='publish')return;
  echo '<a class="'.esc_attr($class).'" href="'.esc_url(durl($id)).'">'.esc_html($title?:dt($id)).'</a>';

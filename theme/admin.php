@@ -108,6 +108,8 @@ add_action('add_meta_boxes',function(){
 });
 add_action('save_post',function($id){
  if(!isset($_POST['dnonce'])||!wp_verify_nonce($_POST['dnonce'],'dedit')||!current_user_can('edit_post',$id)||wp_is_post_revision($id)||wp_is_post_autosave($id))return;
+ if(get_post_type($id)==='d_product'&&($_POST['dcat']??'')==='ododo'&&in_array($_POST['deli_line']??'',['dry','dough'],true))
+    update_post_meta($id,'_d_line',$_POST['deli_line']);
  foreach(['arabic','body','cat'] as $k)if(isset($_POST['d'.$k])){
   $value=sanitize_textarea_field(wp_unslash($_POST['d'.$k]));
   if($k==='cat'&&!in_array($value,deli_groups()['products'],true))continue;
