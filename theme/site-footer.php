@@ -29,7 +29,7 @@ $address=dox(da()?'address':'address_en')?:dox(da()?'address_en':'address');
 <?php endif;?>
 <div class="socialLinks"><?php foreach($networks as $key=>[$name,$icon])if(dox($key)):?><a href="<?=esc_url(dox($key))?>" target="_blank" rel="noopener noreferrer" aria-label="<?=$name?>" title="<?=$name?>"><svg viewBox="0 0 24 24" aria-hidden="true"><?=$icon?></svg></a><?php endif;?></div>
 </div>
-<?php foreach(deli_navigation_groups() as $title=>$children):?>
+<?php foreach(deli_groups() as $title=>$children):?>
 <div class="footCol"><?php
 dlink($title,'footHeading');
 if($title==='about')$children=['home','quality','export','contact'];

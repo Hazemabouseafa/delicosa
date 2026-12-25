@@ -2,15 +2,10 @@
 defined('ABSPATH')||exit;
 function deli_groups(){return [
  'products'=>['dough','pastry','bread','desserts','salads','sandwiches','ready-meals','ododo'],
- 'foodservice'=>['cafes','hotels','takeaway','distribution','dough','b2b'],
+ 'foodservice'=>['b2b','cafes','hotels','takeaway','distribution'],
  'resources'=>['literature','recipes','seasonal','planner','faq'],
  'about'=>['quality','contact','export']
 ];}
-function deli_navigation_groups(){
- $groups=deli_groups();
- $groups['foodservice']=array_merge(['b2b'],array_diff($groups['foodservice'],['b2b','dough']));
- return $groups;
-}
 function deli_guides_install(){
  if(get_option('deli_guides_version'))return;
  $ids=get_option('deli_ids',[]);if(empty($ids['export']))return;
@@ -82,7 +77,7 @@ add_action('after_switch_theme','deli_guides_install',30);
 add_action('admin_init',function(){if(current_user_can('manage_options'))deli_guides_install();},20);
 function deli_directory($pages){
  $used=[];echo '<div class="directoryGrid">';
- foreach(deli_navigation_groups() as $k=>$group){
+ foreach(deli_groups() as $k=>$group){
  echo '<section class="directoryColumn">';dlink($k,'groupName');$used[]=did($k);
  foreach($group as $sub){
   dlink($sub);$used[]=did($sub);
