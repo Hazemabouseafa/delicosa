@@ -89,13 +89,21 @@ if($key==='products'):
 $rank=array_flip($categories);
 usort($items,fn($a,$b)=>($rank[dm($a->ID,'cat')]??99)<=>($rank[dm($b->ID,'cat')]??99));
 $counts=array_count_values(array_map(fn($item)=>dm($item->ID,'cat'),$items));
+$mealArt=get_the_post_thumbnail_url(did('ready-meals'),'medium');
+if(!$mealArt){
+    $mealArt=dfile('cat-blank');
+    foreach($items as $meal)if(dm($meal->ID,'cat')==='ready-meals' && has_post_thumbnail($meal->ID)){
+        $mealArt=get_the_post_thumbnail_url($meal->ID,'medium');
+        break;
+    }
+}
 $thumb=array_fill_keys(array_merge(['all'],$categories),true);?>
 <div class="filters categoryBar">
 <div class="rangeTiles" role="group" aria-label="<?=dtr('Categories','التصنيفات')?>">
 <?php foreach($thumb as $c=>$art):if($c!=='all'&&get_post_status(did($c))!=='publish')continue;$all=$c==='all';?>
 <button type="button" class="<?=$all?'active':''?>" data-filter="<?=$c?>" aria-pressed="<?=$all?'true':'false'?>">
 <?php if($all):?><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><?php foreach([3,13] as $x)foreach([3,13] as $y)echo '<rect x="'.$x.'" y="'.$y.'" width="8" height="8" rx="2"/>';?></svg>
-<?php else:?><img src="<?=esc_url(dasset($c==='ododo'?'tile-ododo.webp':'cat-'.$c.'.webp'))?>" alt="" width="62" height="62"><?php endif;?>
+<?php else:?><img src="<?=esc_url($c==='ready-meals'?$mealArt:dasset($c==='ododo'?'tile-ododo.webp':'cat-'.$c.'.webp'))?>" alt="" width="62" height="62"><?php endif;?>
 <span><?=$all?dtr('All','الكل'):esc_html(dt($c))?></span><small><?=$all?count($items):($counts[$c]??0)?></small>
 </button><?php endforeach;?></div>
 <?php deli_line_nav($items,true); ?>

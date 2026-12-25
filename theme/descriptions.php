@@ -265,3 +265,29 @@ function deli_update_dough_29(){
 }
 add_action('init','deli_update_dough_29',170);
 add_action('after_switch_theme','deli_update_dough_29',120);
+
+function deli_catalogue_31(){
+    if(get_option('deli_catalogue_31') || !get_option('deli_retail_30'))return;
+    $dough=[
+        'dark'=>['Double Chocolate Cookie Dough - 50 g','عجينة كوكيز دبل شوكولاتة - 50 جم'],
+        'light'=>['Chocolate Chip Cookie Dough - 50 g','عجينة كوكيز بقطع الشوكولاتة - 50 جم']
+    ];
+    foreach($dough as $tone=>[$title,$arabic]){
+        $item=get_page_by_path('cookie-dough-'.$tone,OBJECT,'d_product');
+        if(!$item || dm($item->ID,'cat')!=='dough')continue;
+        if(!wp_update_post(['ID'=>$item->ID,'post_title'=>$title,'meta_input'=>[
+            '_d_arabic'=>$arabic,'_d_weight'=>'50 g','_d_weight_ar'=>'50 جم'
+        ]]))return;
+    }
+    $slug='ready-meal';
+    if(!get_page_by_path($slug,OBJECT,'d_product')){
+        if(!wp_insert_post([
+            'post_type'=>'d_product','post_status'=>'publish','post_name'=>$slug,'post_title'=>'Ready Meal',
+            'meta_input'=>['_d_key'=>$slug,'_d_cat'=>'ready-meals','_d_arabic'=>'وجبة جاهزة','_d_pic'=>'cat-blank']
+        ]))return;
+    }
+    if(dm(did('ready-meals'),'pic')==='illustration-24')update_post_meta(did('ready-meals'),'_d_pic','cat-blank');
+    update_option('deli_catalogue_31',1);
+}
+add_action('init','deli_catalogue_31',200);
+add_action('after_switch_theme','deli_catalogue_31',150);
