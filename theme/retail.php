@@ -21,7 +21,7 @@ function deli_retail_pages_28(){
         if($existing && dm($existing->ID,'key')!==$key)return;
         $id=$existing?$existing->ID:wp_insert_post(wp_slash([
             'post_type'=>'page','post_status'=>'publish','post_parent'=>$ids['ododo'],'post_name'=>$line,
-            'post_title'=>$dry?'ODODO DRY':'ODODO DOUGH',
+            'post_title'=>'ODODO '.deli_line_label($line),
             'post_content'=>$dry?deli_cookie_description(false):'Choose Chocolate Chip or Double Chocolate frozen cookie dough, each available in 250 g and 500 g packs.',
             'meta_input'=>['_d_key'=>$key,'_d_arabic'=>$dry?'أودودو · كوكيز البروتين':'أودودو · عجينة الكوكيز',
                 '_d_pic'=>$dry?'fast-protein':'ododo-dough-chip-500',
@@ -47,7 +47,7 @@ function deli_ododo_heading($line,$body){
     $labels=['dry'=>dtr('Protein cookies','كوكيز البروتين'),'dough'=>dtr('Frozen cookie dough','عجينة الكوكيز المجمدة')];
     ?>
     <div class="odoHead">
-    <div class="crumb"><?php dlink('products');?> / <?php if($line)dlink('ododo','','ODODO');else echo 'ODODO';?><?= $line?' / '.strtoupper($line):''?></div>
+    <div class="crumb"><?php dlink('products');?> / <?php if($line)dlink('ododo','','ODODO');else echo 'ODODO';?><?= $line?' / '.deli_line_label($line):''?></div>
     <?php if($line):?>
         <h1><?=esc_html($labels[$line])?></h1>
         <div class="rangeStory"><?php deli_story($body);?></div>
@@ -65,7 +65,7 @@ function deli_ododo_heading($line,$body){
             <?php else:?>
               <img <?=deli_src(dfile('ododo-dough-chip-500'))?> alt="">
             <?php endif;?></div>
-            <div class="odoCaption"><div><strong dir="ltr"><?=strtoupper($slug)?></strong><span><?=esc_html($label)?></span></div>
+            <div class="odoCaption"><div><strong dir="ltr"><?=deli_line_label($slug)?></strong><?php if(da()):?><span><?=esc_html($label)?></span><?php endif;?></div>
             <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M12 22h20m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
             </a>
         <?php endforeach;?></div>
@@ -73,3 +73,31 @@ function deli_ododo_heading($line,$body){
     <?php endif;?></div>
     <?php
 }
+
+function deli_line_label($line){
+    return $line==='dry'?'PROTEIN COOKIES':'DOUGH COOKIES';
+}
+
+function deli_retail_catalogue_30(){
+    if(get_option('deli_retail_30') || !get_option('deli_dough_29'))return;
+    foreach(['dry','dough'] as $line){
+        $id=did('ododo-'.$line);
+        if($id && get_post_field('post_title',$id,'raw')==='ODODO '.strtoupper($line)){
+            if(!wp_update_post(['ID'=>$id,'post_title'=>'ODODO '.deli_line_label($line)]))return;
+        }
+    }
+    $retired=[
+        'desserts'=>['range-chocolate-spread'],
+        'sandwiches'=>['range-tricky-emmental','range-sriracha-chicken','range-brisket','range-beef-cheeseburger']
+    ];
+    foreach($retired as $category=>$slugs){
+        foreach($slugs as $slug){
+            $item=get_page_by_path($slug,OBJECT,'d_product');
+            if(!$item || $item->post_status!=='publish' || dm($item->ID,'cat')!==$category)continue;
+            if(!wp_update_post(['ID'=>$item->ID,'post_status'=>'draft']))return;
+        }
+    }
+    update_option('deli_retail_30',1);
+}
+add_action('init','deli_retail_catalogue_30',190);
+add_action('after_switch_theme','deli_retail_catalogue_30',140);

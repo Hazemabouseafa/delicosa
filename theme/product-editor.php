@@ -99,8 +99,8 @@ add_action('edit_form_after_title',function($post){
       <?php endforeach; ?></div></fieldset>
       <label id="dcRetail" <?=$cat==='ododo'?'':'hidden'?>>مجموعة أودودو
         <select name="deli_line">
-          <option value="dry" <?php selected(deli_retail_line($id),'dry');?>>DRY · المنتجات الجافة</option>
-          <option value="dough" <?php selected(deli_retail_line($id),'dough');?>>DOUGH · العجائن</option>
+          <option value="dry" <?php selected(deli_retail_line($id),'dry');?>>PROTEIN COOKIES · كوكيز البروتين</option>
+          <option value="dough" <?php selected(deli_retail_line($id),'dough');?>>DOUGH COOKIES · عجينة الكوكيز</option>
         </select>
       </label>
       <div class="dcMain">

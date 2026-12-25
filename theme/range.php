@@ -55,7 +55,7 @@ function deli_line_nav($items,$filter=false){
     echo '<nav class="retailLines" aria-label="ODODO" '.($filter?'hidden':'').'>';
     foreach(['dry','dough'] as $line){
         $current=!$filter && deli_active_line()===$line;
-        echo '<a '.($current?'aria-current="page"':'').' href="'.esc_url(durl('ododo-'.$line)).'"><b dir="ltr">'.strtoupper($line).'</b> · '.esc_html($counts[$line]?:dtr('Coming soon','قريبًا')).'</a>';
+        echo '<a '.($current?'aria-current="page"':'').' href="'.esc_url(durl('ododo-'.$line)).'"><b dir="ltr">'.deli_line_label($line).'</b> · '.esc_html($counts[$line]?:dtr('Coming soon','قريبًا')).'</a>';
     }
     echo '</nav>';
 }
@@ -63,7 +63,7 @@ function deli_active_line(){
     return is_page(did('ododo-dough'))?'dough':'dry';
 }
 function deli_retail_links(){
-    foreach(['dry','dough'] as $line)echo '<a class="subLink" href="'.esc_url(durl('ododo-'.$line)).'">'.strtoupper($line).'</a>';
+    foreach(['dry','dough'] as $line)echo '<a class="subLink" href="'.esc_url(durl('ododo-'.$line)).'">'.deli_line_label($line).'</a>';
 }
 add_action('wp_enqueue_scripts',function(){
     wp_enqueue_style('deli-packets',dasset('packets.css'),[],filemtime(__DIR__.'/packets.css'));

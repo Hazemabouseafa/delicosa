@@ -50,7 +50,7 @@ function deli_copy_list(){
         $id=$item->ID;$cat=dm($id,$type==='category'?'key':'cat');
         $ar=dm($id,'arabic');$en=$item->post_title;
         $tag=$item->post_status==='publish'?'':get_post_status_object($item->post_status)->label;
-        if($type==='product')$tag=trim($tag.' '.dm(did($cat),'arabic').' '.($cat==='ododo'?strtoupper(deli_retail_line($id)):''));
+        if($type==='product')$tag=trim($tag.' '.dm(did($cat),'arabic').' '.($cat==='ododo'?deli_line_label(deli_retail_line($id)):''));
     ?>
     <a href="<?=esc_url(deli_copy_url($id))?>" data-group="<?=esc_attr($cat)?>" data-sku="<?=esc_attr(dm($id,'sku'))?>">
     <span><strong><?=esc_html($ar?:'بدون اسم عربي')?></strong><bdi dir="ltr"><?=esc_html($en)?></bdi></span>

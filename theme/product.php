@@ -2,7 +2,7 @@
 $cat=dm($id,'cat')?:'products';$pack=(int)dm($id,'pack');$spec=deli_specs();$sku=dm($id,'sku');
 ?>
 <div class="printHead"><img src="<?=esc_url(dfile('logo'))?>" alt="Delicosa"><div><strong>Delicosa Food Industries</strong><br><?=esc_html(dtr('Product information','بيانات المنتج'))?></div></div>
-<div class="crumb trail"><?php dlink('products');?> &nbsp; / &nbsp; <?php if($cat==='ododo')echo '<a href="'.esc_url(durl('ododo-'.deli_retail_line($id))).'">ODODO · '.strtoupper(deli_retail_line($id)).'</a>';else dlink($cat);?> </div>
+<div class="crumb trail"><?php dlink('products');?> &nbsp; / &nbsp; <?php if($cat==='ododo')echo '<a href="'.esc_url(durl('ododo-'.deli_retail_line($id))).'">ODODO · '.deli_line_label(deli_retail_line($id)).'</a>';else dlink($cat);?> </div>
 <div class="details">
 <div class="productVisual"><div class="showcase tone<?=$pack?>"><?php deli_art($id);?></div><?php deli_product_views($id);?></div>
 <div class="info">
