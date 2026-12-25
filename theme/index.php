@@ -12,9 +12,9 @@ html:lang(ar) #top :is(h1,h2,p,a,button,b,small){font-family:var(--arab),Arial,s
 <dialog id="directory"><form method="dialog"><button aria-label="<?=dtr('Close','إغلاق')?>">×</button></form>
 <?php deli_directory($pages);?></dialog>
 <?php require __DIR__.'/nav.php';if(is_front_page()):?>
-<script>window.deliMotion=<?=wp_json_encode([dcopy(17),dcopy(18),dox('reduce')==='less'],JSON_HEX_TAG)?>;</script>
+<script>window.deliMotion=<?=wp_json_encode([deli_discover('ododo'),deli_discover('ododo'),dox('reduce')==='less'],JSON_HEX_TAG)?>;</script>
 <div id="story"><?php require __DIR__.'/hero.php';?></div>
- <div class="spot"><div class="lead"><div><small>ODODO</small><h2><?=dtr('Protein cookies','كوكيز البروتين')?></h2></div><?php dlink('ododo','quote',dtr('All ODODO products','كل منتجات أودودو').' ↗');?></div>
+ <div class="spot"><div class="lead"><div><small>ODODO</small><h2><?=dtr('Protein cookies','كوكيز البروتين')?></h2></div><?php dlink('ododo','quote',deli_discover('ododo'));?></div>
  <div class="cards"><?php foreach(deli_all_products() as $p)if(dm($p->ID,'pack')):?>
  <a class="product" href="<?=esc_url(durl($p->ID))?>"><div class="tone<?=(int)dm($p->ID,'pack')?>"><?php deli_art($p->ID);?></div><h3><?=esc_html(preg_replace('/^.*?· /u','',dt($p->ID)))?> ↗</h3></a>
  <?php endif;?></div></div>
@@ -91,7 +91,7 @@ usort($items,fn($a,$b)=>($rank[dm($a->ID,'cat')]??99)<=>($rank[dm($b->ID,'cat')]
 $counts=array_count_values(array_map(fn($item)=>dm($item->ID,'cat'),$items));
 $mealArt=get_the_post_thumbnail_url(did('ready-meals'),'medium');
 if(!$mealArt){
-    $mealArt=dfile('cat-blank');
+    $mealArt=dasset('m-meal-fries.webp');
     foreach($items as $meal)if(dm($meal->ID,'cat')==='ready-meals' && has_post_thumbnail($meal->ID)){
         $mealArt=get_the_post_thumbnail_url($meal->ID,'medium');
         break;

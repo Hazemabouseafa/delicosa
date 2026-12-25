@@ -27,7 +27,7 @@ $journey=array_values(array_filter($categories,fn($c)=>get_post_status(did($c))=
 <div class="item" data-scene="<?=$c?>" style="background:<?=$color?>">
 <h2 class="mid"><?=esc_html(dcopy($title))?></h2>
 <img class="mid" <?=deli_later($art)?> alt="">
-<p><a href="<?=esc_url(durl($c))?>"><?=esc_html(dcopy($title+1))?> ↗</a></p></div>
+<p><a href="<?=esc_url(durl($c))?>"><?=esc_html(deli_discover($c))?></a></p></div>
 <?php endforeach;?>
 <small class="mid"><?=esc_html(dcopy(12))?></small>
 <div id="tabs" role="group" aria-label="<?=esc_attr(dt('products'))?>">

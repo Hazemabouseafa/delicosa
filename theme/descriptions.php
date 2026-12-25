@@ -318,3 +318,31 @@ function deli_pastry_32(){
 }
 add_action('init','deli_pastry_32',210);
 add_action('after_switch_theme','deli_pastry_32',160);
+
+function deli_ready_meals_33(){
+    if(get_option('deli_ready_meals_33') || !get_option('deli_pastry_32'))return;
+    $meals=[
+        'gratin'=>['Baked Chicken with Potato Gratin','دجاج بالفرن مع جراتان البطاطس'],
+        'fries'=>['Grilled Chicken Strips with Fries','شرائح دجاج مشوية مع بطاطس مقلية'],
+        'rice'=>['Chicken in Red Sauce with Rice','دجاج بالصلصة الحمراء مع الأرز'],
+        'cutlet'=>['Breaded Chicken with Mashed Potatoes','دجاج بانيه مع بطاطس مهروسة']
+    ];
+    $order=0;
+    foreach($meals as $key=>[$title,$name]){
+        $order++;
+        $slug='meal-'.$key;
+        if(get_page_by_path($slug,OBJECT,'d_product'))continue;
+        if(!wp_insert_post(['post_type'=>'d_product','post_status'=>'publish','menu_order'=>$order,
+            'post_name'=>$slug,'post_title'=>$title,'meta_input'=>['_d_key'=>$slug,'_d_pic'=>$slug,
+            '_d_arabic'=>$name,'_d_cat'=>'ready-meals','_d_illustrated'=>1]]))return;
+    }
+    $old=get_page_by_path('ready-meal',OBJECT,'d_product');
+    if($old && $old->post_status==='publish' && $old->post_title==='Ready Meal' && dm($old->ID,'arabic')==='وجبة جاهزة'
+        && dm($old->ID,'cat')==='ready-meals' && dm($old->ID,'pic')==='cat-blank' && !has_post_thumbnail($old->ID)){
+        if(!wp_update_post(['ID'=>$old->ID,'post_status'=>'draft']))return;
+    }
+    if(dm(did('ready-meals'),'pic')==='cat-blank')update_post_meta(did('ready-meals'),'_d_pic','meal-fries');
+    update_option('deli_ready_meals_33',1);
+}
+add_action('init','deli_ready_meals_33',220);
+add_action('after_switch_theme','deli_ready_meals_33',170);

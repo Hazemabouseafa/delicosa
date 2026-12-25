@@ -61,7 +61,7 @@ function dfields($tab){
  if($tab==='files')$fields=['file_catalog'=>['الكتالوج PDF','pdf','']];
  if($tab==='motion'){
  $fields['reduce']=['حركة الصفحة','select','full',['full'=>'الحركة الكاملة','less'=>'انتقال مباشر بين اللقطات']];
- foreach(json_decode(file_get_contents(__DIR__.'/copy.json'),true) as $n=>$row)if($n)foreach($row as $k=>$v)$fields["copy_{$n}_$k"]=[$row[1].($k?' · عربي':' · EN'),'text',$v];}
+ foreach(json_decode(file_get_contents(__DIR__.'/copy.json'),true) as $n=>$row)if($n&&!in_array($n,[7,9,11,17,18,20,22,24,26],true))foreach($row as $k=>$v)$fields["copy_{$n}_$k"]=[$row[1].($k?' · عربي':' · EN'),'text',$v];}
  if($tab==='links'){
  $pages=['none'=>'إخفاء'];
  foreach(get_pages() as $pg)$pages[$pg->ID]=dm($pg->ID,'arabic')?:$pg->post_title;
