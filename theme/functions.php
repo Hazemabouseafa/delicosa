@@ -91,7 +91,7 @@ function deli_contact(){
  if($trade){
  if(!$get('company')||!$get('country'))wp_die('Company and destination required. يرجى إدخال الشركة ومكان الوصول.',400);
  $items=deli_selection();
- $note="Request a quote\nCompany — ".$get('company')."\nDestination — ".$get('country')."\nPort — ".$get('port')."\nQuantity — ".$get('volume')."\nProducts — ".implode(' / ',$items)."\n".$note;
+ $note="Request a quote\nCompany — ".$get('company')."\nDestination — ".$get('country')."\nDelivery point — ".$get('port')."\nQuantity — ".$get('volume')."\nProducts — ".implode(' / ',$items)."\n".$note;
  }
  $rate='deli_rate_'.md5($_SERVER['REMOTE_ADDR']??'');$count=(int)get_transient($rate);
  if(!is_email($email)||!$name||!$note||$get('url2')||strlen($note)>12000||$count>=10)wp_die('Please check your details or try again later. / راجع البيانات أو حاول لاحقًا.',400);

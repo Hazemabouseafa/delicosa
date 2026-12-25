@@ -272,3 +272,6 @@ html:lang(ar) body:not(.home) .insidePage[data-page=cafes] .guideTitle h1{font-s
 .brandNode,.brandHub{position:absolute;translate:-50% -50%;width:21%;aspect-ratio:1;background:white;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 25px #65310516;z-index:1}
 .brandHub{left:50%;top:50%;width:36%;outline:1px solid #dda552;outline-offset:6px}
 .serviceArt :is(.brandHub,.brandNode) img{width:79%;height:72%;object-fit:contain;filter:none}
+
+.quoteArt{width:min(100%,430px);display:block;margin:1rem auto 0;filter:drop-shadow(0 12px 10px #123d651c)}
+@media(max-width:900px){.quoteArt{width:min(76%,310px)}}

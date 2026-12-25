@@ -68,6 +68,22 @@
    }
    ScrollTrigger.create({trigger:art,start:'top bottom',end:'bottom top',animation:loop,toggleActions:'play pause resume pause'})
   }
+  const quote=page.querySelector('.quoteArt')
+  if(quote){
+   const route=quote.querySelector('path')
+   const length=route.getTotalLength(),progress={distance:0}
+   const dot=quote.querySelector('.routeDot')
+   const delivery=gsap.timeline({paused:true,repeat:-1,repeatDelay:1.2})
+   delivery.fromTo('.quoteSheet',{y:72},{y:0,duration:.95,ease:'power3.out'})
+    .fromTo('.quoteTick',{strokeDasharray:30,strokeDashoffset:30},{strokeDashoffset:0,duration:.35,stagger:.24},.65)
+    .to(progress,{distance:length,duration:2.3,ease:'power1.inOut',onUpdate(){
+      const pt=route.getPointAtLength(progress.distance)
+      dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y)
+    }},1.45)
+    .to('.quotePin',{y:-13,duration:.32,yoyo:true,repeat:1,ease:'sine.inOut'},3.4)
+    .to('.quoteSheet',{y:72,duration:.95,ease:'power2.inOut'},5)
+   ScrollTrigger.create({trigger:quote,start:'top bottom',end:'bottom top',animation:delivery,toggleActions:'play pause resume pause'})
+  }
   const wheel=page.querySelector('.orbitWheel')
   if(wheel){
    const cycle=gsap.timeline({repeat:-1,paused:true,defaults:{duration:38,ease:'none'}})
