@@ -76,3 +76,8 @@ body:not(.home) .insidePage .odoHead h1{font-size:clamp(30px,4vw,60px);line-heig
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.odoArt>*{transition:transform .35s ease}.odoChoice:hover .odoArt>*{transform:scale(1.055)}}
 @media(max-width:680px){.odoChoices{grid-template-columns:1fr}.odoChoice{border-radius:20px}.odoArt{height:clamp(118px,32vw,172px)}.odoArt .packet{width:min(21%,115px)}.odoCaption{padding:10px 6%}.odoCaption svg{width:36px;height:36px}.odoHead .crumb{margin-bottom:.55rem}.odoHead{padding-top:0}}
 @media(max-width:680px){body:has(.waFloat) .odoHead .rangeStory{padding-inline-end:50px}}
+
+.insidePage[data-page="ready-meals"] .intro.short:not(:has(.feature)){display:block;max-width:820px;margin-inline:auto}
+.insidePage[data-page="ready-meals"] .intro.short .copy{max-width:none;line-height:1.85}
+.insidePage[data-page="ready-meals"] .intro.short .copy p:first-child,.rangeStory[data-story="ready-meals"] p:first-child{font-weight:700;color:#0861ad}
+.rangeStory[data-story="ready-meals"]{text-align:start}

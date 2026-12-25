@@ -14,13 +14,9 @@ The essence lies in preparing our products to deliver maximum convenience to our
 
 نُعِدّ منتجاتنا لتوفير أكبر قدر من الراحة لعملائنا، ومساعدتهم على تقديم أعلى مستويات الجودة لزبائنهم."],
 'pastry'=>[
-"Our variety of pastry is special because we use exceptional ingredients. A mix of a devoted team, carefully selected ingredients as well as top-of-the-line equipment and expertise give the perfect result to the equation.
+"Our variety of pastry is special because we use exceptional ingredients. A mix of a devoted team, carefully selected ingredients as well as top-of-the-line equipment and expertise give the perfect result to the equation.",
 
-Using our automated system, you can rest assured you will always receive consistent quality that will support your business and elevate your bakery display to a mouth-watering presentation.",
-
-"تتميّز تشكيلتنا من المعجنات بمكوّناتها الاستثنائية. وللوصول إلى النتيجة المثالية، نجمع بين خبرة فريقنا وتفانيه، ومكوّنات نختارها بعناية، وأحدث معدات التصنيع.
-
-بفضل نظام الإنتاج الآلي، تحصل في كل مرة على جودة ثابتة تدعم عملك، وتمنح مخبوزاتك مظهرًا شهيًا يجذب الأنظار إلى واجهة العرض."],
+"تتميّز تشكيلتنا من المعجنات بمكوّناتها الاستثنائية. وللوصول إلى النتيجة المثالية، نجمع بين خبرة فريقنا وتفانيه، ومكوّنات نختارها بعناية، وأحدث معدات التصنيع."],
 'bread'=>[
 "As bread is so essential, we like to keep it as natural as possible. By not using any preservatives or chemicals, we can easily claim our bread to be healthy and clean-labelled besides the fact that it is enjoyed as any freshly baked bread.
 
@@ -240,3 +236,32 @@ Excellence Is Not What We Promise. It Is What We Deliver.";
 }
 add_action('init','deli_quality_text_27',150);
 add_action('after_switch_theme','deli_quality_text_27',100);
+
+// Apply catalogue changes once. Later edits and republished meals remain intact.
+function deli_update_dough_29(){
+    if(get_option('deli_dough_29') || !get_option('deli_retail_28'))return;
+    $id=did('pastry');
+    if(!$id)return;
+    $english=get_post_field('post_content',$id,'raw');
+    $arabic=dm($id,'body');
+    $en=trim(preg_replace('/Using our automated system,[^\r\n]*?mouth-watering presentation\./u','',$english));
+    $ar=trim(preg_replace('/بفضل نظام الإنتاج الآلي،[^\r\n]*?إلى واجهة العرض\./u','',$arabic));
+    if($en!==$english && !wp_update_post(['ID'=>$id,'post_content'=>wp_slash($en)]))return;
+    if($ar!==$arabic)update_post_meta($id,'_d_body',wp_slash($ar));
+
+    foreach(['light'=>['White Cookie Dough','عجينة كوكيز بيضاء',901],'dark'=>['Dark Cookie Dough','عجينة كوكيز سوداء',902]] as $tone=>[$title,$name,$order]){
+        $slug='cookie-dough-'.$tone;
+        if(get_page_by_path($slug,OBJECT,'d_product'))continue;
+        if(!wp_insert_post(['post_type'=>'d_product','post_status'=>'publish','post_title'=>$title,
+            'post_name'=>$slug,'menu_order'=>$order,'meta_input'=>['_d_key'=>$slug,'_d_cat'=>'dough',
+                '_d_arabic'=>$name,'_d_pic'=>'white-cookie-'.$tone,'_d_illustrated'=>1]]))return;
+    }
+    $meals=get_posts(['post_type'=>'d_product','post_status'=>'publish','posts_per_page'=>-1,
+        'meta_key'=>'_d_cat','meta_value'=>'ready-meals','fields'=>'ids']);
+    foreach($meals as $meal){
+        if(!wp_update_post(['ID'=>$meal,'post_status'=>'draft']))return;
+    }
+    update_option('deli_dough_29',1);
+}
+add_action('init','deli_update_dough_29',170);
+add_action('after_switch_theme','deli_update_dough_29',120);

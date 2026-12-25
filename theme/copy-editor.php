@@ -116,7 +116,7 @@ function deli_copy_form($item){
     <a target="_blank" rel="noopener" href="<?=esc_url(durl($id,false))?>">عرض الإنجليزي ↗</a>
     <?php else:?>الحالة الحالية · <?=esc_html(get_post_status_object($item->post_status)->label)?><?php endif;?>
     <a href="<?=esc_url(get_edit_post_link($id,'raw'))?>">التعديل الكامل والصور</a></div>
-    <?php if(in_array(dm($id,'key'),deli_groups()['products'],true)||in_array(dm($id,'key'),['products','ododo-dry','ododo-dough'],true)):?>
+    <?php if((dm($id,'key')!=='ready-meals' && in_array(dm($id,'key'),deli_groups()['products'],true))||in_array(dm($id,'key'),['products','ododo-dry','ododo-dough'],true)):?>
     <p>اترك سطرًا فارغًا بين الفقرات. تظهر الفقرة الأولى مباشرة، والباقي تحت «اقرأ المزيد».</p>
     <?php endif;?>
     <form method="post" id="copyForm" action="<?=esc_url(admin_url('admin-post.php'))?>">

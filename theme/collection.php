@@ -31,16 +31,6 @@ function deli_collection_install(){
 }
 add_action('after_switch_theme','deli_collection_install',40);
 add_action('admin_init',function(){if(current_user_can('manage_options'))deli_collection_install();},40);
-function deli_photo_library($key){
- $collections=['bread'=>[0,1,2,3,4,5,8,9,10,11,12,13,16,26,28,...range(95,114)],'pastry'=>[6,7,20,21,23,24,27,30,...range(33,38),...range(44,58),61,69,70,71,72,...range(90,94)],'dough'=>[25,29,31,32,39,40,41,42,43,59,60,...range(62,68)],'desserts'=>[...range(73,89),...range(116,123)]];
- if(!isset($collections[$key]))return;
- echo '<details class="rangeGallery"><summary>'.dtr('View product photography','عرض صور المنتجات').' · '.count($collections[$key]).'</summary><div>';
- foreach($collections[$key] as $i){
- $u=esc_url(dfile('food-'.$i));
- echo '<a href="'.$u.'" target="_blank" rel="noopener"><img width="480" height="360" loading="lazy" decoding="async" '.deli_src($u,'(max-width: 740px) 50vw, 25vw').' alt="'.esc_attr(dt($key).' · '.($i+1)).'"></a>';
- }
- echo '</div></details>';
-}
 function deli_product_views($id){
  $photos=[
  'croissant'=>[6,7,20,21,23,24],

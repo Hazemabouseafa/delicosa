@@ -44,7 +44,7 @@
   function refresh(){clearTimeout(timer);timer=setTimeout(()=>ScrollTrigger.refresh(),130)}
   const events=new AbortController()
   const bind=(el,event,fn)=>el.addEventListener(event,fn,{signal:events.signal})
-  for(const el of find('.answers details,.chooser,.rangeGallery'))bind(el,'toggle',()=>{
+  for(const el of find('.answers details,.chooser'))bind(el,'toggle',()=>{
    if(el.open)gsap.from(el.querySelectorAll('p,label'),{opacity:.2,y:-5,stagger:.014,duration:.26,clearProps:'opacity,transform'})
    refresh()
   })
