@@ -40,7 +40,6 @@ function deli_discover($key){
 }
 function dfile($key){
  if($key==='scene-meal'&&!dox('file_scene-meal'))return dasset('meal-fries.webp');
- if($key==='cheesecake'&&!dox('file_cheesecake'))return dasset('classic-slice.webp');
  if(!dox('file_'.$key)&&($art=deli_hd_key($key))!==$key)return dasset($art.'.webp');
 if($key==='ice'&&!dox('file_ice'))return dasset('raw-roll.webp');if($key==='2'&&!dox('file_2'))return dasset('ododo-mark.webp');return dox('file_'.$key)?:dasset($key==='logo'?'logo-clear.png':$key.($key==='catalog'?'.pdf':'.webp'));}
 // Responsive artwork only for theme assets. Keep uploaded artwork untouched.
