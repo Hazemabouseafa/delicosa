@@ -11,7 +11,7 @@ if(isset($_GET['product']))$swap=add_query_arg('product',$selected_product,$swap
 <nav><?php
  $groups=deli_groups();
  $groups['ododo']=[];
- $covers=['products'=>'4','foodservice'=>'5','resources'=>'6','about'=>'4'];
+ $covers=['products'=>'4','foodservice'=>'nav-foodservice','resources'=>'nav-resources','about'=>'4'];
  $navSet=deli_nav_ids();
  foreach($navSet as $navID){
  $navKey=dm(did($navID),'key');
