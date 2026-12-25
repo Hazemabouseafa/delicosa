@@ -12,7 +12,7 @@ html:lang(ar) #top :is(h1,h2,p,a,button,b,small){font-family:var(--arab),Arial,s
 <dialog id="directory"><form method="dialog"><button aria-label="<?=dtr('Close','إغلاق')?>">×</button></form>
 <?php deli_directory($pages);?></dialog>
 <?php require __DIR__.'/nav.php';if(is_front_page()):?>
-<script>window.deliMotion=<?=wp_json_encode([deli_discover('ododo'),deli_discover('ododo'),dox('reduce')==='less'],JSON_HEX_TAG)?>;</script>
+<script>window.deliMotion=<?=wp_json_encode(['reduce'=>dox('reduce')==='less'],JSON_HEX_TAG)?>;</script>
 <div id="story"><?php require __DIR__.'/hero.php';?></div>
  <div class="spot"><div class="lead"><div><small>ODODO</small><h2><?=dtr('Protein cookies','كوكيز البروتين')?></h2></div><?php dlink('ododo','quote',deli_discover('ododo'));?></div>
  <div class="cards"><?php foreach(deli_all_products() as $p)if(dm($p->ID,'pack')):?>

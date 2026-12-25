@@ -70,6 +70,7 @@ add_filter('get_canonical_url',function($u){return da()?add_query_arg('lang','ar
 add_action('wp_enqueue_scripts',function(){
  wp_enqueue_style('deli',get_stylesheet_uri(),[],filemtime(__DIR__.'/style.css'));
  if(is_front_page()){wp_enqueue_style('stage',dasset('stage.css'),['deli'],filemtime(__DIR__.'/stage.css'));
+ wp_enqueue_style('odo-story',dasset('odo-story.css'),['stage'],filemtime(__DIR__.'/odo-story.css'));
  wp_enqueue_script('gsap',dasset('g.js'),[],'3.13',true);wp_enqueue_script('scrolltrigger',dasset('s.js'),['gsap'],'3.13',true);wp_enqueue_script('deli',dasset('motion.js'),['scrolltrigger'],filemtime(__DIR__.'/motion.js'),true);}
 });
 add_action('admin_post_nopriv_deli_contact','deli_contact');

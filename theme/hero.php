@@ -34,13 +34,33 @@ $journey=array_values(array_filter($categories,fn($c)=>get_post_status(did($c))=
 <?php foreach($journey as $c):?><button data-step="<?=$c?>"><?=esc_html($c==='ododo'?'ODODO':dcopy($scenes[$c][3]))?></button><?php endforeach;?>
 </div>
 </div>
-<div id="retail">
+<div id="retail" role="region" aria-label="ODODO" inert>
+<div id="oPurple"></div>
+<div class="oOrbit" aria-hidden="true"></div>
+<div id="oChips" aria-hidden="true"></div>
+<div class="oProducts" aria-hidden="true">
+<?php foreach(['chip-250','chip-500','double-250','double-500'] as $box):?>
+<div class="oBox" data-box="<?=$box?>"><img <?=deli_later('ododo-dough-'.$box)?> alt="" decoding="async"></div>
+<?php endforeach;?>
+<?php foreach([1,2,3,4] as $n):?><div class="oBag"><span class="packet pack<?=$n?>"></span></div><?php endforeach;?>
+</div>
+<div class="oHeading" id="oDough" dir="ltr">DOUGH <em>COOKIES</em></div>
+<div class="oHeading" id="oProtein" dir="ltr">PROTEIN <em>COOKIES</em></div>
 <img class="mid" id="brand" <?=deli_later('2')?>  alt="ODODO">
+<div id="oHeat" class="mid"></div>
 <div class="mid" id="shade"></div>
-<div class="mid" id="camera"><div id="pack"><div class="back"></div><div class="side"></div><div class="side r"></div><div class="floor"></div><div class="front"></div><div class="lid inside"></div><div class="lid"></div></div></div>
+<div class="mid" id="camera"><div id="pack"><div class="back"></div><div class="side"></div><div class="side r"></div><div class="floor"></div><div class="front"></div><div class="oFill" aria-hidden="true"></div><div class="lid inside"></div><div class="lid"></div></div></div>
 <img class="mid ball" <?=deli_later('ball')?>  alt=""><img class="mid ball" <?=deli_later('ball')?>  alt=""><img class="mid ball" <?=deli_later('ball')?>  alt="">
 <img class="mid" id="whole" <?=deli_later('cookie')?>  alt="Chocolate chip cookie">
 <div class="pair mid" id="halves"><img <?=deli_later('left')?>  alt=""><img <?=deli_later('right')?>  alt=""></div>
-<p id="caption"><a href="<?=esc_url(durl('ododo'))?>"></a></p><button id="replay" class="mid"><?=esc_html(dcopy(16))?></button>
+<img id="oSnack" class="mid" <?=deli_later('cookie')?> alt="">
+<div id="oBadge" class="mid"><strong dir="ltr">15g</strong><span><?=dtr('PROTEIN','بروتين')?></span></div>
+<div id="oLinks">
+<?php foreach(['dough','dry'] as $line):?>
+<a class="oLink" aria-label="<?=esc_attr(dtr('Discover ','اكتشف تشكيلة ').deli_line_label($line))?>" href="<?=esc_url(durl('ododo-'.$line))?>" dir="ltr"><span class="oVerb"><?=dtr('Discover','اكتشف')?></span><?=esc_html(deli_line_label($line))?><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a>
+<?php endforeach;?>
+</div>
+<div id="oWipe" class="mid" aria-hidden="true"></div>
+<button id="replay" class="mid"><?=esc_html(dcopy(16))?></button>
 </div>
 <canvas id="dust"></canvas><button id="next" aria-label="<?=dtr('Next scene','المشهد التالي')?>">↓</button><div id="meter"></div></main>
