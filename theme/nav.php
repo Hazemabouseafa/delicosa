@@ -25,7 +25,7 @@ if(isset($_GET['product']))$swap=add_query_arg('product',$selected_product,$swap
  if(!$navID||get_post_status(did($navID))!=='publish')continue;
  if(isset($groups[$navKey])){
  $active=($navKey==='ododo'&&in_array($key,['ododo-dry','ododo-dough'],true))||get_queried_object_id()==$navID||(!in_array(get_queried_object_id(),$navSet)&&in_array(get_queried_object_id(),array_map('did',$groups[$navKey])));
- $photo=$navKey==='ododo'?dasset('fast-protein.webp'):dfile($covers[$navKey]);
+ $photo=$navKey==='ododo'?dfile('ododo-dough-chip-500'):dfile($covers[$navKey]);
  
  $fly='fly-'.$navKey;?>
  <div class="browse <?=$active?'current':''?>"><?php dlink($navID,'sectionLink',$navKey==='ododo'?'ODODO':'');?><button aria-label="<?=esc_attr(dt($navID).' '.dtr('menu','القائمة'))?>" aria-expanded="false" aria-controls="<?=$fly?>"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 6 5 5 5-5"/></svg></button>
@@ -39,7 +39,11 @@ if(isset($_GET['product']))$swap=add_query_arg('product',$selected_product,$swap
  dlink($cat,'subLink',$title);
  }?>
  </div>
- <div class="flyPicture"><img src="<?=esc_url($photo)?>" alt="" loading="lazy" decoding="async"></div>
+ <div class="flyPicture" aria-hidden="true">
+   <?php if($navKey==='ododo'):?>
+     <div class="flyBags" dir="ltr"><?php foreach([1,2,3,4] as $n):?><span class="packet pack<?=$n?>"></span><?php endforeach;?></div>
+   <?php endif;?>
+   <img src="<?=esc_url($photo)?>" alt="" loading="lazy" decoding="async"></div>
  </div></div>
  <?php }else dlink($navID,'',$navID==did('ododo')?'ODODO':'');
  }?></nav><a class="lookup" href="<?=esc_url(durl('products').'#find')?>" aria-label="<?=dtr('Search products','بحث المنتجات')?>"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></svg></a>

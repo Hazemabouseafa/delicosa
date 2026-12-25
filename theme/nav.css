@@ -23,8 +23,10 @@ html:lang(ar) #globalNav .browse:first-child .navFly{left:62%;translate:-64% 0}
 #globalNav .subLink:is(:hover,:focus-visible):after{opacity:1;transform:none}
 #globalNav .flyPicture{position:relative;overflow:hidden;border-radius:14px;background:#f6e7d3}
 #globalNav .flyPicture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
-#globalNav #fly-ododo .flyPicture{background:#f5eee8}
-#globalNav #fly-ododo img{object-fit:cover;object-position:34% 50%}
+#globalNav #fly-ododo .flyPicture{background:#fff;box-shadow:inset 0 0 0 1px #153b6010;isolation:isolate}
+#globalNav .flyBags{position:absolute;inset:4% 4% auto;display:flex;justify-content:space-between;z-index:1;filter:drop-shadow(0 3px 2px #43291920)}
+#globalNav .flyBags .packet{width:24%;height:auto}
+#globalNav #fly-ododo img{inset:66% auto auto 50%;translate:-50% -50%;width:106%;max-width:none;height:auto;object-fit:contain;mix-blend-mode:multiply;mask-image:linear-gradient(transparent,#000 22%)}
 #globalNav .quote{transition:box-shadow .2s,background-color .2s}
 #globalNav .quote:hover{box-shadow:0 5px 16px #0861ad38}
 #globalNav .lookup,#globalNav #menuToggle{border-radius:50%;justify-content:center}
