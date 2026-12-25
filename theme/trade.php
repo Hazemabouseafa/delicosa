@@ -62,14 +62,24 @@ add_action('add_meta_boxes',function(){
  foreach(['','_ar'] as $suffix){$k=$key.$suffix;echo '<label>'.($suffix?'العربية':'EN').'</label><textarea dir="auto" rows="2" aria-label="'.esc_attr($suffix?$ar:$en).'" name="trade['.$k.']">'.esc_textarea(dm($post->ID,$k)).'</textarea>';}
  echo '</div>';}
  echo '</div></details>';}
- echo '<div class="dgrid fields"><div><label>رابط ملف المواصفات PDF المعتمد من مكتبة الوسائط</label><input type="url" dir="ltr" name="trade[sheet]" value="'.esc_attr(dm($post->ID,'sheet')).'"></div></div></div>';
+ echo '</div>';
  },'d_product','normal','high');
 });
 add_action('save_post_d_product',function($id){
  if(!isset($_POST['trade_nonce'])||!wp_verify_nonce($_POST['trade_nonce'],'delitrade')||!current_user_can('edit_post',$id)||wp_is_post_autosave($id)||wp_is_post_revision($id))return;
  $data=wp_unslash($_POST['trade']??[]);
  foreach(deli_specs() as $k=>$labels)foreach([$k,$k.'_ar'] as $field)if(isset($data[$field]))update_post_meta($id,'_d_'.$field,sanitize_textarea_field($data[$field]));
- if(isset($data['sheet']))update_post_meta($id,'_d_sheet',esc_url_raw($data['sheet'],['http','https']));
+ if(!current_user_can('upload_files') || !isset($data['sheet_id']) || !is_string($data['sheet_id']))return;
+ $value=$data['sheet_id'];
+ if($value==='')return; // Leave existing links and bundled files untouched.
+ if($value==='0'){
+    update_post_meta($id,'_d_sheet_id',0);
+    return;
+ }
+ $file=absint($value);
+ if(!ctype_digit($value)||get_post_type($file)!=='attachment'||get_post_mime_type($file)!=='application/pdf'
+    ||get_post_status($file)==='trash'||!current_user_can('read_post',$file)||!wp_get_attachment_url($file))return;
+ update_post_meta($id,'_d_sheet_id',$file);
 });
 add_action('wp_enqueue_scripts',function(){
  wp_enqueue_style('d-trade',dasset('trade.css'),[is_front_page()?'stage':'deli'],filemtime(__DIR__.'/trade.css'));

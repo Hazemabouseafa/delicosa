@@ -35,6 +35,36 @@
    reset.hidden=true
    changed()
  })
+ const pdfPick=get('#dcSheetPick')
+ if(pdfPick){
+   const field=get('#dcSheetId'),file=get('#dcSheetFile'),remove=get('#dcSheetRemove'),note=get('#dcSheetNote')
+   let picker
+   function setSheet(item){
+     field.value=item?item.id:'0'
+     field.dispatchEvent(new Event('change',{bubbles:true}))
+     file.hidden=remove.hidden=!item
+     if(item){
+       file.href=item.url
+       file.textContent=item.filename||item.title
+     }else file.removeAttribute('href')
+     note.textContent=item?'اضغط على اسم الملف لمعاينته ثم احفظ المنتج.':'احفظ المنتج لإزالة الملف منه. سيبقى الملف في مكتبة الوسائط.'
+   }
+   pdfPick.onclick=()=>{
+     if(!picker){
+       picker=wp.media({title:'رفع أو اختيار ملف المواصفات PDF',library:{type:'application/pdf'},button:{text:'استخدام ملف المواصفات'},multiple:false})
+       picker.on('select',()=>{
+         const item=picker.state().get('selection').first()?.toJSON()
+         if(item?.mime!=='application/pdf'||!item.id||!item.url){
+           note.textContent='اختر ملف PDF فقط.'
+           return
+         }
+         setSheet(item)
+       })
+     }
+     picker.open()
+   }
+   remove.onclick=()=>setSheet(null)
+ }
  if(!publish){button.hidden=true;return}
  button.addEventListener('click',()=>publish.click())
  publish.addEventListener('click',e=>{

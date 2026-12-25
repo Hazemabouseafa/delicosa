@@ -13,7 +13,13 @@ require __DIR__.'/range.php';
 require __DIR__.'/descriptions.php';
 require __DIR__.'/retail.php';
 require __DIR__.'/catalogue.php';
-function deli_sheet($i){return dm($i,'sheet')?:(in_array(dm($i,'pdf'),['dates','baked','unbaked'],true)?dasset(dm($i,'pdf').'.pdf'):'');}
+function deli_sheet($i){
+ $attachment=dm($i,'sheet_id');
+ if($attachment!==''){
+    if((int)$attachment<=0||get_post_mime_type($attachment)!=='application/pdf'||get_post_status($attachment)==='trash')return '';
+    return wp_get_attachment_url($attachment)?:'';
+ }
+ return dm($i,'sheet')?:(in_array(dm($i,'pdf'),['dates','baked','unbaked'],true)?dasset(dm($i,'pdf').'.pdf'):'');}
 add_action('after_setup_theme',function(){add_theme_support('title-tag');add_theme_support('post-thumbnails');});
 function deli_types(){
  foreach(['d_product'=>'المنتجات','d_recipe'=>'الوصفات','d_request'=>'الاستفسارات'] as $type=>$label){

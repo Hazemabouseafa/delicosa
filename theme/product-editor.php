@@ -132,8 +132,18 @@ add_action('edit_form_after_title',function($post){
       <?php endforeach; ?>
       <label>ترتيب العرض<input type="number" name="menu_order" value="<?=(int)$post->menu_order?>"></label>
       </div>
+      <?php if(current_user_can('upload_files')):$sheet=deli_sheet($id);?>
+      <div class="dcSheet">
+        <strong>ملف المواصفات PDF</strong>
+        <input id="dcSheetId" type="hidden" name="trade[sheet_id]" value="">
+        <button type="button" class="dcAction" id="dcSheetPick"><span class="dashicons dashicons-upload"></span> رفع أو اختيار PDF</button>
+        <a href="<?=esc_url($sheet)?>" target="_blank" rel="noopener" id="dcSheetFile" dir="auto" <?=$sheet?'':'hidden'?>><?=esc_html(rawurldecode(wp_basename((string)wp_parse_url($sheet,PHP_URL_PATH))))?></a>
+        <button type="button" class="button-link-delete" id="dcSheetRemove" <?=$sheet?'':'hidden'?>>إزالة من المنتج</button>
+        <small id="dcSheetNote" role="status">ملف واحد للنسختين العربية والإنجليزية. احفظ المنتج لتأكيد التغييرات.</small>
+      </div>
+      <?php endif;?>
       <p id="dcStatus" role="status"></p>
-      <div class="dcLine"><small>المواصفات التفصيلية وملف PDF بالأسفل.</small><button class="dcAction" type="button" id="dcSave"><?=in_array($post->post_status,['publish','private','future'],true)?'حفظ التعديلات':'نشر المنتج'?></button></div>
+      <div class="dcLine"><small>المواصفات التفصيلية بالأسفل.</small><button class="dcAction" type="button" id="dcSave"><?=in_array($post->post_status,['publish','private','future'],true)?'حفظ التعديلات':'نشر المنتج'?></button></div>
     </div>
     <?php
 });

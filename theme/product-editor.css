@@ -44,3 +44,9 @@
 .column-dc_ar a{font:600 14px/1.75 Alexandria,Arial,sans-serif}
 @container (max-width:790px){.dcMain{grid-template-columns:1fr}.dcPhoto{grid-template-columns:155px 1fr;align-items:center}.dcPhoto #dcPreview{grid-area:1 / 1 / 5 / 2;height:145px}.dcPhoto #dcPreview img{max-height:142px}.dcPhoto strong{grid-column:2}}
 @container (max-width:530px){.dcLanguages,.dcPhoto{grid-template-columns:1fr}.dcPhoto #dcPreview,.dcPhoto strong{grid-area:auto}.dcSections span,.dcLibrary nav a{font-size:12px;padding:7px 9px}.dcLine .dcAction{width:100%}}
+
+.dcSheet{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin-top:20px;padding:16px;background:#f3f8fc;border:1px solid #d1e2ef;border-radius:14px}
+.dcSheet .dashicons{vertical-align:middle;margin-inline-end:4px}
+.dcSheet [hidden]{display:none}
+.dcSheet a{overflow-wrap:anywhere;font-weight:600}
+.dcSheet small{flex-basis:100%;color:#405b71}
