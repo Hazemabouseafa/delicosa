@@ -37,7 +37,7 @@ foreach($children as $child)dlink($child);
 ?></div>
 <?php endforeach;?>
 </div>
-<div class="footBase"><span class="footCopyright"><?=dtr('Delicosa Food Industries','جميع الحقوق محفوظة لشركة ديليكوزا للصناعات الغذائية')?> <bdi dir="<?=dtr('ltr','rtl')?>">2023&nbsp;©</bdi></span>
+<div class="footBase"><span class="footCopyright"><bdi lang="en" dir="ltr">Delicosa Food Industries 2023&nbsp;©</bdi></span>
 <?php $privacy=get_privacy_policy_url();if($privacy)echo '<a href="'.esc_url($privacy).'">'.dtr('Privacy policy','سياسة الخصوصية').'</a>';?>
 <a href="<?=esc_url($swap)?>"><?=dtr('العربية','English')?></a>
 <button type="button" id="toTop"><?=dtr('Back to top','أعلى الصفحة')?> <svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div>
