@@ -42,7 +42,7 @@
 body.home .waFloat{inset-inline-end:auto;inset-inline-start:clamp(12px,2vw,32px)}
 body.home .waFloat span{inset-inline-end:auto;inset-inline-start:calc(100% + 10px)}
 body:has(.waFloat) #bakeryFooter .footBase{padding-inline:58px}
-#story #top .item:nth-child(3)>img{width:min(32vw,39svh);top:54%}
+#story #top .item:nth-child(3)>img{width:min(40vw,49svh);top:54%}
 @media(hover:hover){
  .waFloat:hover{transform:translateY(-3px)}
  .waFloat:hover span{opacity:1}
@@ -70,10 +70,10 @@ body:has(.waFloat) #bakeryFooter .footBase{padding-inline:58px}
  body:has(.waFloat) .insidePage .actions{box-sizing:border-box;padding-inline-end:52px}
  .waFloat.mailFloat svg{width:24px}
  .waFloat.mailFloat.withChat{bottom:calc(68px + env(safe-area-inset-bottom))}
- #story #top .item:nth-child(3)>img{width:min(57vw,31svh);top:48%}
+ #story #top .item:nth-child(3)>img{width:min(71vw,39svh);top:48%}
 }
 @media(orientation:landscape) and (max-height:540px){
- #story #top .item:nth-child(3)>img{width:27svh;top:50%}
+ #story #top .item:nth-child(3)>img{width:34svh;top:50%}
 }
 @media(prefers-reduced-motion:reduce){.waFloat,.rangeTiles button,.specTabs button{transition:none!important}}
 }
