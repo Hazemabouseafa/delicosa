@@ -13,7 +13,12 @@ function deli_scene($key,$id){
     deli_feature_scene($key);
     return;
  }
- if($key==='b2b'){
+ $cutouts=['desserts'=>'cake','salads'=>'scene-salad','sandwiches'=>'scene-sandwich'];
+ if(isset($cutouts[$key])){
+    echo '<div class="foodScene" aria-hidden="true"><img class="piece piece0" '.deli_src(dasset($cutouts[$key].'.webp'),'(max-width:740px) 85vw, 42vw').' alt=""></div>';
+    return;
+ }
+ if(in_array($key,deli_groups()['foodservice'],true)){
    $products=['bread','scene-sandwich','cake','scene-salad','cookie','meal-fries'];
    echo '<div class="horecaOrbit" dir="ltr" aria-hidden="true"><div class="orbitCore"><img '.deli_src(dfile('hero'),'240px').' alt=""></div><div class="orbitWheel">';
    foreach($products as $i=>$art){
@@ -23,7 +28,7 @@ function deli_scene($key,$id){
    echo '</div></div>';
    return;
  }
- $map=['products'=>['hero','cookie','bread'],'pastry'=>['hero','b','a'],'bread'=>['bread'],'desserts'=>['food-77'],'sandwiches'=>['illustration-0'],'salads'=>['white-illustration-24'],'ready-meals'=>['range-37'],'dough'=>['raw-roll'],'recipes'=>['cookie','hero'],'foodservice'=>['bread','hero'],'resources'=>['hero','cookie'],'literature'=>['bread'],'faq'=>['cookie','ball'],'planner'=>['bread'],'seasonal'=>['cake'],'distribution'=>['bread'],'cafes'=>['hero'],'hotels'=>['bread'],'takeaway'=>['cookie','ball'],'contact'=>['hero'],'export'=>['bread'],'ododo'=>['box']];
+ $map=['products'=>['hero','cookie','bread'],'pastry'=>['hero','b','a'],'bread'=>['bread'],'ready-meals'=>['range-37'],'dough'=>['raw-roll'],'recipes'=>['cookie','hero'],'foodservice'=>['bread','hero'],'resources'=>['hero','cookie'],'literature'=>['bread'],'faq'=>['cookie','ball'],'planner'=>['bread'],'seasonal'=>['cake'],'contact'=>['hero'],'export'=>['bread'],'ododo'=>['box']];
  $images=$map[$key]??['hero'];
  if(has_post_thumbnail($id))$images=['custom'];
  echo '<div class="foodScene" aria-hidden="true"><div class="sunDisc"></div>';

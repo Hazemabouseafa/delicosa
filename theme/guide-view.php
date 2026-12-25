@@ -6,11 +6,12 @@ $targets=[
  'b2b'=>['products','planner','export'],'cafes'=>['range-frozen-baked-croissant','rolls','cakes'],'hotels'=>['rolls','pastry','cakes'],'takeaway'=>['range-frozen-baked-croissant','rolls','chocolate-chip'],'seasonal'=>['rolls','sandwich','tomato']];
 ?>
 <?php if($key==='distribution'):?>
-<div class="partnerHead">
+<div class="guideTitle partnerHead"><div>
 <div class="crumb"><?php dlink('foodservice');?> / <?=esc_html(dt($id))?></div>
 <h1><?=esc_html($intro)?></h1>
 <p class="copy"><?=esc_html(array_shift($lines)??'')?></p>
 </div>
+<?php deli_scene($key,$id);?></div>
 <?php deli_partners();?>
 <article class="partnerStory">
 <?php $closing=array_pop($lines);$listing=false;

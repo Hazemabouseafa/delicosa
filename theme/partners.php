@@ -80,32 +80,37 @@ const DELI_PARTNER_AR='شركاؤنا
 نؤمن بأن كل شراكة ناجحة تفتح آفاقًا جديدة، وتعزز الحضور في الأسواق، وتدفع عجلة النمو المستدام.
 
 رؤية واحدة.. شراكات أقوى.. وإمكانات أكبر';
-const DELI_PARTNER_EN='OUR PARTNERS
+const DELI_PARTNER_EN='Our Partners
 
-POWERING PARTNERSHIPS. CONNECTING MARKETS. CREATING VALUE.
+Strengthening partnerships. Connecting markets. Creating value.
 
-A Strong Network. A Shared Vision. A Future of Growth.
+A strong network. A shared vision. A future of growth.
 
-At DELICOSA FOOD INDUSTRIES, partnerships are more than business relationships — they are strategic connections built on trust, performance, and shared ambitions.
+At Delicosa Food Industries, our partnerships go beyond commercial relationships. They are strategic ties built on trust, performance and shared ambitions.
 
-We collaborate with businesses across the entire food industry, serving diverse market segments through a comprehensive portfolio of food products and manufacturing solutions.
+We work across the food industry, serving diverse market segments through an integrated portfolio of food products and manufacturing solutions.
 
-Our partner network spans:
+Our network of partners includes hotels and hospitality groups, restaurants and restaurant chains, cafés, supermarkets and hypermarkets, retail networks, foodservice and catering companies, distributors and wholesalers, as well as businesses and institutions.
 
-* Hotels & International Hospitality Groups
-* Restaurants & Major Restaurant Chains
-* Cafés & Coffee Shop Chains
-* Supermarkets & Hypermarkets
-* Retail & Convenience Store Networks
-* Food Service & Catering Operators
-* Distributors & Wholesale Partners
-* Corporate & Institutional Clients
+Through our presence in both business and consumer markets (B2B & B2C), we connect our manufacturing capabilities with market opportunities to deliver real value to our partners and exceptional products to consumers.
 
-Through our presence across B2B and B2C markets, we connect manufacturing capabilities with market opportunities, delivering value to businesses and exceptional products to consumers.
+We believe every successful partnership opens new horizons, strengthens our market presence and drives sustainable growth.
 
-We believe that every successful partnership creates new opportunities, strengthens market presence, and drives sustainable growth.
+One vision. Stronger partnerships. Greater possibilities.';
 
-ONE VISION. STRONGER PARTNERSHIPS. GREATER POSSIBILITIES.';
+function deli_partner_translation_69(){
+    if(get_option('deli_partner_translation_69') || !get_option('deli_partner_page_54'))return;
+    $id=did('distribution');
+    if(!$id)return;
+    $old=get_post_field('post_content',$id,'raw');
+    if(trim($old)!==DELI_PARTNER_EN){
+        add_post_meta($id,'_d_previous_en_69',wp_slash($old),true);
+        if(!wp_update_post(['ID'=>$id,'post_content'=>wp_slash(DELI_PARTNER_EN)]))return;
+    }
+    update_option('deli_partner_translation_69',1);
+}
+add_action('init','deli_partner_translation_69',245);
+add_action('after_switch_theme','deli_partner_translation_69',195);
 
 // Keep white lettering legible on a light background without changing the uploaded artwork.
 function deli_eru_ink(){

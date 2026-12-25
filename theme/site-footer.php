@@ -33,9 +33,11 @@ $address=dox(da()?'address':'address_en')?:dox(da()?'address_en':'address');
 <div class="footCol"><?php
 dlink($title,'footHeading');
 
-foreach($children as $child)dlink($child,'',deli_nav_label($child));
+foreach($children as $child)if($child!=='ododo')dlink($child,'',deli_nav_label($child));
 ?></div>
-<?php endforeach;?>
+<?php if($title==='foodservice' && get_post_status(did('ododo'))==='publish'):?>
+<div class="footCol footRetail"><?php dlink('ododo','footHeading','ODODO');deli_retail_links();?></div>
+<?php endif;endforeach;?>
 </div>
 <div class="footBase"><span class="footCopyright"><bdi lang="en" dir="ltr">Delicosa Food Industries 2023&nbsp;©</bdi></span>
 <?php $privacy=get_privacy_policy_url();if($privacy)echo '<a href="'.esc_url($privacy).'">'.dtr('Privacy policy','سياسة الخصوصية').'</a>';?>

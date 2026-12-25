@@ -82,7 +82,7 @@ body.home #story #top:before{content:'';position:absolute;inset:0;pointer-events
 #bakeryFooter .footActions .primaryQuote{color:#062844;background:var(--gold);border-color:var(--gold)}
 #bakeryFooter .footActions .primaryQuote:after{content:'↗';font:20px Arial}
 #bakeryFooter .footActions a:hover{background:white;color:#073866;transform:translateY(-2px)}
-.footMain{display:grid;grid-template-columns:1.45fr .9fr 1.1fr 1fr .86fr;gap:3vw;padding-block:clamp(40px,4vw,70px)}
+.footMain{display:grid;grid-template-columns:1.4fr .95fr 1.18fr 1fr 1fr .95fr;gap:1.8vw;padding-block:clamp(40px,4vw,70px)}
 .contactBlock,.footCol{display:flex;flex-direction:column;align-items:flex-start;gap:13px;color:#d9e9f6;overflow-wrap:anywhere;min-width:0}
 #bakeryFooter .footHeading{font-weight:700;color:white;font-size:17px;margin-bottom:10px;display:grid;gap:11px}
 .footHeading:after{content:'';width:30px;height:2px;background:var(--gold)}
@@ -106,8 +106,8 @@ body #globalNav.dnav,html:lang(ar) body #globalNav.dnav{padding-inline:17px;font
 #globalNav nav{gap:10px}
 #globalNav .logoLink img{width:94px}
 }
-@media(max-width:1050px){
-.footMain{grid-template-columns:repeat(4,1fr);gap:32px 20px}
+@media(max-width:1190px){
+.footMain{grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 20px}
 .contactBlock{grid-column:1/-1;flex-direction:row;align-items:center;flex-wrap:wrap;gap:18px}
 .footLead>div:first-child{max-width:100%}
 }
@@ -120,7 +120,9 @@ body #globalNav.dnav,html:lang(ar) body #globalNav.dnav{padding-inline:11px;bord
 .footLead strong{font-size:38px}.footLead strong:lang(ar){font-size:27px}
 .footActions{flex-wrap:wrap}
 #bakeryFooter .footActions a{font-size:13px;padding:12px 14px}
-.footMain{grid-template-columns:repeat(2,1fr)}
+.footMain{grid-template-columns:repeat(2,minmax(0,1fr))}
+#bakeryFooter .footRetail{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+#bakeryFooter .footRetail .footHeading{grid-column:1/-1;margin-bottom:0}
 .contactBlock{flex-direction:column;align-items:flex-start;gap:12px}
 .footBase{flex-wrap:wrap;gap:18px;justify-content:space-between}
 .footBase span{width:100%}
