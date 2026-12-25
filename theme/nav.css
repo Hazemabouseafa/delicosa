@@ -233,3 +233,26 @@ html:has(#directory[open]){overflow:hidden}
 @media(orientation:landscape) and (max-height:540px){#story #top #bun{width:82svh;top:51%}}
 
 #story #top #brand[src$="ododo-mark.webp"], .insidePage .od[src$="ododo-mark.webp"]{clip-path:none;mix-blend-mode:normal}
+
+dialog#directory{width:min(480px,93vw);padding:0;background:#fffefa;max-height:min(86dvh,820px);box-shadow:0 24px 80px #09294540}
+#directory form{display:flex;align-items:center;justify-content:space-between;padding:14px 6%;background:#fffefa;border-bottom:1px solid #123c611c}
+#directoryTitle{font-size:21px}
+#directory form button{border-radius:50%;background:#eaf4fc;display:grid;place-items:center}
+#directory .directoryList{display:block;padding:6px 6% 18px}
+#directory .directoryList>:not(:last-child){border-bottom:1px solid #153c611c}
+#directory .directoryList summary,#directory .directoryDirect{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:14px 4px;min-height:54px;list-style:none;color:#133c60;font-size:17px;font-weight:700;line-height:1.5}
+#directory summary::-webkit-details-marker{display:none}
+#directory summary:after{content:"";width:8px;height:8px;border:solid #0861ad;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 8px 4px;transition:transform .22s}
+#directory details[open] summary:after{transform:rotate(-135deg);margin-bottom:0}
+#directory .directoryDirect:after{content:"↗";margin-inline-end:4px;color:var(--blue)}
+#directory .directoryDirect:lang(ar):after{transform:scaleX(-1)}
+#directory .directoryList details[open] summary,#directory .directoryList summary:hover{color:var(--blue)}
+#directory .directoryLinks{display:block;background:#eef6fc;border-radius:15px;padding:6px;margin:0 0 12px}
+#directory .directoryLinks a{display:flex;align-items:center;padding:9px 12px;min-height:44px;line-height:1.45;font-size:15px;color:#214462;font-weight:500;border:0;border-radius:10px}
+#directory .directoryLinks .directoryOverview{font-weight:700;color:var(--blue)}
+#directory .directoryLinks a:hover,#directory .directoryLinks a:focus-visible{background:white;text-decoration:none}
+#directory :focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+#directory .directoryList:lang(ar) :is(summary,.directoryDirect){font-size:16px}
+#directory .directoryLinks:lang(ar) a{font-size:14px}
+
+@media(prefers-reduced-motion:reduce){#directory summary:after{transition:none}}

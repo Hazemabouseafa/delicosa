@@ -12,15 +12,8 @@ if(isset($_GET['product']))$swap=add_query_arg('product',$selected_product,$swap
  $groups=deli_groups();
  $groups['ododo']=[];
  $covers=['products'=>'4','foodservice'=>'5','resources'=>'6','about'=>'4'];
- $navSet=[];
- foreach(['products','foodservice','ododo','about'] as $i=>$navKey)$navSet[]=dox('nav'.$i,did($navKey));
- $navSet=array_values(array_diff($navSet,[did('b2b')]));
- if(!in_array(did('resources'),$navSet))array_splice($navSet,3,0,[did('resources')]);
- if(did('b2b')){
-    $aboutIndex=array_search(did('about'),$navSet);
-    array_splice($navSet,$aboutIndex===false?count($navSet):$aboutIndex,0,[did('b2b')]);
- }
- foreach(array_unique($navSet) as $navID){
+ $navSet=deli_nav_ids();
+ foreach($navSet as $navID){
  $navKey=dm(did($navID),'key');
  if(!$navID||get_post_status(did($navID))!=='publish')continue;
  if(isset($groups[$navKey])){
@@ -96,7 +89,21 @@ if(isset($_GET['product']))$swap=add_query_arg('product',$selected_product,$swap
  })
  document.addEventListener('focusin',e=>{if(active&&!active.contains(e.target))select(null)})
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.browse'))select(null)})
- dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()})
+ dialog.addEventListener('click',e=>{
+   if(e.target!==dialog)return
+   const r=dialog.getBoundingClientRect()
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
+ })
+ dialog.querySelectorAll('details').forEach(item=>item.addEventListener('toggle',()=>{
+   if(!item.open)return
+   const panel=dialog.getBoundingClientRect(),row=item.getBoundingClientRect()
+   const top=dialog.querySelector('form').getBoundingClientRect().bottom
+   if(row.top<top||row.bottom>panel.bottom)dialog.scrollTop+=row.top-top
+ }))
+ dialog.addEventListener('close',()=>{
+   dialog.querySelectorAll('details[open]').forEach(item=>item.open=false)
+   dialog.scrollTop=0
+ })
  window.addEventListener('blur',()=>select(null))
  window.addEventListener('resize',()=>select(null))
  const shade=()=>nav.classList.toggle('raised',scrollY>12)

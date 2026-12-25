@@ -1,7 +1,6 @@
 <?php defined('ABSPATH')||exit;
 $id=get_queried_object_id();$key=dm($id,'key');$type=get_post_type($id);
 $categories=deli_groups()['products'];
-$pages=array_filter(get_pages(['sort_column'=>'menu_order,post_title']),fn($p)=>get_post_status($p)==='publish'&&$p->ID!=(int)get_option('wp_page_for_privacy_policy'));
 ?><!doctype html>
 <html lang="<?=dtr('en','ar')?>" dir="<?=dtr('ltr','rtl')?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <?php wp_head(); ?>
@@ -9,8 +8,8 @@ $pages=array_filter(get_pages(['sort_column'=>'menu_order,post_title']),fn($p)=>
 html:lang(ar) #top :is(h1,h2,p,a,button,b,small){font-family:var(--arab),Arial,sans-serif}
 #top{color:var(--blue)}#top #stamp circle{fill:var(--gold)}#top #pack .lid:not(.inside){background-image:url("<?=esc_url(dfile('lid'))?>")}#top #pack .front{background-image:url("<?=esc_url(dfile('face'))?>")}
 </style></head><body <?php body_class(); ?>><?php wp_body_open(); ?>
-<dialog id="directory"><form method="dialog"><button aria-label="<?=dtr('Close','إغلاق')?>">×</button></form>
-<?php deli_directory($pages);?></dialog>
+<dialog id="directory" aria-labelledby="directoryTitle"><form method="dialog"><strong id="directoryTitle"><?=dtr('Menu','القائمة')?></strong><button aria-label="<?=dtr('Close','إغلاق')?>">×</button></form>
+<?php deli_directory();?></dialog>
 <?php require __DIR__.'/nav.php';if(is_front_page()):?>
 <script>window.deliMotion=<?=wp_json_encode(['reduce'=>dox('reduce')==='less'],JSON_HEX_TAG)?>;</script>
 <div id="story"><?php require __DIR__.'/hero.php';?></div>

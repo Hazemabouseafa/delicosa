@@ -69,17 +69,35 @@ function deli_guides_install(){
 }
 add_action('after_switch_theme','deli_guides_install',30);
 add_action('admin_init',function(){if(current_user_can('manage_options'))deli_guides_install();},20);
-function deli_directory($pages){
- $used=[];echo '<div class="directoryGrid">';
- foreach(deli_groups() as $k=>$group){
- echo '<section class="directoryColumn">';dlink($k,'groupName');$used[]=did($k);
- foreach($group as $sub){
-  dlink($sub);$used[]=did($sub);
-  if($sub==='ododo')deli_retail_links();
+function deli_nav_ids(){
+ $navSet=[];
+ foreach(['products','foodservice','ododo','about'] as $i=>$navKey)$navSet[]=dox('nav'.$i,did($navKey));
+ $navSet=array_values(array_diff($navSet,[did('b2b')]));
+ if(!in_array(did('resources'),$navSet))array_splice($navSet,3,0,[did('resources')]);
+ if(did('b2b')){
+    $aboutIndex=array_search(did('about'),$navSet);
+    array_splice($navSet,$aboutIndex===false?count($navSet):$aboutIndex,0,[did('b2b')]);
  }
- if($k==='about')foreach($pages as $p)if(!in_array($p->ID,$used))dlink($p->ID);
- echo '</section>';}
- echo '</div>';
+ return array_values(array_unique(array_filter(array_map('did',$navSet),fn($id)=>$id && get_post_status($id)==='publish')));
+}
+function deli_directory(){
+ $groups=deli_groups();
+ $groups['ododo']=[];
+ $ids=deli_nav_ids();
+ echo '<nav class="directoryList" aria-label="'.esc_attr(dtr('Menu','القائمة')).'">';
+ foreach($ids as $id){
+    $key=dm($id,'key');
+    if(!isset($groups[$key])){dlink($id,'directoryDirect');continue;}
+    $title=$key==='ododo'?'ODODO':dt($id);
+    echo '<details name="directory-group"><summary>'.esc_html($title).'</summary><div class="directoryLinks">';
+    dlink($id,'directoryOverview',$title.' ↗');
+    if($key==='ododo')deli_retail_links();
+    foreach($groups[$key] as $sub){
+        if(!in_array(did($sub),$ids,true))dlink($sub);
+    }
+    echo '</div></details>';
+ }
+ echo '</nav>';
 }
 add_action('wp_enqueue_scripts',function(){wp_enqueue_style('guide',dasset('guide.css'),['d-trade'],filemtime(__DIR__.'/guide.css'));},30);
 
