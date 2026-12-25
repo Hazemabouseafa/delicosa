@@ -11,7 +11,7 @@ if(isset($_GET['product']))$swap=add_query_arg('product',$selected_product,$swap
 <nav><?php
  $groups=deli_groups();
  $groups['ododo']=[];
- $covers=['products'=>'4','foodservice'=>'nav-foodservice','resources'=>'nav-resources','about'=>'4'];
+
  $navSet=deli_nav_ids();
  foreach($navSet as $navID){
  $navKey=dm(did($navID),'key');
@@ -31,7 +31,8 @@ if(isset($_GET['product']))$swap=add_query_arg('product',$selected_product,$swap
  }?>
  </div>
  <div class="flyPicture" aria-hidden="true">
-   <?php if($navKey==='ododo'):?>
+   <?php if(in_array($navKey,['products','foodservice','resources'],true)):deli_feature_scene($navKey,true);
+   elseif($navKey==='ododo'):?>
      <div class="flyBoxes" dir="ltr">
        <?php foreach(['chip','double'] as $flavour):?>
          <img src="<?=esc_url(dfile('ododo-dough-'.$flavour.'-500'))?>" alt="" loading="lazy" decoding="async">
@@ -39,7 +40,7 @@ if(isset($_GET['product']))$swap=add_query_arg('product',$selected_product,$swap
      </div>
      <div class="flyBags" dir="ltr"><?php foreach([1,2,3,4] as $n):?><span class="packet pack<?=$n?>"></span><?php endforeach;?></div>
    <?php else:?>
-     <img src="<?=esc_url(dfile($covers[$navKey]))?>" alt="" loading="lazy" decoding="async">
+     <img src="<?=esc_url(dfile('4'))?>" alt="" loading="lazy" decoding="async">
    <?php endif;?>
  </div>
  </div></div>

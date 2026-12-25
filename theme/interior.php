@@ -7,7 +7,12 @@ add_action('wp_enqueue_scripts',function(){
  wp_enqueue_script('scrolltrigger',dasset('s.js'),['gsap'],'3.13',true);
  wp_enqueue_script('inner-motion',dasset('interior.js'),['scrolltrigger'],filemtime(__DIR__.'/interior.js'),true);
 },40);
+require_once __DIR__.'/scenes.php';
 function deli_scene($key,$id){
+ if(in_array($key,['products','foodservice','resources'],true)&&!has_post_thumbnail($id)){
+    deli_feature_scene($key);
+    return;
+ }
  if($key==='b2b'){
    $products=['bread','scene-sandwich','cake','scene-salad','cookie','meal-fries'];
    echo '<div class="horecaOrbit" dir="ltr" aria-hidden="true"><div class="orbitCore"><img '.deli_src(dfile('hero'),'240px').' alt=""></div><div class="orbitWheel">';
