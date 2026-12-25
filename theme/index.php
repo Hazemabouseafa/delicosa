@@ -38,7 +38,7 @@ if(count($profile)<4) $profile=[];
 <div class="copy"><h2><?=esc_html(wp_strip_all_tags($profile[1]))?></h2><?=wp_kses_post(wpautop($profile[2]))?></div>
 <?php else:?>
 <h1><?=esc_html($key==='ododo'?dtr('ODODO','أودودو'):dt($id))?></h1>
-<div class="copy"><?=wp_kses_post(wpautop($body))?></div>
+<?php if($key!=='products'):?><div class="copy"><?php if(in_array($key,$categories,true))deli_story($body);else echo wp_kses_post(wpautop($body));?></div><?php endif;?>
 <?php if($key==='resources'):?><a class="cta" download href="<?=esc_url(dfile('catalog'))?>"><?=dtr('Download catalogue','تحميل الكتالوج')?> PDF</a>
 <?php elseif($key==='contact'):?>
 <div class="contacts"><?php if(dox('phone')):?><a dir="ltr" href="tel:<?=esc_attr(preg_replace('/[^+0-9]/','',dox('phone')))?>"><?=esc_html(dox('phone'))?></a><?php endif;if(dox('email')):?><a href="mailto:<?=esc_attr(dox('email'))?>"><?=esc_html(dox('email'))?></a><?php endif;echo esc_html(dox(da()?'address':'address_en'));?></div>
@@ -79,6 +79,11 @@ $items=get_posts($args);
 if($key==='ododo'){
     echo '<div id="ododo-range">';
     deli_line_nav($items);
+    if(deli_active_line()==='dry'){
+        echo '<div class="rangeStory"><h2>'.dtr('Protein Cookies','كوكيز البروتين').'</h2>';
+        deli_story(deli_cookie_description());
+        echo '</div>';
+    }
     echo '</div>';
     $items=array_filter($items,fn($item)=>deli_retail_line($item->ID)===deli_active_line());
     if(!$items)echo '<p class="lineSoon">'.dtr('New products coming soon.','منتجات جديدة قريبًا.').'</p>';
@@ -99,7 +104,13 @@ $thumb=array_fill_keys(array_merge(['all'],$categories),true);?>
 <?php deli_line_nav($items,true); ?>
 <div class="rangeSearch"><strong role="status"><span id="resultsCount"><?=count($items)?></span> <?=dtr('products','منتج')?></strong>
 <label><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="find" type="search" aria-label="<?=dtr('Search products','ابحث عن منتج')?>" placeholder="<?=dtr('Name, SKU or barcode','الاسم أو الكود أو الباركود')?>"></label></div></div>
-<?php endif;?>
+<?php foreach(array_merge(['all'],$categories) as $group):
+    $pageId=$group==='all'?$id:did($group);
+    if(!$pageId||get_post_status($pageId)!=='publish')continue;
+    $description=da()&&dm($pageId,'body')?dm($pageId,'body'):get_post_field('post_content',$pageId);
+    if(!trim($description))continue;?>
+<div class="rangeStory" data-story="<?=esc_attr($group)?>" <?=$group==='all'?'':'hidden'?>><?php deli_story($description);?></div>
+<?php endforeach;endif;?>
 <div class="cards"><?php foreach($items as $item):$i=$item->ID;?>
 <a class="product" data-search="<?=esc_attr(get_the_title($i).' '.dm($i,'arabic').' '.dm($i,'sku').' '.dm($i,'gtin').' '.dm($i,'cat').' '.dt(dm($i,'cat')?:'products'))?>" data-cat="<?=esc_attr(dm($i,'cat'))?>" href="<?=esc_url(durl($i))?>"><div class="tone<?=(int)dm($i,'pack')?>"><?php if($recipe)deli_dish($i);else deli_art($i);?></div><small><?=esc_html(dt($recipe?'recipes':(dm($i,'cat')?:'products')))?></small><h2><?=esc_html(dt($i))?> <span>↗</span></h2></a>
 <?php endforeach;?></div>
@@ -113,6 +124,10 @@ $thumb=array_fill_keys(array_merge(['all'],$categories),true);?>
  function filter(){
   document.querySelector('.categoryBar .retailLines').hidden=category!=='ododo'
   const words=normalize(q.value).trim().split(/\s+/)
+  document.querySelectorAll('[data-story]').forEach(panel=>{
+   panel.hidden=panel.dataset.story!==category||!!q.value.trim()
+   if(panel.hidden)panel.querySelector('details')?.removeAttribute('open')
+  })
   let count=0
   cards.forEach((card,i)=>{
    card.hidden=(category!=='all'&&category!==card.dataset.cat)||!words.every(w=>terms[i].includes(w))

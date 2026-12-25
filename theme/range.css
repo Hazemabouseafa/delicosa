@@ -38,3 +38,15 @@ body:not(.home) .insidePage[data-page=about] .intro h1:lang(ar){font-size:min(3.
  body:not(.home) .insidePage[data-page=about] .intro h1:lang(ar){font-size:6.1vw!important}
  .retailLines a{padding:10px 12px;font-size:13px}
 }
+
+.rangeStory[hidden]{display:none!important}
+.rangeStory{max-width:76ch;margin:1rem auto 2rem;text-align:center;color:#254563;font-size:clamp(16px,1.22vw,19px);line-height:1.7;text-wrap:pretty}
+.rangeStory h2{margin:0 0 .35rem;color:#0861ad;font-size:clamp(24px,2vw,34px)}
+.rangeStory p{margin:.5rem 0}
+.storyMore summary{display:inline-flex;align-items:center;min-height:44px;gap:.6em;cursor:pointer;color:#0861ad;font-size:16px;font-weight:700;list-style:none}
+.storyMore summary::-webkit-details-marker{display:none}
+.storyMore summary:after{content:'+'}
+.storyMore[open] summary:after{content:'−'}
+.storyMore[open] summary span:first-child,.storyMore:not([open]) summary span:last-child{display:none}
+.storyMore p{text-align:start;margin:.7em 0}
+@media(max-width:640px){.rangeStory{padding-inline:12px;text-align:start;margin-block:.5rem 1.25rem}}
