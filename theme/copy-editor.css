@@ -1,0 +1,23 @@
+.copyDesk [hidden]{display:none!important}
+.copyDesk .copyTools,.copyDesk .copySave,.copyDesk .copyLinks{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+.copyDesk .copyTools,.copyDesk .copySave{background:white;padding:14px;border:1px solid #dbe5ee;border-radius:15px;position:sticky;top:36px;z-index:3;box-shadow:0 5px 18px #12396309}
+.copyDesk .copyTools input,.copyDesk .copyTools select,.copyDesk textarea{min-width:0;border:1px solid #b9ccdd;border-radius:9px;padding:9px 12px;color:#123963;background-color:#fbfdff;font:400 14px/1.8 Alexandria,Arial,sans-serif}
+.copyDesk .copyTools input{flex:1 1 280px}
+.copyDesk .copyTools select{padding-inline-end:32px;min-width:145px;background-position:left 10px center}
+.copyDesk .copyRows,.copyDesk .copyPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.copyDesk .copyRows a,.copyDesk .copyPair section{min-width:0;display:flex;align-items:center;gap:10px;background:white;padding:14px 18px;border-radius:14px;border:1px solid #dbe5ee;overflow-wrap:anywhere}
+.copyDesk .copyRows a:hover{border-color:#0861ad}
+.copyDesk .copyRows span{flex:1;min-width:0}
+.copyDesk .copyRows strong,.copyDesk .copyRows bdi{display:block}
+.copyDesk .copyRows bdi,.copyDesk h1 bdi{font:500 14px/1.6 Arial;color:#415f76;text-align:right}
+.copyDesk .copyRows small{max-width:32%;font-size:12px;color:#415f76}
+.copyDesk .copyRows i{padding:8px;width:36px;height:36px;border-radius:50%;background:#ebf5ff}
+.copyDesk .copyPair section{display:block;padding:20px}
+.copyDesk .copyPair h2{margin-top:0}
+.copyDesk textarea{display:block;margin:6px 0 16px;resize:vertical;font-weight:400}
+.copyDesk textarea[dir=ltr]{font:400 16px/1.6 Arial,sans-serif}
+.copyDesk .copySave{bottom:12px;top:auto}
+.copyDesk .copySave button{padding:8px 22px;border-radius:10px;background:#0861ad}
+.copyDesk .copyLinks a{background:white;padding:8px 14px;border-radius:10px}
+.copyDesk .copyDone{background:#e0f7e9;color:#155331;padding:12px;border-radius:10px}
+@media(max-width:900px){.copyDesk .copyRows,.copyDesk .copyPair{grid-template-columns:1fr}.copyDesk .copyTools{position:static}.copyDesk .copyTools select{flex:1;min-width:100px}.copyDesk .copyTools input{width:100%}.copyDesk.dpanel{margin-inline:6px}.copyDesk .copyPair section{padding:12px}}

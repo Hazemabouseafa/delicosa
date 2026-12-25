@@ -72,8 +72,11 @@ Leave the dough preparation to us and focus on creating a memorable experience f
 add_action('init','deli_catalogue_text_import',120);
 add_action('after_switch_theme','deli_catalogue_text_import',70);
 
-function deli_cookie_description(){
-    return dtr("Great Taste. Smart Nutrition.
+function deli_cookie_description($ar=null){
+    $ar=$ar??da();
+    $custom=dm(did('ododo'),$ar?'dry_ar':'dry_en');
+    if($custom!=='')return $custom;
+    return ["Great Taste. Smart Nutrition.
 
 At DELICOSA FOOD INDUSTRIES, we believe that better nutrition should never come at the expense of great taste.
 
@@ -95,7 +98,7 @@ Redefining the Way You Enjoy Cookies.",
 
 ومع تنوع النكهات والأفكار المبتكرة، نسعى إلى الجمع بين المذاق والجودة والقيمة الغذائية في كل قطعة.
 
-نعيد تعريف متعة تناول الكوكيز.");
+نعيد تعريف متعة تناول الكوكيز."][(int)$ar];
 }
 
 function deli_story($text){

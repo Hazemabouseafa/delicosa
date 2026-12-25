@@ -3,6 +3,7 @@ defined('ABSPATH')||exit;
 function deli_whatsapp_number(){
  $digits=strtr((string)dox('whatsapp'),array_combine(preg_split('//u','٠١٢٣٤٥٦٧٨٩',-1,PREG_SPLIT_NO_EMPTY),range(0,9)));
  $digits=preg_replace('/^00/','',preg_replace('/\D/','',$digits));
+ if(preg_match('/^01[0125][0-9]{8}$/D',$digits))$digits='20'.substr($digits,1);
  return preg_match('/^[1-9][0-9]{7,14}$/D',$digits)?$digits:'';
 }
 function deli_spec_groups(){

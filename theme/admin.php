@@ -1,5 +1,18 @@
 <?php
 defined('ABSPATH')||exit;
+if(is_admin())require __DIR__.'/copy-editor.php';
+
+function deli_public_contact_26(){
+ if(get_option('deli_contact_26'))return;
+ $opts=get_option('deli_options',[]);
+ $opts['email']='info@delicosa.com.eg';
+ $opts['whatsapp']='+201009911770';
+ update_option('deli_options',$opts);
+ update_option('deli_contact_26',1);
+}
+add_action('init','deli_public_contact_26',140);
+add_action('after_switch_theme','deli_public_contact_26',90);
+
 function dcopy($n){$k=(int)da();return dox("copy_{$n}_$k")?:json_decode(file_get_contents(__DIR__.'/copy.json'),true)[$n][$k];}
 function deli_sections(){
  return [
@@ -13,6 +26,7 @@ function deli_sections(){
 function dboard(){
  if(!current_user_can('manage_options'))return;
  $a=admin_url();$links=[
+ [deli_copy_url(),'edit-page','تعديل الأوصاف','الصفحات والأقسام والمنتجات بالعربي والإنجليزي'],
  [$a.'edit.php?post_type=d_product','food','المنتجات','تعديل الأصناف والصور والفئات'],
  [$a.'post-new.php?post_type=d_product','plus-alt','إضافة منتج','إضافة صنف بالعربية والإنجليزية'],
  [$a.'edit.php?post_type=d_recipe','book','الوصفات','تعديل الوصفات أو إضافة وصفة'],
@@ -28,7 +42,7 @@ function dboard(){
  echo '<div class="dpanel" dir="rtl"><div class="dbanner"><div><small>DELICOSA FOOD INDUSTRIES</small><h1>نظرة عامة</h1><p>اختر ما تريد تعديله في الموقع</p></div><a target="_blank" href="'.esc_url(durl('home',true)).'">عرض الموقع ↗</a></div><h2>إدارة الموقع</h2><div class="dgrid">';
  foreach($links as [$u,$icon,$title,$desc])echo '<a href="'.esc_url($u).'"><span class="dashicons dashicons-'.esc_attr($icon).'"></span><strong>'.esc_html($title).'</strong><small>'.esc_html($desc).'</small></a>';
  echo '</div><h2>تعديل صفحة مباشرة</h2><div class="dgrid quick">';
- foreach(get_option('deli_ids',[]) as $key=>$id)if(get_post_type($id)==='page')echo '<a href="'.esc_url(get_edit_post_link($id)).'"><span class="dashicons dashicons-edit"></span>'.esc_html(dm($id,'arabic')).'</a>';
+ foreach(get_option('deli_ids',[]) as $key=>$id)if(get_post_type($id)==='page')echo '<a href="'.esc_url(deli_copy_url($id)).'"><span class="dashicons dashicons-edit"></span>'.esc_html(dm($id,'arabic')).'</a>';
  echo '</div></div>';
 }
 add_action('admin_menu',function(){add_menu_page('Delicosa Overview','Delicosa • نظرة عامة','manage_options','delicosa','dadmin','dashicons-screenoptions',2);});
@@ -39,7 +53,7 @@ function dfields($tab){
  $fields=[];
  if($tab==='pictures')foreach($pics as $k=>$title)$fields['file_'.$k]=[$title,'image',''];
  if($tab==='identity')$fields=['file_logo'=>['شعار ديليكوزا','image',''],'file_2'=>['شعار ODODO','image',''],'blue'=>['اللون الأساسي','color','#0861ad'],'gold'=>['لون التفاصيل','color','#efbb64'],'font'=>['الخط العربي','select','Alexandria',['Alexandria'=>'Alexandria','Tahoma'=>'Tahoma','Arial'=>'Arial']]];
- if($tab==='contact')$fields=['phone'=>['رقم الهاتف','text',''],'email'=>['البريد المعروض للزوار','email',''],'address'=>['العنوان بالعربية','text',''],'address_en'=>['العنوان بالإنجليزية','text',''],'notify'=>['بريد إشعارات الاستفسارات (اختياري، يتطلب إعداد البريد على الاستضافة)','email','']];
+ if($tab==='contact')$fields=['phone'=>['رقم الهاتف','text',''],'email'=>['البريد المعروض للزوار وأيقونة الإيميل العائمة','email',''],'address'=>['العنوان بالعربية','text',''],'address_en'=>['العنوان بالإنجليزية','text',''],'notify'=>['بريد إشعارات الاستفسارات (اختياري، يتطلب إعداد البريد على الاستضافة)','email','']];
  if($tab==='contact'){
  $fields+=['whatsapp'=>['واتساب خدمة العملاء مع كود الدولة مثل +20 • يظهر الزر العائم بعد الحفظ','tel',''],'map_url'=>['رابط الموقع على الخريطة','url',''],'tag_ar'=>['عنوان الفوتر بالعربية','text',''],'tag_en'=>['عنوان الفوتر بالإنجليزية','text','']];
  foreach(['facebook'=>'Facebook','instagram'=>'Instagram','linkedin'=>'LinkedIn','youtube'=>'YouTube','tiktok'=>'TikTok','x_social'=>'X'] as $k=>$name)$fields[$k]=['رابط '.$name,'url',''];

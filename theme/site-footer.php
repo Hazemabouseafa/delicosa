@@ -39,6 +39,12 @@ if($title==='about'){dlink('home');dlink('contact');dlink('export');$privacy=get
 <a href="<?=esc_url($swap)?>"><?=dtr('العربية','English')?></a>
 <button type="button" id="toTop"><?=dtr('Back to top','أعلى الصفحة')?> <svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div>
 </div></footer>
+<?php if($email=is_email(dox('email'))):
+$subject=is_singular('d_product')?dtr('Product enquiry','استفسار عن منتج').' – '.dt(get_queried_object_id()):dtr('Delicosa enquiry','استفسار عن منتجات ديليكوزا');?>
+<a class="waFloat mailFloat <?=$wa?'withChat':''?>" href="<?=esc_attr('mailto:'.$email.'?subject='.rawurlencode($subject))?>" aria-label="<?=esc_attr(dtr('Email us','راسلنا بالبريد الإلكتروني').' · '.$email)?>">
+<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+<span><bdi><?=esc_html($email)?></bdi></span></a>
+<?php endif;?>
 <?php if($wa):$message=is_singular('d_product')?dtr('Hello, I would like information about ','مرحبًا، أود الاستفسار عن ').dt(get_queried_object_id()):dtr('Hello Delicosa, I have a question about your products.','مرحبًا ديليكوزا، لدي استفسار عن منتجاتكم.');?>
 <a class="waFloat" href="<?=esc_url('https://wa.me/'.$wa.'?text='.rawurlencode($message))?>" target="_blank" rel="noopener noreferrer" aria-label="<?=dtr('Customer service on WhatsApp','خدمة العملاء على واتساب')?>">
 <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M5.6 22.3A12.7 12.7 0 1 1 10 27L3.5 29z"/><path fill="currentColor" d="M11 9c-1 0-2.5 2-2.5 3.6 0 3.4 5.9 10.5 11.4 10.5 2 0 3.7-1.7 3.7-3.4 0-.6-3.9-2.5-4.4-2.3l-1.8 2c-1.8-.6-4.3-2.8-5.1-4.7l1.5-2c.2-.5-1.5-3.7-1.8-3.7z"/></svg>
