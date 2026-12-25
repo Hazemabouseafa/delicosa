@@ -72,7 +72,7 @@ form.oninput=recalc;form.onsubmit=e=>e.preventDefault();recalc()})()
 <?php endforeach;?></div>
 <?php else:?>
 <div class="guideStory"><div class="storyPhoto"><?php if($key==='b2b'):?>
-<img class="horecaLogo" src="<?=esc_url(dasset('horeca-hub.webp'))?>" alt="HORECA">
+<img class="horecaLogo" src="<?=esc_url(dasset('horeca-clear.webp'))?>" alt="HORECA">
 <?php else:?><img <?=deli_src(dpic($id))?> alt=""><?php endif;?></div><div>
 <?php foreach($lines as $i=>$line):[$heading,$desc]=array_pad(explode('|',$line,2),2,'');?>
 <article><span class="chapter"><?=sprintf("%02d",$i+1)?></span><h2><?=esc_html($heading)?></h2><p><?=esc_html($desc)?></p><?php if(isset($targets[$key][$i])){$dest=$targets[$key][$i];dlink($dest,'',dt($dest).' ↗');}?></article>
