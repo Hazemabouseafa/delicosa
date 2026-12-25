@@ -33,7 +33,7 @@ $address=dox(da()?'address':'address_en')?:dox(da()?'address_en':'address');
 <div class="footCol"><?php
 dlink($title,'footHeading');
 
-foreach($children as $child)dlink($child);
+foreach($children as $child)dlink($child,'',deli_nav_label($child));
 ?></div>
 <?php endforeach;?>
 </div>
