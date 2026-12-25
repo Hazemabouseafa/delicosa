@@ -69,3 +69,15 @@ add_action('wp_enqueue_scripts',function(){
     wp_enqueue_style('deli-packets',dasset('packets.css'),[],filemtime(__DIR__.'/packets.css'));
     wp_enqueue_style('deli-range',dasset('range.css'),[],filemtime(__DIR__.'/range.css'));
 },100);
+
+// Retire the original generic toast listing once, preserving the two named varieties.
+function deli_retire_generic_toast(){
+    if(get_option('deli_toast_retired') || !get_option('deli_collection_version'))return;
+    $id=did('toast');
+    if(!$id || get_post_type($id)!=='d_product')return;
+    if(dm($id,'cat')!=='bread' || trim(dm($id,'arabic'))!=='توست')return;
+    if(get_post_status($id)==='publish' && !wp_update_post(['ID'=>$id,'post_status'=>'draft']))return;
+    update_option('deli_toast_retired',1);
+}
+add_action('init','deli_retire_generic_toast',180);
+add_action('after_switch_theme','deli_retire_generic_toast',130);
