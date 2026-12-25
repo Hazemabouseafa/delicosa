@@ -1,8 +1,6 @@
 #story #top #retail{background:radial-gradient(ellipse at 48% 47%,#fffaf0,#ffebca 64%,#f5cd99);isolation:isolate;--cocoa:#512313;--purple:#512175}
 #oPurple,.oProducts,#oChips{position:absolute;inset:0}
 #oPurple{background:radial-gradient(ellipse at 55% 50%,#a875db,#713cb0 48%,#472075);transform-origin:right;opacity:0}
-#retail.blueSplit #oPurple{background:radial-gradient(ellipse at 30% 50%,#a7e9ff,#3eb9ee 48%,#0987ca)}
-#story #top #retail.blueSplit .oLink:nth-child(2){background:#fff;color:#075587}
 .oOrbit{position:absolute;top:50%;left:50%;translate:-50% -50%;width:min(76vw,78svh);aspect-ratio:1;border:1px solid #fff8;border-radius:50%;box-shadow:0 0 0 5vw #fffcf015,0 0 0 10vw #fff8ec1a,0 0 0 16vw #fff9ea12}
 #story #top #retail #brand{z-index:2;top:50%;width:min(52vw,62svh);max-width:none;filter:drop-shadow(0 8px 7px #38150222)}
 .oBox,.oBag,.oHeading{position:absolute;top:50%;left:50%;translate:-50% -50%;direction:ltr}

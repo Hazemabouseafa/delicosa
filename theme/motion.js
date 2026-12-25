@@ -64,7 +64,6 @@ function prepareScenes(p){
 // All retail positions are a function of the playhead, including on reverse scroll.
 const linkVerbs=all('.oVerb')
 const boxes=all('.oBox'),bags=all('.oBag'),links=all('.oLink')
-const splitBag=$('.oBag .pack2').parentElement
 const portrait=matchMedia('(max-aspect-ratio:9/10)')
 const chips=Array.from({length:reduce?0:touch?9:16},(_,i)=>{
  const el=document.createElement('i')
@@ -84,7 +83,6 @@ function renderRetail(p,E){
  const unit=narrow?w:Math.min(w,h*1.85)
  const spread=split*(1-isolate)
  const half=purple?1-.5*finish:.5*spread
- $('#retail').classList.toggle('blueSplit',!purple)
  fx('#oPurple',half?1:0,'translateX('+(1-half)*100+'%)')
  fx('.oOrbit',.8,'scale('+(.65+reveal*.32+Math.sin(p*1.45)*.09)+')')
  const logoLift=narrow?.31:.35*isolate
@@ -126,9 +124,9 @@ function renderRetail(p,E){
  const bagOrder=[-.5,-1.5,.5,1.5]
  for(const [i,bag] of bags.entries()){
   const k=bagOrder[i],col=i%2,row=Math.floor(i/2)
-  const rise=E(7.1,7.78)
+  const rise=E(7.1+i*.055,7.78+i*.05)
   const show=i===0?1:E(14.06+i*.065,14.67+i*.07)
-  const visible=purple?show:bag===splitBag?rise*(1-isolate):0
+  const visible=purple?show:i===0?rise*(1-isolate):0
   if(!visible){fx(bag,0);continue}
   const splitX=unit*.245+(col-.5)*unit*(narrow?.196:.162)
   const splitY=(row-.5)*unit*(narrow?.225:.152)-h*.022
