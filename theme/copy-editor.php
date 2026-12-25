@@ -88,11 +88,11 @@ function deli_copy_list(){
 function deli_copy_parts($post,$lang){
     $key=dm($post->ID,'key');
     $raw=$lang==='ar'?dm($post->ID,'body'):$post->post_content;
-    if(in_array($key,['resources','foodservice','b2b','cafes','hotels','takeaway','distribution','seasonal','planner','literature','faq'],true)){
+    if(in_array($key,['resources','foodservice','b2b','cafes','hotels','takeaway','seasonal','planner','literature','faq'],true)){
         $parts=explode("\n",$raw,2);
         return ['intro'=>trim($parts[0]),'tail'=>isset($parts[1])?"\n".$parts[1]:''];
     }
-    if(in_array($key,['about','quality'],true)){
+    if(in_array($key,['about','quality','distribution'],true)){
         $parts=preg_split('/\R\s*\R/u',trim($raw));
         if(count($parts)>=4 && $key==='quality' && $lang==='ar')return ['headline'=>array_shift($parts),'signature'=>array_pop($parts),'body'=>implode("\n\n",$parts)];
         if(count($parts)>=4)return ['headline'=>array_shift($parts),'subtitle'=>array_shift($parts),'signature'=>array_pop($parts),'body'=>implode("\n\n",$parts)];

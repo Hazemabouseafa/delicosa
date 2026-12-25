@@ -71,7 +71,9 @@ body:not(.home) .dnav{margin:0 6%;padding:18px 0;border-bottom:1px solid #0861ad
 .stripSet{flex:none;align-items:center;justify-content:center;flex-wrap:wrap;width:100%}
 .stripSet>span{display:grid;place-items:center;padding-inline:clamp(13px,1.55vw,28px);height:clamp(104px,9.8vw,178px)}
 .stripSet img{display:block;width:auto;max-width:clamp(108px,12vw,210px);height:clamp(74px,7.6vw,134px);object-fit:contain;filter:grayscale(1);transition:filter .4s,transform .4s}
-.stripSet img[src$="partner-eru.png"]{background:#103c61;border-radius:14px;width:auto;aspect-ratio:1}
+img[src$="partner-eru.png"]{filter:url(#eruInk)}
+.stripSet img[src$="partner-eru.png"]{width:auto;aspect-ratio:1;filter:url(#eruInk) grayscale(1)}
+.stripSet>span.active img[src$="partner-eru.png"],.stripSet img[src$="partner-eru.png"]:hover{filter:url(#eruInk)}
 .stripSet img[src$="partner-coffee.jpg"]{width:auto;border-radius:50%}
 .stripWindow.running{mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
 .running .stripSet{width:max-content;flex-wrap:nowrap}

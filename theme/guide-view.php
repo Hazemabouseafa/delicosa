@@ -8,10 +8,26 @@ $targets=[
 <?php if($key==='distribution'):?>
 <div class="partnerHead">
 <div class="crumb"><?php dlink('foodservice');?> / <?=esc_html(dt($id))?></div>
-<h1><?=esc_html(dt($id))?></h1>
-<p class="copy"><?=esc_html($intro)?></p>
+<h1><?=esc_html($intro)?></h1>
+<p class="copy"><?=esc_html(array_shift($lines)??'')?></p>
 </div>
-<?php deli_partners();return;endif;?>
+<?php deli_partners();?>
+<article class="partnerStory">
+<?php $closing=array_pop($lines);$listing=false;
+foreach($lines as $i=>$line):
+    if(str_starts_with($line,'* ')){
+        if(!$listing)echo '<ul>';
+        $listing=true;
+        echo '<li>'.esc_html(substr($line,2)).'</li>';
+        continue;
+    }
+    if($listing){echo '</ul>';$listing=false;}
+    if(!$i):?><h2><?=esc_html($line)?></h2><?php else:?><p><?=esc_html($line)?></p><?php endif;
+endforeach;
+if($listing)echo '</ul>';?>
+<strong><?=esc_html($closing??'')?></strong>
+</article>
+<?php return;endif;?>
 <div class="guideTitle"><div>
 <div class="crumb"><?php dlink($dept);?> &nbsp; / &nbsp; <?=esc_html(dt($id))?></div>
 <h1><?=esc_html(dt($id))?></h1>
@@ -22,6 +38,7 @@ $targets=[
 <div class="guideCards"><?php foreach($groups[$key] as $sub):
 $sid=did($sub);if(!$sid||get_post_status($sid)!=='publish')continue;
 $summary=da()&&dm($sid,'body')?dm($sid,'body'):get_post_field('post_content',$sid);
+if($sub==='distribution')$summary=preg_split('/\R\s*\R/u',trim($summary))[1]??$summary;
 ?>
 <a href="<?=esc_url(durl($sid))?>"><div class="cover" data-guide="<?=esc_attr($sub)?>">
 <?php if($sub==='distribution'):deli_partners(true);else:

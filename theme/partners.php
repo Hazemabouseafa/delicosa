@@ -61,13 +61,59 @@ function deli_partner_strip(){
     </div>
 <?php }
 function deli_partner_page_update(){
-    if(get_option('deli_partner_page_50') || !($id=did('distribution')))return;
-    if(!deli_write_descriptions(['distribution'=>[DELI_PARTNER_EN,DELI_PARTNER_AR]],'partners50'))return;
-
-    update_option('deli_partner_page_50',1);
+    if(get_option('deli_partner_page_54') || !did('distribution'))return;
+    if(deli_write_descriptions(['distribution'=>[DELI_PARTNER_EN,DELI_PARTNER_AR]],'partners54'))
+        update_option('deli_partner_page_54',1);
 }
-const DELI_PARTNER_AR='نعتز بشركائنا الذين يشاركوننا تقديم منتجات ديليكوزا لعملائهم.';
-const DELI_PARTNER_EN='Meet the partners who bring Delicosa products to their customers.';
+const DELI_PARTNER_AR='شركاؤنا
+
+نعزز الشراكات.. نربط الأسواق.. ونصنع القيمة.
+
+شبكة قوية. رؤية مشتركة. ومستقبل من النمو.
+
+في ديليكوزا للصناعات الغذائية، تتجاوز الشراكات مجرد العلاقات التجارية؛ فهي روابط استراتيجية تقوم على الثقة والأداء والطموحات المشتركة.
+
+نتعاون مع مختلف قطاعات صناعة الأغذية، ونخدم شرائح متنوعة من الأسواق من خلال محفظة متكاملة من المنتجات الغذائية وحلول التصنيع.
+
+تمتد شبكة شركائنا لتشمل الفنادق ومجموعات الضيافة، والمطاعم وسلاسل المطاعم، والكافيهات، والسوبر ماركت والهايبر ماركت، وشبكات التجزئة، وشركات خدمات الأغذية والإعاشة، والموزعين وتجار الجملة، بالإضافة إلى الشركات والمؤسسات.
+
+ومن خلال حضورنا في قطاعي الأعمال والمستهلكين (B2B & B2C)، نربط قدراتنا التصنيعية بفرص الأسواق، لنقدم قيمة حقيقية لشركائنا ومنتجات متميزة للمستهلكين.
+
+نؤمن بأن كل شراكة ناجحة تفتح آفاقًا جديدة، وتعزز الحضور في الأسواق، وتدفع عجلة النمو المستدام.
+
+رؤية واحدة.. شراكات أقوى.. وإمكانات أكبر';
+const DELI_PARTNER_EN='OUR PARTNERS
+
+POWERING PARTNERSHIPS. CONNECTING MARKETS. CREATING VALUE.
+
+A Strong Network. A Shared Vision. A Future of Growth.
+
+At DELICOSA FOOD INDUSTRIES, partnerships are more than business relationships — they are strategic connections built on trust, performance, and shared ambitions.
+
+We collaborate with businesses across the entire food industry, serving diverse market segments through a comprehensive portfolio of food products and manufacturing solutions.
+
+Our partner network spans:
+
+* Hotels & International Hospitality Groups
+* Restaurants & Major Restaurant Chains
+* Cafés & Coffee Shop Chains
+* Supermarkets & Hypermarkets
+* Retail & Convenience Store Networks
+* Food Service & Catering Operators
+* Distributors & Wholesale Partners
+* Corporate & Institutional Clients
+
+Through our presence across B2B and B2C markets, we connect manufacturing capabilities with market opportunities, delivering value to businesses and exceptional products to consumers.
+
+We believe that every successful partnership creates new opportunities, strengthens market presence, and drives sustainable growth.
+
+ONE VISION. STRONGER PARTNERSHIPS. GREATER POSSIBILITIES.';
+
+// Keep white lettering legible on a light background without changing the uploaded artwork.
+function deli_eru_ink(){
+    echo '<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><filter id="eruInk" color-interpolation-filters="sRGB"><feColorMatrix values="1 -.93 0 0 0  0 .23 0 0 0  0 0 .38 0 0  0 0 0 1 0"/></filter></defs></svg>';
+}
+add_action('wp_body_open','deli_eru_ink');
 add_action('init','deli_partner_page_update',240);
 add_action('after_switch_theme','deli_partner_page_update',190);
 
@@ -101,6 +147,7 @@ add_action('admin_menu',function(){
 },30);
 
 function deli_partner_admin(){
+    deli_eru_ink();
     $partners=get_option('deli_partner_list',deli_partner_defaults());
     foreach($partners as &$item)$item['src']=deli_partner_src($item['image']);
     unset($item);
@@ -129,7 +176,7 @@ function deli_partner_admin(){
     .partnerRow{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin:12px 0;padding:16px;background:white;border-radius:12px}
     .partnerRow label{flex:1;min-width:145px}.partnerRow input{display:block;width:100%}
     .partnerRow img{width:110px;height:54px;display:block;object-fit:contain;margin-top:6px}
-    .partnerRow img[src$="partner-eru.png"]{background:#103c61}
+    .partnerRow img[src$="partner-eru.png"]{background:white;filter:url(#eruInk)}
     .partnerRow .remove{margin-inline-start:14px}
     </style>
     <script>
