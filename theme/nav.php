@@ -25,7 +25,7 @@ if(isset($_GET['product']))$swap=add_query_arg('product',$selected_product,$swap
  <?php dlink($navID,'flyTitle',($navKey==='ododo'?'ODODO':dt($navID)).' ↗');
  if($navKey==='ododo')deli_retail_links();
  foreach($groups[$navKey] as $cat){
- $title=dt($cat);
+ $title=deli_nav_label($cat);
  if($navKey==='ododo')$title=preg_replace('/^.*?· /u','',$title);
  dlink($cat,'subLink',$title);
  }?>

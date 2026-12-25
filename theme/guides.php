@@ -69,6 +69,9 @@ function deli_guides_install(){
 }
 add_action('after_switch_theme','deli_guides_install',30);
 add_action('admin_init',function(){if(current_user_can('manage_options'))deli_guides_install();},20);
+function deli_nav_label($key){
+ return $key==='cafes' && da()?'الكافيهات والمطاعم':dt($key);
+}
 function deli_nav_ids(){
  $navSet=[];
  foreach(['products','foodservice','ododo','about'] as $i=>$navKey)$navSet[]=dox('nav'.$i,did($navKey));
@@ -93,7 +96,7 @@ function deli_directory(){
     dlink($id,'directoryOverview',$title.' ↗');
     if($key==='ododo')deli_retail_links();
     foreach($groups[$key] as $sub){
-        if(!in_array(did($sub),$ids,true))dlink($sub);
+        if(!in_array(did($sub),$ids,true))dlink($sub,'',deli_nav_label($sub));
     }
     echo '</div></details>';
  }
