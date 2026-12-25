@@ -92,8 +92,9 @@ function deli_copy_parts($post,$lang){
         $parts=explode("\n",$raw,2);
         return ['intro'=>trim($parts[0]),'tail'=>isset($parts[1])?"\n".$parts[1]:''];
     }
-    if($key==='about'){
+    if(in_array($key,['about','quality'],true)){
         $parts=preg_split('/\R\s*\R/u',trim($raw));
+        if(count($parts)>=4 && $key==='quality' && $lang==='ar')return ['headline'=>array_shift($parts),'signature'=>array_pop($parts),'body'=>implode("\n\n",$parts)];
         if(count($parts)>=4)return ['headline'=>array_shift($parts),'subtitle'=>array_shift($parts),'signature'=>array_pop($parts),'body'=>implode("\n\n",$parts)];
     }
     $fields=[$key==='home'?'headline':'body'=>$raw];
@@ -168,7 +169,7 @@ add_action('admin_post_deli_save_copy',function(){
         }
         if(isset($fields['dry']))$dry[$lang]=$fields['dry'];
         if(isset($fields['intro']))$text=$fields['intro'].$fields['tail'];
-        elseif(isset($fields['signature']))$text=implode("\n\n",[$fields['headline'],$fields['subtitle'],$fields['body'],$fields['signature']]);
+        elseif(isset($fields['signature']))$text=implode("\n\n",array_filter([$fields['headline'],$fields['subtitle']??null,$fields['body'],$fields['signature']], 'is_string'));
         else $text=$fields['headline']??$fields['body'];
         $texts[$lang]=$text;
     }

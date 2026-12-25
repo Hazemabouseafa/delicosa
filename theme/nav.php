@@ -16,7 +16,10 @@ if(isset($_GET['product']))$swap=add_query_arg('product',$selected_product,$swap
  foreach(['products','foodservice','ododo','about'] as $i=>$navKey)$navSet[]=dox('nav'.$i,did($navKey));
  $navSet=array_values(array_diff($navSet,[did('b2b')]));
  if(!in_array(did('resources'),$navSet))array_splice($navSet,3,0,[did('resources')]);
- if(did('b2b'))$navSet[]=did('b2b');
+ if(did('b2b')){
+    $aboutIndex=array_search(did('about'),$navSet);
+    array_splice($navSet,$aboutIndex===false?count($navSet):$aboutIndex,0,[did('b2b')]);
+ }
  foreach(array_unique($navSet) as $navID){
  $navKey=dm(did($navID),'key');
  if(!$navID||get_post_status(did($navID))!=='publish')continue;

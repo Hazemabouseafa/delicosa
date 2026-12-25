@@ -203,3 +203,40 @@ FROM FOOD CONCEPTS TO MARKET-READY SOLUTIONS.",
 }
 add_action('init','deli_food_range_25',130);
 add_action('after_switch_theme','deli_food_range_25',80);
+
+function deli_quality_text_27(){
+    if(get_option('deli_quality_text_27') || !did('quality'))return;
+    $en="QUALITY IS BUILT INTO EVERYTHING WE DO
+
+Beyond Standards. Driven by Excellence.
+
+At DELICOSA FOOD INDUSTRIES, quality is not simply a requirement; it is the foundation of our identity and the driving force behind everything we create.
+
+We believe that exceptional food products are the result of uncompromising standards, precision, and responsibility at every stage of production.
+
+From raw material selection and supplier evaluation to manufacturing processes, quality control, packaging, and final product delivery, every step is carefully managed to ensure consistency, reliability, and food safety.
+
+Through continuous improvement, advanced manufacturing technologies, and a strong quality-focused culture, we strive to exceed expectations and deliver products that earn the trust of our customers and partners.
+
+Our commitment is simple: to never compromise on the standards that define who we are.
+
+DELICOSA FOOD INDUSTRIES
+Excellence Is Not What We Promise. It Is What We Deliver.";
+    $ar="الجودة جزء من كل ما نقوم به
+
+في ديليكوزا للصناعات الغذائية، الجودة ليست مجرد متطلب، بل هي أساس هويتنا والقوة المحركة لكل ما نبتكره ونقدمه.
+
+نؤمن بأن المنتجات الغذائية الاستثنائية هي نتاج معايير لا تقبل التهاون، ودقة في التنفيذ، ومسؤولية في كل مرحلة من مراحل التصنيع.
+
+بدءًا من اختيار الخامات وتقييم الموردين، مرورًا بعمليات التصنيع والرقابة على الجودة والتعبئة والتغليف، وصولًا إلى تسليم المنتج النهائي، تتم إدارة كل خطوة بعناية لضمان ثبات الجودة والموثوقية وسلامة الغذاء.
+
+ومن خلال التطوير المستمر، وتوظيف تقنيات التصنيع الحديثة، وترسيخ ثقافة مؤسسية قائمة على الجودة، نسعى دائمًا إلى تجاوز التوقعات واكتساب ثقة عملائنا وشركائنا.
+
+التزامنا واضح: لا مساومة على المعايير التي تحدد هويتنا.
+
+ديليكوزا للصناعات الغذائية
+التميز ليس مجرد وعد نقدمه، بل حقيقة نلتزم بتقديمها.";
+    if(deli_write_descriptions(['quality'=>[$en,$ar]],'27'))update_option('deli_quality_text_27',1);
+}
+add_action('init','deli_quality_text_27',150);
+add_action('after_switch_theme','deli_quality_text_27',100);

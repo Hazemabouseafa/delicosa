@@ -27,15 +27,16 @@ $parent=$type==='d_product'?dm($id,'cat'):($type==='d_recipe'?'recipes':(in_arra
 ?>
 <?php if($type==='d_recipe'):deli_recipe_page($id,$body);elseif($type==='d_product'):require __DIR__.'/product.php';elseif(in_array($key,['resources','foodservice','b2b','cafes','hotels','takeaway','distribution','seasonal','planner','literature','faq'])):require __DIR__.'/guide-view.php';elseif($key==='export'):require __DIR__.'/quote.php';else:?>
 <?php
-$profile = $key==='about' ? preg_split('/\R\s*\R/u', trim($body), -1, PREG_SPLIT_NO_EMPTY) : [];
+$profile = in_array($key,['about','quality'],true) ? preg_split('/\R\s*\R/u', trim($body), -1, PREG_SPLIT_NO_EMPTY) : [];
 if(count($profile)<4) $profile=[];
+elseif($key==='quality' && da())array_splice($profile,1,0,['']);
 ?>
 <section class="intro <?=$list&&$key!=='ododo'?'short':''?>">
 <div><div class="crumb"><?php dlink($parent);?> &nbsp; / &nbsp; <?=esc_html(dt($id))?></div>
 <?php if($key==='ododo'):?><img class="od" <?=deli_src(dfile('2'))?> alt="ODODO"><?php endif;?>
 <?php if($profile):?>
 <h1><?=esc_html(wp_strip_all_tags($profile[0]))?></h1>
-<div class="copy"><h2><?=esc_html(wp_strip_all_tags($profile[1]))?></h2><?=wp_kses_post(wpautop($profile[2]))?></div>
+<div class="copy"><?php if($profile[1]!==''):?><h2><?=esc_html(wp_strip_all_tags($profile[1]))?></h2><?php endif;?><?=wp_kses_post(wpautop($profile[2]))?></div>
 <?php else:?>
 <h1><?=esc_html($key==='ododo'?dtr('ODODO','أودودو'):dt($id))?></h1>
 <?php if($key!=='products'):?><div class="copy"><?php if(in_array($key,$categories,true))deli_story($body);else echo wp_kses_post(wpautop($body));?></div><?php endif;?>
@@ -64,7 +65,7 @@ if(count($profile)<4) $profile=[];
 <div class="companyStory">
 <?php foreach(array_slice($profile,3,-1) as $paragraph) echo wp_kses_post(wpautop($paragraph));?>
 <div class="companySignature"><?=wp_kses_post(wpautop(end($profile)))?></div>
-<?php dlink('products','cta');?>
+<?php dlink($key==='quality'?'contact':'products','cta');?>
 </div>
 <?php endif;?>
 <?php if(in_array($key,['about','quality'])):?>
