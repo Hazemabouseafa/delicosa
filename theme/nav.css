@@ -96,7 +96,7 @@ body.home #story #top:before{content:'';position:absolute;inset:0;pointer-events
 .socialLinks a{display:grid;place-items:center;width:37px;height:37px;border-radius:50%;border:1px solid #ffffff42}
 #bakeryFooter .socialLinks a:hover{background:var(--gold);color:#062844;transform:translateY(-2px)}
 .footBase{padding-block:24px;border-top:1px solid #ffffff36;gap:32px;font-size:13px;color:#ccdfef}
-.footBase span{margin-inline-end:auto}
+#bakeryFooter .footBase .footCopyright{flex:1 1 auto;text-align:start;text-wrap:balance}
 #bakeryFooter .footBase a{font-family:Alexandria,Arial}
 #bakeryFooter .footBase button{padding:0}
 .footBase button svg{border-radius:50%;border:1px solid #ffffff59;padding:7px;width:35px!important;height:35px!important}
