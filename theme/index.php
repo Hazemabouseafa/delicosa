@@ -14,6 +14,7 @@ html:lang(ar) #top :is(h1,h2,p,a,button,b,small){font-family:var(--arab),Arial,s
 <?php require __DIR__.'/nav.php';if(is_front_page()):?>
 <script>window.deliMotion=<?=wp_json_encode(['reduce'=>dox('reduce')==='less'],JSON_HEX_TAG)?>;</script>
 <div id="story"><?php require __DIR__.'/hero.php';?></div>
+<?php deli_partner_strip();?>
  <?php else:?>
 <main class="insidePage" data-page="<?=esc_attr($key)?>" data-kind="<?=esc_attr($type)?>">
 <?php if(!is_singular()):?><h1>404</h1><?php dlink('home','cta');else:

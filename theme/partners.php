@@ -33,10 +33,38 @@ function deli_partners($preview=false){
     }
     echo '</div>';
 }
+function deli_partner_title(){
+    if(get_option('deli_partner_title_52') || !($id=did('distribution')))return;
+    if(preg_match('/^distr(?:i|u)bution partners$/i',trim(get_the_title($id))) &&
+       !wp_update_post(['ID'=>$id,'post_title'=>'Our Partners']))return;
+    update_option('deli_partner_title_52',1);
+}
+add_action('init','deli_partner_title',241);
+add_action('after_switch_theme','deli_partner_title',191);
+
+function deli_partner_strip(){
+    if(get_post_status(did('distribution'))!=='publish')return;
+    $logos=[];
+    foreach(get_option('deli_partner_list',deli_partner_defaults()) as $item){
+        $src=deli_partner_src($item['image']);
+        if($src)$logos[]=[$src,$item[da()?'ar':'en']?:($item['en']?:$item['ar'])];
+    }
+    if(!$logos)return;
+    ?>
+    <div role="region" id="partnerStrip" aria-labelledby="partnerTitle">
+      <div class="stripHeading">
+        <h2 id="partnerTitle"><a href="<?=esc_url(durl('distribution'))?>"><?=esc_html(dt('distribution'))?> <span aria-hidden="true">↗</span></a></h2>
+        <button hidden type="button" aria-label="<?=dtr('Pause logos','إيقاف حركة الشعارات')?>" data-play="<?=dtr('Play logos','تشغيل حركة الشعارات')?>" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 3h3v12H4zm7 0h3v12h-3z"/><path d="M5 2l11 7L5 16z"/></svg></button>
+      </div>
+      <div class="stripWindow"><div class="stripTrack"><div class="stripSet">
+        <?php foreach($logos as [$src,$name]):?><span><img loading="lazy" decoding="async" src="<?=esc_url($src)?>" alt="<?=esc_attr($name)?>"></span><?php endforeach;?>
+      </div></div></div>
+    </div>
+<?php }
 function deli_partner_page_update(){
     if(get_option('deli_partner_page_50') || !($id=did('distribution')))return;
     if(!deli_write_descriptions(['distribution'=>[DELI_PARTNER_EN,DELI_PARTNER_AR]],'partners50'))return;
-    if(get_the_title($id)==='Distribution partners' && !wp_update_post(['ID'=>$id,'post_title'=>'Our Partners']))return;
+
     update_option('deli_partner_page_50',1);
 }
 const DELI_PARTNER_AR='نعتز بشركائنا الذين يشاركوننا تقديم منتجات ديليكوزا لعملائهم.';

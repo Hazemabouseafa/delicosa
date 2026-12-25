@@ -259,3 +259,74 @@ render(play.frame)
 document.addEventListener('visibilitychange',()=>float?.paused(document.hidden||t>=1.26))
 if(!reduce)float=gsap.to('#bun img',{yPercent:-3,rotation:1.5,duration:2.6,yoyo:true,repeat:-1,ease:'sine.inOut'})
 })()
+
+;(()=>{
+ const section=document.querySelector('#partnerStrip')
+ if(!section||window.deliMotion.reduce||!window.gsap)return
+ const view=section.querySelector('.stripWindow'),track=view.firstElementChild,set=track.firstElementChild
+ const button=section.querySelector('button'),pauseLabel=button.getAttribute('aria-label')
+ const rtl=getComputedStyle(view).direction==='rtl'
+ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
+  if(set.children.length<2)return
+  view.classList.add('running')
+  button.hidden=false
+  let loop,width=0,visible=false,paused=false,hover=false,timer,active
+  const sync=()=>{
+   if(!loop)return
+   const stop=paused||hover||!!active
+   loop.paused(!visible||document.hidden)
+   gsap.to(loop,{timeScale:stop?0:1,duration:stop?.25:.65,ease:'power2.out',overwrite:true})
+  }
+  function layout(){
+   const size=set.getBoundingClientRect().width
+   if(!size)return
+   const count=Math.ceil(view.clientWidth/size)+1
+   while(track.children.length>count)track.lastElementChild.remove()
+   while(track.children.length<count){
+    const copy=set.cloneNode(true)
+    copy.setAttribute('aria-hidden','true')
+    copy.querySelector('.active')?.classList.remove('active')
+    track.append(copy)
+   }
+   if(size===width)return
+   width=size
+   const progress=loop?.progress()||0
+   if(loop){gsap.killTweensOf(loop);loop.kill()}
+   loop=gsap.fromTo(track,{x:0},{x:rtl?size:-size,duration:size/(innerWidth<700?32:46),repeat:-1,ease:'none',paused:true})
+   loop.progress(progress)
+   sync()
+  }
+  const resize=new ResizeObserver(layout)
+  resize.observe(view);resize.observe(set)
+  const watch=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()})
+  watch.observe(view)
+  const events=new AbortController(),opts={signal:events.signal}
+  document.addEventListener('visibilitychange',sync,opts)
+  track.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;sync()}},opts)
+  track.addEventListener('pointerleave',()=>{hover=false;sync()},opts)
+  track.addEventListener('pointerdown',e=>{
+   if(e.pointerType==='mouse')return
+   clearTimeout(timer)
+   active?.classList.remove('active')
+   active=e.target.closest('span')
+   active?.classList.add('active')
+   sync()
+   timer=setTimeout(()=>{active?.classList.remove('active');active=null;sync()},1800)
+  },opts)
+  button.onclick=()=>{
+   paused=!paused
+   button.setAttribute('aria-pressed',String(paused))
+   button.setAttribute('aria-label',paused?button.dataset.play:pauseLabel)
+   sync()
+  }
+  layout()
+  return ()=>{
+   events.abort();watch.disconnect();resize.disconnect();clearTimeout(timer)
+   active?.classList.remove('active')
+   if(loop){gsap.killTweensOf(loop);loop.kill()}
+   track.replaceChildren(set);track.style.removeProperty('transform')
+   view.classList.remove('running');button.hidden=true;button.onclick=null
+   button.setAttribute('aria-pressed','false');button.setAttribute('aria-label',pauseLabel)
+  }
+ })
+})()
