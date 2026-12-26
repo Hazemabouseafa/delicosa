@@ -36,7 +36,7 @@ function deli_scene($key,$id){
    echo '</div></div>';
    return;
  }
- $map=['products'=>['hero','cookie','bread'],'pastry'=>['hero','b','a'],'bread'=>['bread'],'ready-meals'=>['scene-meal'],'dough'=>['raw-roll'],'recipes'=>['cookie','hero'],'foodservice'=>['bread','hero'],'resources'=>['hero','cookie'],'literature'=>['bread'],'faq'=>['cookie','ball'],'planner'=>['bread'],'seasonal'=>['cake'],'contact'=>['hero'],'export'=>['bread'],'ododo'=>['box']];
+ $map=['products'=>['hero','cookie','bread'],'pastry'=>['hero','b','a'],'bread'=>['bread'],'ready-meals'=>['scene-meal'],'dough'=>['raw-roll'],'recipes'=>['cookie','hero'],'foodservice'=>['bread','hero'],'resources'=>['hero','cookie'],'literature'=>['bread'],'faq'=>['cookie','ball'],'planner'=>['bread'],'seasonal'=>['cake'],'export'=>['bread'],'ododo'=>['box']];
  $images=$map[$key]??['hero'];
  if(has_post_thumbnail($id))$images=['custom'];
  echo '<div class="foodScene" aria-hidden="true">';
@@ -129,12 +129,38 @@ function deli_resource_art($key,$preview=false){
    </div>
  <?php elseif($key==='planner'):?>
    <div class="caseCalc"><div class="planDisplay">9</div><div class="calcKeys"><?php foreach(['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','=','+'] as $val):?><span><?=$val?></span><?php endforeach;?></div></div>
-   <?php $img('m-hero.webp');?>
+
  <?php elseif($key==='faq'):?>
    <div class="questionCloud"><?=dtr('?','؟')?></div>
    <div class="answerCloud"><i></i><i></i><i></i></div>
-   <?php $img('m-cookie.webp');?>
+
  <?php endif;?>
  </div>
  <?php
 }
+
+function deli_contact_scene(){ ?>
+<svg class="contactScene" viewBox="36 -10 424 325" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="headsetBlue" x2=".7" y2="1"><stop stop-color="#2898e7"/><stop offset=".55" stop-color="#0861ad"/><stop offset="1" stop-color="#073669"/></linearGradient>
+  <g id="earPad">
+   <rect x="-21" y="-35" width="40" height="70" rx="18" fill="url(#headsetBlue)"/>
+   <rect x="-10" y="-47" width="44" height="94" rx="18" fill="#072f59"/>
+   <rect x="8" y="-48" width="27" height="96" rx="13" fill="url(#headsetBlue)"/>
+   <rect x="-11" y="-43" width="22" height="84" rx="11" fill="url(#headsetBlue)"/>
+   <rect x="-5" y="-32" width="4" height="62" rx="2" fill="#efbb64"/>
+  </g>
+ </defs>
+ <ellipse class="agentShadow" cx="248" cy="296" rx="106" ry="9" fill="#164874" opacity=".1"/>
+ <g class="contactAgent">
+  <path d="M128 168C117 -20 380 -20 368 168" fill="none" stroke="#062f59" stroke-width="15"/>
+  <path d="M128 165C117 -25 380 -25 368 165" fill="none" stroke="url(#headsetBlue)" stroke-width="12"/>
+  <image href="<?=esc_url(dasset('m-cookie.webp'))?>" x="128" y="63" width="245" height="225"/>
+  <use href="#earPad" transform="translate(132 175) rotate(-8)"/>
+  <use href="#earPad" transform="translate(364 175) rotate(8) scale(-1 1)"/>
+  <path d="M365 198Q358 253 278 250" fill="none" stroke="#072f59" stroke-width="8"/>
+  <rect x="250" y="237" width="50" height="25" rx="12" fill="url(#headsetBlue)"/>
+  <circle cx="263" cy="249" r="4" fill="#efbb64"/>
+ </g>
+</svg>
+<?php }

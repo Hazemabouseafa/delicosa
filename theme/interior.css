@@ -326,19 +326,17 @@ html:lang(ar) body:not(.home) .insidePage[data-page=cafes] .guideTitle h1{font-s
 .seasonBook svg{width:100%;height:23%}
 .seasonTabs{display:flex;justify-content:space-around;position:absolute;inset:-3cqw 10% auto}
 .seasonTabs i{width:2.5cqw;height:9cqw;background:#0861ad;border-radius:5cqw}
-.caseCalc{inset:6% 22% 8% 34%;background:linear-gradient(130deg,#167ccb,#043e76);border-radius:5cqw;padding:4cqw;rotate:10deg;color:#123552;font:700 4cqw/1 Arial}
+.caseCalc{inset:6% 28% 8% 28%;background:linear-gradient(130deg,#167ccb,#043e76);border-radius:5cqw;padding:4cqw;rotate:10deg;color:#123552;font:700 4cqw/1 Arial}
 .planDisplay{background:#e2f3ff;border-radius:1.8cqw;text-align:right;padding:2cqw;font:700 5cqw/1 monospace;box-shadow:inset 0 2px 5px #00285344}
 .calcKeys{margin-top:3cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5cqw;height:76%}
 .calcKeys span{display:grid;place-items:center;background:#fff;border-radius:1.5cqw}
 .calcKeys span:nth-child(4n),.calcKeys span:nth-child(15){background:#efbb64}
-.insidePage .res-planner>img,.insidePage .res-faq>img{position:absolute;object-fit:contain;width:47%;height:50%;bottom:0;left:4%;filter:drop-shadow(0 8px 6px #52290033)}
 .questionCloud,.answerCloud{display:flex;justify-content:center;align-items:center;border-radius:10cqw}
 .questionCloud{inset:7% 35% 30% 10%;background:#0861ad;color:white;font:700 32cqw/1 Georgia;rotate:-9deg}
 .answerCloud{inset:46% 9% 9% 43%;background:#efbb64;gap:3cqw;rotate:7deg}
 .questionCloud:after,.answerCloud:after{content:'';position:absolute;bottom:-6cqw;left:6cqw;border:5cqw solid transparent;border-left-color:#0861ad}
 .answerCloud:after{left:auto;right:6cqw;border-color:transparent #efbb64 transparent transparent}
 .answerCloud i{width:6cqw;aspect-ratio:1;border-radius:50%;background:#fff}
-.insidePage .res-faq>img{width:29%;left:20%;bottom:2%}
 .seasonSpread{container-type:size;display:grid;grid-template-columns:repeat(3,1fr);height:100%;gap:4px}
 .seasonSpread .dish{background-size:max(303%, 150cqh) auto;background-color:#fff}
 .insidePage .dishPhoto:has(.dish){aspect-ratio:.68;height:auto;width:min(100%,46vh);justify-self:center}
@@ -348,3 +346,6 @@ html:lang(ar) body:not(.home) .insidePage[data-page=cafes] .guideTitle h1{font-s
  .guideCards .resourceArt{transition:scale .55s}
  .guideCards a:is(:hover,:focus-visible) .resourceArt{scale:1.065}
 }
+
+.contactScene{display:block;width:min(85%,365px);margin:1rem auto 0;overflow:visible;filter:drop-shadow(0 8px 7px #153b601a)}
+@media(max-width:900px){.contactScene{width:min(65%,230px);margin-top:.6rem}}

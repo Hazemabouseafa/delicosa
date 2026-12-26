@@ -99,6 +99,13 @@
    scan.to('.lensCheck',{scale:1,duration:.55,ease:'back.out(1.7)'})
    ScrollTrigger.create({trigger:quality,start:'top bottom',end:'bottom top',animation:scan,toggleActions:'play pause resume pause'})
   }
+  const contact=page.querySelector('.contactScene')
+  if(contact){
+   const reply=gsap.timeline({paused:true,repeat:-1,yoyo:true,defaults:{duration:2.3,ease:'sine.inOut'}})
+   reply.to('.contactAgent',{y:-14,rotation:-5,transformOrigin:'50% 60%'},0)
+        .to('.agentShadow',{scaleX:.75,opacity:.55,transformOrigin:'center'},0)
+   ScrollTrigger.create({trigger:contact,start:'top bottom',end:'bottom top',animation:reply,toggleActions:'play pause resume pause'})
+  }
   const quote=page.querySelector('.quoteArt')
   if(quote){
    const route=quote.querySelector('path')

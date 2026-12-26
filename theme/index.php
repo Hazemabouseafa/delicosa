@@ -48,7 +48,7 @@ elseif($key==='quality' && da() && count($profile)===7)array_splice($profile,1,0
 
 <?php elseif(!$list):dlink($key==='about'||$type==='d_recipe'?'products':'contact','cta');endif;?>
 <?php endif;?>
-<?php if($key==='contact')deli_scene($key,$id);?></div>
+<?php if($key==='contact')deli_contact_scene();?></div>
 <?php if($key==='contact'):?>
 <form class="inquiry" action="<?=esc_url(admin_url('admin-post.php'))?>" method="post">
 <?php if(isset($_GET['sent'])):?><strong role="status"><?=dtr('Thank you. Your enquiry has been received.','شكرًا لك، تم استلام استفسارك.')?></strong><?php endif;?>
