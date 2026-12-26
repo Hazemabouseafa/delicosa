@@ -7,7 +7,7 @@ $targets=[
 ?>
 <?php if($key==='distribution'):?>
 <div class="guideTitle partnerHead"><div>
-<div class="crumb"><?php dlink('foodservice');?> / <?=esc_html(dt($id))?></div>
+<div class="crumb"><?php dlink('about');?> / <?=esc_html(dt($id))?></div>
 <h1><?=esc_html($intro)?></h1>
 <p class="copy"><?=esc_html(array_shift($lines)??'')?></p>
 </div>

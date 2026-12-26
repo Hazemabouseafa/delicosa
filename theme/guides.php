@@ -2,9 +2,9 @@
 defined('ABSPATH')||exit;
 function deli_groups(){return [
  'products'=>['dough','pastry','bread','desserts','salads','sandwiches','ready-meals','ododo'],
- 'foodservice'=>['b2b','cafes','hotels','takeaway','distribution'],
+ 'foodservice'=>['b2b','cafes','hotels','takeaway'],
  'resources'=>['literature','recipes','seasonal','planner','faq'],
- 'about'=>['home','quality','export','contact']
+ 'about'=>['home','quality','distribution','export','contact']
 ];}
 function deli_guides_install(){
  if(get_option('deli_guides_version'))return;
