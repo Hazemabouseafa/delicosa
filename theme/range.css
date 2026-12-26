@@ -73,7 +73,7 @@ body:not(.home) .insidePage .odoHead h1{font-size:clamp(30px,4vw,60px);line-heig
 .odoChoice:last-child .odoCaption{background:#efbb64;color:#073866}
 .odoCaption svg{border-radius:50%;background:white;color:#0861ad;flex:none}
 [dir=rtl] .odoCaption svg{transform:scaleX(-1)}
-[dir=rtl] .odoCaption strong{text-align:right}
+[dir=rtl] .odoCaption strong{text-align:right;font-family:inherit;letter-spacing:0;line-height:1.55}
 .odoChoice:focus-visible{outline:3px solid #0861ad;outline-offset:4px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.odoArt>*{transition:transform .35s ease}.odoChoice:hover .odoArt>*{transform:scale(1.055)}}
 @media(max-width:680px){.odoChoices{grid-template-columns:1fr}.odoChoice{border-radius:20px}.odoArt{height:clamp(118px,32vw,172px)}.odoArt .packet{width:min(21%,115px)}.odoCaption{padding:10px 6%}.odoCaption svg{width:36px;height:36px}.odoHead .crumb{margin-bottom:.55rem}.odoHead{padding-top:0}}

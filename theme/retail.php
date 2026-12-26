@@ -44,10 +44,10 @@ add_action('template_redirect',function(){
 });
 
 function deli_ododo_heading($line,$body){
-    $labels=['dry'=>dtr('Protein cookies','كوكيز البروتين'),'dough'=>dtr('Frozen cookie dough','عجينة الكوكيز المجمدة')];
+    $labels=['dry'=>dtr('Protein cookies','بروتين كوكيز'),'dough'=>dtr('Frozen cookie dough','عجينة الكوكيز المجمدة')];
     ?>
     <div class="odoHead">
-    <div class="crumb"><?php dlink('products');?> / <?php if($line)dlink('ododo','','ODODO');else echo 'ODODO';?><?= $line?' / '.deli_line_label($line):''?></div>
+    <div class="crumb"><?php dlink('products');?> / <?php if($line)dlink('ododo','','ODODO');else echo 'ODODO';?><?= $line?' / '.deli_local_line_label($line):''?></div>
     <?php if($line):?>
         <h1><?=esc_html($labels[$line])?></h1>
         <div class="rangeStory"><?php deli_story($body);?></div>
@@ -69,13 +69,17 @@ function deli_ododo_heading($line,$body){
                 <?php endforeach;?>
               </div>
             <?php endif;?></div>
-            <div class="odoCaption"><div><strong dir="ltr"><?=deli_line_label($slug)?></strong><?php if(da()):?><span><?=esc_html($label)?></span><?php endif;?></div>
+            <div class="odoCaption"><div><strong><?=esc_html(deli_local_line_label($slug))?></strong></div>
             <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M12 22h20m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
             </a>
         <?php endforeach;?></div>
         <div class="rangeStory"><?php deli_story($body);?></div>
     <?php endif;?></div>
     <?php
+}
+
+function deli_local_line_label($line){
+    return dtr(deli_line_label($line),$line==='dry'?'بروتين كوكيز':'عجائن الكوكيز');
 }
 
 function deli_line_label($line){

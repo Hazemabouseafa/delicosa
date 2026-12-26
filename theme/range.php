@@ -55,7 +55,7 @@ function deli_line_nav($items,$filter=false){
     echo '<nav class="retailLines" aria-label="ODODO" '.($filter?'hidden':'').'>';
     foreach(['dry','dough'] as $line){
         $current=!$filter && deli_active_line()===$line;
-        echo '<a '.($current?'aria-current="page"':'').' href="'.esc_url(durl('ododo-'.$line)).'"><b dir="ltr">'.deli_line_label($line).'</b> · '.esc_html($counts[$line]?:dtr('Coming soon','قريبًا')).'</a>';
+        echo '<a '.($current?'aria-current="page"':'').' href="'.esc_url(durl('ododo-'.$line)).'"><b>'.deli_local_line_label($line).'</b> · '.esc_html($counts[$line]?:dtr('Coming soon','قريبًا')).'</a>';
     }
     echo '</nav>';
 }
