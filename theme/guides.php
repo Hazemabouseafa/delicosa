@@ -10,11 +10,11 @@ function deli_guides_install(){
  if(get_option('deli_guides_version'))return;
  $ids=get_option('deli_ids',[]);if(empty($ids['export']))return;
  $rows=[
- 'cafes'=>['Cafés & restaurants','الكافيهات والمطاعم','4','Build a menu around the busiest moments of your day.','اختر ما تقدمه في كل فترة حسب حركة الطلب في مطعمك أو الكافيه الخاص بك.',
+ 'cafes'=>['Cafés & restaurants','الكافيهات والمطاعم','4','Build a menu around the busiest moments of your day.','اختر ما تقدمه في كل فترة حسب حركة الطلب.',
  'Morning coffee|Pair a plain croissant with the house coffee. Offer a sweet pastry as a second choice and track which pairing sells first.
  Lunch service|Use rolls for filled sandwiches and sliced toast for grilled options. Plan the number of portions by sandwich, then work back to the number of packs.
  Afternoon counter|Offer cake by the slice. Use the product sheet to confirm portion count and preparation before planning each batch.',
- 'قهوة الصباح|قدّم كرواسون سادة مع قهوة الكافيه، وأضف خيارًا من المعجنات الحلوة. سجّل أيهما ينفد أولًا.
+ 'قهوة الصباح|قدّم كرواسون سادة مع قهوة، وأضف خيارًا من المعجنات الحلوة. سجّل أيهما ينفد أولًا.
  فترة الغداء|استخدم الخبز الصغير للسندويتشات والتوست للخيارات المحمّصة. احسب عدد السندويتشات المطلوبة ثم حوّلها إلى عدد عبوات.
  حلويات المساء|قدّم الكيك بالقطعة. راجع عدد الحصص وطريقة التحضير في مواصفات الصنف قبل تحديد الكمية.'],
  'hotels'=>['Hotels & catering','الفنادق والحفلات','5','Plan a breakfast buffet, a meeting break or a plated dessert around your guest count.','خطّط لبوفيه الإفطار واستراحات الاجتماعات والحلويات حسب عدد الضيوف.',
@@ -155,3 +155,17 @@ function deli_cafe_copy_87(){
 }
 add_action('init','deli_cafe_copy_87',265);
 add_action('after_switch_theme','deli_cafe_copy_87',210);
+
+add_action('init',function(){
+ if(get_option('deli_cafe_intro_88') || !($id=did('cafes')))return;
+ $body=dm($id,'body');
+ if(!$body)return;
+ $new=strtr($body,[
+   'حسب حركة الطلب في مطعمك أو الكافيه الخاص بك.'=>'حسب حركة الطلب.',
+   'حسب حركة الطلب في مطعمك أو مقهاك.'=>'حسب حركة الطلب.',
+   'قدّم كرواسون سادة مع قهوة الكافيه،'=>'قدّم كرواسون سادة مع قهوة،',
+   'قدّم كرواسون سادة مع قهوة المقهى،'=>'قدّم كرواسون سادة مع قهوة،',
+ ]);
+ if($new!==$body && !update_post_meta($id,'_d_body',wp_slash($new),$body))return;
+ update_option('deli_cafe_intro_88',1);
+},270);
