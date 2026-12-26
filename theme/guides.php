@@ -122,3 +122,12 @@ function deli_faq_location_84(){
  update_option('deli_faq_location_84',1);
 }
 add_action('init','deli_faq_location_84',260);
+
+add_action('init',function(){
+ if(get_option('deli_recipes_ar_86') || !($id=did('recipes')))return;
+ $body=dm($id,'body');
+ if(!$body)return;
+ $updated=str_replace('المقهى','الكافيهات',$body);
+ if($body!==$updated && !update_post_meta($id,'_d_body',wp_slash($updated)))return;
+ update_option('deli_recipes_ar_86',1);
+},260);
