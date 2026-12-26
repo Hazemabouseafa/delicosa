@@ -93,7 +93,7 @@ function deli_service_art($key){
     $marks=[];
     foreach(get_option('deli_partner_list',deli_partner_defaults()) as $item){
       if($url=deli_partner_src($item['image']))$marks[]=$url;
-      if(count($marks)===8)break;
+      if(count($marks)===12)break;
     }
     foreach($marks as $i=>$url):
       $angle=2*M_PI*$i/count($marks)-M_PI/2;?>

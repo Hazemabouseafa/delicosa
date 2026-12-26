@@ -349,3 +349,8 @@ html:lang(ar) body:not(.home) .insidePage[data-page=cafes] .guideTitle h1{font-s
 
 .contactScene{display:block;width:min(85%,365px);margin:1rem auto 0;overflow:visible;filter:drop-shadow(0 8px 7px #153b601a)}
 @media(max-width:900px){.contactScene{width:min(65%,230px);margin-top:.6rem}}
+
+.serviceArt:has(.brandNode:nth-of-type(18)) .brandNode{width:17.5%}
+.serviceArt .brandNode img[src$="partner-fd.jpg"]{border-radius:50%;width:78%;height:78%}
+.partnerGrid img[src$="partner-orouba.jpg"]{width:85%;height:auto;aspect-ratio:2.5;object-fit:cover;border-radius:8px}
+.partnerGrid img[src$="partner-fd.jpg"]{border-radius:12%;width:auto;max-width:90%}

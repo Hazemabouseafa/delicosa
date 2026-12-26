@@ -1,6 +1,26 @@
 <?php
 defined('ABSPATH') || exit;
 
+function deli_partner_additions_89(){
+    return [
+        ['image'=>'partner-orouba.jpg','en'=>'El Orouba Coffee','ar'=>'بن العروبة'],
+        ['image'=>'partner-ams.jpg','en'=>'American Marine Services','ar'=>'أمريكان مارين سيرفيسز'],
+        ['image'=>'partner-fd.jpg','en'=>'FD','ar'=>'FD'],
+        ['image'=>'partner-flowery.jpg','en'=>'Flowery Coffee & Juice','ar'=>'فلاوري كوفي آند جوس']
+    ];
+}
+add_action('init',function(){
+    if(get_option('deli_partners_89'))return;
+    $list=get_option('deli_partner_list',null);
+    if(is_array($list)){
+        $merged=$list;
+        foreach(deli_partner_additions_89() as $item){
+            if(!in_array($item['image'],array_column($merged,'image'),true))$merged[]=$item;
+        }
+        if($list!==$merged && !update_option('deli_partner_list',$merged,false))return;
+    }
+    update_option('deli_partners_89',1);
+},200);
 function deli_partner_defaults(){
     return [
         ['image'=>'partner-talabat.svg','en'=>'talabat','ar'=>'طلبات'],
@@ -10,7 +30,8 @@ function deli_partner_defaults(){
         ['image'=>'partner-ora.webp','en'=>'ORA','ar'=>'أورا'],
         ['image'=>'partner-maynz.webp','en'=>'Café MAYNZ','ar'=>'ماينز'],
         ['image'=>'partner-coffee.jpg','en'=>'Abu Keif Coffee','ar'=>'بن أبوكيف'],
-        ['image'=>'partner-eru.png','en'=>'Egyptian Russian University','ar'=>'الجامعة المصرية الروسية']
+        ['image'=>'partner-eru.png','en'=>'Egyptian Russian University','ar'=>'الجامعة المصرية الروسية'],
+        ...deli_partner_additions_89()
     ];
 }
 function deli_partner_src($image){

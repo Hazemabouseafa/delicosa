@@ -81,3 +81,6 @@ img[src$="partner-eru.png"]{filter:url(#eruInk)}
 @media(hover:hover){.stripSet img:hover{filter:none;transform:scale(1.07)}}
 @media(max-width:600px){#partnerStrip .stripHeading{margin-inline:16%;gap:10px}#partnerTitle:lang(ar){font-size:clamp(19px,5.6vw,26px)}#partnerTitle{font-size:clamp(24px,6.6vw,32px)}}
 @media(prefers-reduced-motion:reduce){.stripSet img{transition:none}}
+
+.stripSet img[src$="partner-orouba.jpg"]{width:clamp(116px,12vw,210px);max-width:none;height:auto;aspect-ratio:2.5;object-fit:cover;border-radius:8px}
+.stripSet img[src$="partner-fd.jpg"]{border-radius:12%}
