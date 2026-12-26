@@ -10,11 +10,11 @@ function deli_guides_install(){
  if(get_option('deli_guides_version'))return;
  $ids=get_option('deli_ids',[]);if(empty($ids['export']))return;
  $rows=[
- 'cafes'=>['Cafés & restaurants','الكافيهات والمطاعم','4','Build a menu around the busiest moments of your day.','اختر ما تقدمه في كل فترة حسب حركة الطلب في مطعمك أو مقهاك.',
+ 'cafes'=>['Cafés & restaurants','الكافيهات والمطاعم','4','Build a menu around the busiest moments of your day.','اختر ما تقدمه في كل فترة حسب حركة الطلب في مطعمك أو الكافيه الخاص بك.',
  'Morning coffee|Pair a plain croissant with the house coffee. Offer a sweet pastry as a second choice and track which pairing sells first.
  Lunch service|Use rolls for filled sandwiches and sliced toast for grilled options. Plan the number of portions by sandwich, then work back to the number of packs.
  Afternoon counter|Offer cake by the slice. Use the product sheet to confirm portion count and preparation before planning each batch.',
- 'قهوة الصباح|قدّم كرواسون سادة مع قهوة المقهى، وأضف خيارًا من المعجنات الحلوة. سجّل أيهما ينفد أولًا.
+ 'قهوة الصباح|قدّم كرواسون سادة مع قهوة الكافيه، وأضف خيارًا من المعجنات الحلوة. سجّل أيهما ينفد أولًا.
  فترة الغداء|استخدم الخبز الصغير للسندويتشات والتوست للخيارات المحمّصة. احسب عدد السندويتشات المطلوبة ثم حوّلها إلى عدد عبوات.
  حلويات المساء|قدّم الكيك بالقطعة. راجع عدد الحصص وطريقة التحضير في مواصفات الصنف قبل تحديد الكمية.'],
  'hotels'=>['Hotels & catering','الفنادق والحفلات','5','Plan a breakfast buffet, a meeting break or a plated dessert around your guest count.','خطّط لبوفيه الإفطار واستراحات الاجتماعات والحلويات حسب عدد الضيوف.',
@@ -131,3 +131,27 @@ add_action('init',function(){
  if($body!==$updated && !update_post_meta($id,'_d_body',wp_slash($updated)))return;
  update_option('deli_recipes_ar_86',1);
 },260);
+
+function deli_cafe_copy_87(){
+ if(get_option('deli_cafe_copy_87') || !get_option('deli_guides_version'))return;
+ $terms=['مقهاك'=>'الكافيه الخاص بك','مقاهي'=>'كافيهات','مقهى'=>'كافيه','مقهي'=>'كافيه'];
+ $ids=get_posts(['post_type'=>['page','d_product','d_recipe'],'post_status'=>['publish','draft','private','pending','future'],'posts_per_page'=>-1,'fields'=>'ids']);
+ update_meta_cache('post',$ids);
+ foreach($ids as $id){
+    foreach(['_d_arabic','_d_body','_d_ingredients_ar'] as $field){
+        $old=get_post_meta($id,$field,true);
+        if(!is_string($old) || $old==='')continue;
+        $new=strtr($old,$terms);
+        if($new!==$old && !update_post_meta($id,$field,wp_slash($new),$old))return;
+    }
+ }
+ $settings=get_option('deli_options',[]);
+ $updated=$settings;
+ foreach($settings as $name=>$value){
+    if(is_string($value) && preg_match('/^(copy_[0-9]+_1|tag_ar|address)$/',$name))$updated[$name]=strtr($value,$terms);
+ }
+ if($updated!==$settings && !update_option('deli_options',$updated))return;
+ update_option('deli_cafe_copy_87',1);
+}
+add_action('init','deli_cafe_copy_87',265);
+add_action('after_switch_theme','deli_cafe_copy_87',210);
