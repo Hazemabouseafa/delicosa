@@ -20,7 +20,7 @@ function deli_trade_install(){
  $id=wp_insert_post(['post_type'=>'page','post_title'=>'Request a quote','post_name'=>'request-a-quote','post_status'=>'publish','menu_order'=>12,'post_content'=>'Tell us which products you need and where they will ship. Request pricing, case quantities, pallet details or documents for your market.']);
  if(!$id)return;
  update_post_meta($id,'_d_key','export');update_post_meta($id,'_d_arabic','طلب عرض سعر');
- update_post_meta($id,'_d_body','حدّد المنتجات ومكان الوصول والكمية المتوقعة. يمكنك طلب الأسعار وتفاصيل الكراتين والطبالي والمستندات اللازمة للسوق المستهدف.');
+ update_post_meta($id,'_d_body','حدّد المنتجات ومكان الوصول والكمية المتوقعة. يمكنك طلب الأسعار وتفاصيل المنتجات والمستندات اللازمة للسوق المستهدف.');
  $ids['export']=$id; update_option('deli_ids',$ids);
 }
 add_action('after_switch_theme','deli_trade_install',20);
@@ -95,3 +95,12 @@ add_action('pre_get_posts',function($q){
  $q->set('meta_key','_d_trade');$q->set('meta_value','1');
  }
 });
+
+add_action('init',function(){
+ if(get_option('deli_quote_details_ar_85') || !($id=did('export')))return;
+ $body=dm($id,'body');
+ if(!$body)return;
+ $updated=str_replace('وتفاصيل الكراتين والطبالي','وتفاصيل المنتجات',$body);
+ if($body!==$updated && !update_post_meta($id,'_d_body',wp_slash($updated)))return;
+ update_option('deli_quote_details_ar_85',1);
+},260);
