@@ -51,7 +51,7 @@ function deli_guides_install(){
  أين أجد مدة الصلاحية؟|افتح صفحة المنتج وراجع قسم التخزين والتحضير. إذا لم تظهر المدة، اطلب المواصفات المحدّثة من الفريق.
  ما الحد الأدنى للطلب؟|أرسل أسماء المنتجات والكمية المتوقعة ووجهة التسليم ليؤكد الفريق الحد الأدنى المناسب لطلبك.
  هل يمكنني طباعة بيانات المنتج؟|افتح المنتج واختر طباعة أو حفظ PDF. للحصول على ملف المصنع استخدم الملف المرفق إن وُجد أو تواصل مع الفريق.
- هل يتوفر التوصيل إلى منطقتي؟|أضف بلدك ونقطة التسليم في الطلب حتى يراجع الفريق إمكانية التوريد.']
+ هل يتوفر التوصيل إلى منطقتي؟|أضف مكانك ونقطة التسليم في الطلب حتى يراجع الفريق إمكانية التوريد.']
  ];
  foreach($rows as $k=>[$en,$ar,$image,$intro,$intro_ar,$text,$text_ar]){
  if(isset($ids[$k]))continue;
@@ -112,3 +112,13 @@ function deli_cafe_title(){
  if($id && dm($id,'arabic')==='المقاهي والمطاعم')update_post_meta($id,'_d_arabic','الكافيهات والمطاعم');
 }
 add_action('init','deli_cafe_title',250);
+
+function deli_faq_location_84(){
+ if(get_option('deli_faq_location_84') || !($id=did('faq')))return;
+ $body=dm($id,'body');
+ if(!$body)return;
+ $updated=str_replace('هل يتوفر التوصيل إلى منطقتي؟|أضف بلدك','هل يتوفر التوصيل إلى منطقتي؟|أضف مكانك',$body);
+ if($updated!==$body && !update_post_meta($id,'_d_body',wp_slash($updated)))return;
+ update_option('deli_faq_location_84',1);
+}
+add_action('init','deli_faq_location_84',260);
